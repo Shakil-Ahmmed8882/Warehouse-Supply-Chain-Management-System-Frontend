@@ -41,3 +41,6 @@ yarn-error.log*
 next-env.d.ts
 !.env.example
 .claude/settings.local.json
+
+# design drafts: large rendered sheets; the picked pictures are in design-reference/reference
+/design-reference/lab/
