@@ -19,6 +19,7 @@ StockFlow is a multi-tenant warehouse and supply-chain app built with Next.js Ap
 | File placement and module structure | `.ai/rules/folder-structure.md` |
 | Routes, groups, guards and URL map | `.ai/rules/routing.md` |
 | What to copy and avoid: loading, skeletons, modals, motion | `docs/design/ui-references.md` |
+| Look of any signed-in screen or window (owner approved, always apply) | `design-reference/blueprint.md` and the pictures it names |
 | Screen layout, sections, labels and copy | `docs/design/README.md`, then only the matching artboard in `docs/design/artboards/` |
 | Styling, design system and reusable UI | `.ai/rules/design-system.md` and `.ai/PROJECT-CHOICES.md` |
 | Links, prefetch and loading | `.ai/rules/navigation.md` |

@@ -26,7 +26,7 @@ Exported: 16 Dec 2026. If the canvas changes, export again and replace `artboard
 
 Report every disagreement under `🔴 Red flags`. Do not silently pick one side.
 
-Font: the team chose **Figtree** on 2026-12-16; `src/app/layout.tsx` loads it with `next/font` as the theme's sans font.
+Font: **Roboto** since 2026-12-27 (it replaces Figtree); `src/app/layout.tsx` loads it with `next/font/google` as the theme's sans font.
 
 ## Design tokens used
 
