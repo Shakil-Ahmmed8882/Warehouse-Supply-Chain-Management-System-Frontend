@@ -58,6 +58,15 @@ function parseRetryAfter(header: string | null | undefined): number | null {
   return Number.isNaN(at) ? null : Math.max(0, at - Date.now());
 }
 
+// The backend answers a route it does not have with "Cannot GET /api/v1/...". That names an internal
+// URL, so the user gets a plain sentence, and a screen can tell it apart from a missing record.
+const MISSING_ROUTE_CODE = "ROUTE_NOT_FOUND";
+const missingRouteMessage = /^Cannot [A-Z]+ \//;
+
+export function isMissingRoute(error: unknown): boolean {
+  return isApiError(error) && error.code === MISSING_ROUTE_CODE;
+}
+
 // Turns a failure response into a typed error. A body that is not a failure envelope (a proxy
 // error page, a gateway timeout) still becomes an ApiError with the status and a safe message.
 export function toApiError(status: number, body: unknown, retryAfterHeader?: string | null) {
@@ -65,6 +74,14 @@ export function toApiError(status: number, body: unknown, retryAfterHeader?: str
   const retryAfterMs = parseRetryAfter(retryAfterHeader);
   if (parsed.success) {
     const { code, message, requestId, issues } = parsed.data;
+    if (status === 404 && missingRouteMessage.test(message)) {
+      return new ApiError({
+        status,
+        code: MISSING_ROUTE_CODE,
+        message: "This is not available yet.",
+        requestId,
+      });
+    }
     return new ApiError({ status, code, message, requestId, issues, retryAfterMs });
   }
   return new ApiError({

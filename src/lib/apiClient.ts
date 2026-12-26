@@ -89,9 +89,21 @@ export function createApiClient(config: TClientConfig) {
         message: "The server sent an unexpected response.",
       });
     }
-    const data = schema ? schema.parse(envelope.data.data) : (envelope.data.data as TData);
+    const parsed = schema?.safeParse(envelope.data.data);
+    if (parsed && !parsed.success) {
+      // The screen shows `message`, so the field list goes to the console for developers only.
+      if (process.env.NODE_ENV === "development") {
+        console.error(`${method} ${path} does not match its schema`, parsed.error.issues);
+      }
+      throw new ApiError({
+        status: 502,
+        code: "INVALID_RESPONSE",
+        message: "The server sent an unexpected response.",
+        requestId: envelope.data.requestId,
+      });
+    }
     return {
-      data,
+      data: parsed ? parsed.data : (envelope.data.data as TData),
       meta: (envelope.data.meta ?? null) as TMetaShape | null,
       requestId: envelope.data.requestId,
     };
