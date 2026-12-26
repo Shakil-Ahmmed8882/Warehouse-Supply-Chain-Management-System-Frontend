@@ -1,0 +1,1123 @@
+{
+ "board": {
+  "days": 30,
+  "stockByProduct": [
+   {
+    "product": {
+     "id": "1fb24847-b25f-4526-b749-c094dc3266d3",
+     "name": "Miniket rice 5 kg",
+     "category": "Grocery"
+    },
+    "onHand": 148,
+    "value": "50320.00",
+    "isLow": false
+   },
+   {
+    "product": {
+     "id": "42256679-0520-4ab1-8269-f29b982efaae",
+     "name": "Wheat flour 2 kg",
+     "category": "Grocery"
+    },
+    "onHand": 150,
+    "value": "13800.00",
+    "isLow": true
+   },
+   {
+    "product": {
+     "id": "a1926b76-aa4d-4a00-b1a4-9315eabed017",
+     "name": "Butter biscuit 200 g",
+     "category": "Grocery"
+    },
+    "onHand": 260,
+    "value": "8320.00",
+    "isLow": false
+   },
+   {
+    "product": {
+     "id": "17bdf515-7a32-4fd1-9933-b483b5a12549",
+     "name": "Mango juice 250 ml",
+     "category": "Drinks"
+    },
+    "onHand": 354,
+    "value": "6372.00",
+    "isLow": false
+   },
+   {
+    "product": {
+     "id": "20cf77d6-27a6-4088-a4d0-dc598d11f117",
+     "name": "Mineral water 500 ml",
+     "category": "Drinks"
+    },
+    "onHand": 552,
+    "value": "6072.00",
+    "isLow": false
+   },
+   {
+    "product": {
+     "id": "c0e0f3eb-5ce1-4575-abdb-63f54d4ade90",
+     "name": "Dish soap 500 ml",
+     "category": "Household"
+    },
+    "onHand": 0,
+    "value": "0.00",
+    "isLow": true
+   }
+  ],
+  "lowProducts": [
+   {
+    "id": "c0e0f3eb-5ce1-4575-abdb-63f54d4ade90",
+    "name": "Dish soap 500 ml",
+    "category": "Household",
+    "onHand": 0
+   },
+   {
+    "id": "42256679-0520-4ab1-8269-f29b982efaae",
+    "name": "Wheat flour 2 kg",
+    "category": "Grocery",
+    "onHand": 150
+   }
+  ],
+  "nextExpiryDate": "2027-01-20",
+  "pendingAmount": "2340.00",
+  "ordersBySupplier": {
+   "total": "215840.00",
+   "waiting": "84000.00",
+   "items": [
+    {
+     "supplier": {
+      "id": "c295c674-a35c-4633-856f-5b7e66fac5c1",
+      "name": "Golden Grain Mills"
+     },
+     "total": "91000.00",
+     "waiting": "0.00",
+     "products": [
+      {
+       "name": "Miniket rice 5 kg",
+       "category": "Grocery"
+      },
+      {
+       "name": "Wheat flour 2 kg",
+       "category": "Grocery"
+      }
+     ]
+    },
+    {
+     "supplier": {
+      "id": "7d7ea938-7739-4747-ba23-cced0edbcf51",
+      "name": "Meghna Home Care"
+     },
+     "total": "84000.00",
+     "waiting": "84000.00",
+     "products": [
+      {
+       "name": "Dish soap 500 ml",
+       "category": "Household"
+      }
+     ]
+    },
+    {
+     "supplier": {
+      "id": "b46e17ef-2ae8-47d9-b7ec-77ad7e9740df",
+      "name": "Fresh Foods"
+     },
+     "total": "40840.00",
+     "waiting": "0.00",
+     "products": [
+      {
+       "name": "Butter biscuit 200 g",
+       "category": "Grocery"
+      },
+      {
+       "name": "Mango juice 250 ml",
+       "category": "Drinks"
+      },
+      {
+       "name": "Mineral water 500 ml",
+       "category": "Drinks"
+      }
+     ]
+    }
+   ]
+  },
+  "ordersByShop": {
+   "total": "22880.00",
+   "waiting": "2340.00",
+   "items": [
+    {
+     "shop": {
+      "id": "43e9dac1-8005-4f80-a83d-5852068801f6",
+      "name": "Rupali Traders"
+     },
+     "total": "8060.00",
+     "waiting": "0.00"
+    },
+    {
+     "shop": {
+      "id": "845f8e87-7283-4b58-9aad-d19b18ff8934",
+      "name": "Green Corner Shop"
+     },
+     "total": "5580.00",
+     "waiting": "2340.00"
+    },
+    {
+     "shop": {
+      "id": "01ae0a5e-6432-43c6-8d80-a06858d86fb3",
+      "name": "New Madina Store"
+     },
+     "total": "5280.00",
+     "waiting": "0.00"
+    },
+    {
+     "shop": {
+      "id": "37da7e1c-d328-4207-abb8-cfb512fb0cd9",
+      "name": "Bhai Bhai Store"
+     },
+     "total": "3960.00",
+     "waiting": "0.00"
+    }
+   ]
+  },
+  "openShopOrders": {
+   "total": 7,
+   "items": [
+    {
+     "id": "b199891e-ab89-4702-9682-2720b55071e5",
+     "soNumber": "SO-9",
+     "status": "PENDING",
+     "totalAmount": "2340.00",
+     "shop": {
+      "id": "845f8e87-7283-4b58-9aad-d19b18ff8934",
+      "name": "Green Corner Shop",
+      "area": "Dhanmondi"
+     },
+     "pieces": 6,
+     "lineCount": 1,
+     "products": [
+      {
+       "name": "Miniket rice 5 kg",
+       "category": "Grocery"
+      }
+     ]
+    },
+    {
+     "id": "334439d3-6308-4479-9a25-59cca4f96b8a",
+     "soNumber": "SO-8",
+     "status": "CONFIRMED",
+     "totalAmount": "600.00",
+     "shop": {
+      "id": "37da7e1c-d328-4207-abb8-cfb512fb0cd9",
+      "name": "Bhai Bhai Store",
+      "area": "Mirpur"
+     },
+     "pieces": 24,
+     "lineCount": 1,
+     "products": [
+      {
+       "name": "Mango juice 250 ml",
+       "category": "Drinks"
+      }
+     ]
+    },
+    {
+     "id": "32b4fc86-dd40-436c-9ee6-5c30ba560848",
+     "soNumber": "SO-7",
+     "status": "CONFIRMED",
+     "totalAmount": "3240.00",
+     "shop": {
+      "id": "845f8e87-7283-4b58-9aad-d19b18ff8934",
+      "name": "Green Corner Shop",
+      "area": "Dhanmondi"
+     },
+     "pieces": 108,
+     "lineCount": 2,
+     "products": [
+      {
+       "name": "Mineral water 500 ml",
+       "category": "Drinks"
+      },
+      {
+       "name": "Butter biscuit 200 g",
+       "category": "Grocery"
+      }
+     ]
+    },
+    {
+     "id": "bea4c290-4c53-4546-b409-1154be8e357e",
+     "soNumber": "SO-6",
+     "status": "PICKING",
+     "totalAmount": "3480.00",
+     "shop": {
+      "id": "01ae0a5e-6432-43c6-8d80-a06858d86fb3",
+      "name": "New Madina Store",
+      "area": "Uttara"
+     },
+     "pieces": 32,
+     "lineCount": 2,
+     "products": [
+      {
+       "name": "Miniket rice 5 kg",
+       "category": "Grocery"
+      },
+      {
+       "name": "Mineral water 500 ml",
+       "category": "Drinks"
+      }
+     ]
+    },
+    {
+     "id": "860056a4-c863-476f-97e3-0139a329bd40",
+     "soNumber": "SO-5",
+     "status": "PACKED",
+     "totalAmount": "1700.00",
+     "shop": {
+      "id": "43e9dac1-8005-4f80-a83d-5852068801f6",
+      "name": "Rupali Traders",
+      "area": "Banani"
+     },
+     "pieces": 34,
+     "lineCount": 2,
+     "products": [
+      {
+       "name": "Mango juice 250 ml",
+       "category": "Drinks"
+      },
+      {
+       "name": "Wheat flour 2 kg",
+       "category": "Grocery"
+      }
+     ]
+    },
+    {
+     "id": "b2fb8f20-29ee-4d3f-8c3e-85b55e05bf72",
+     "soNumber": "SO-4",
+     "status": "PACKED",
+     "totalAmount": "1440.00",
+     "shop": {
+      "id": "37da7e1c-d328-4207-abb8-cfb512fb0cd9",
+      "name": "Bhai Bhai Store",
+      "area": "Mirpur"
+     },
+     "pieces": 96,
+     "lineCount": 1,
+     "products": [
+      {
+       "name": "Mineral water 500 ml",
+       "category": "Drinks"
+      }
+     ]
+    },
+    {
+     "id": "afd01364-52c6-4b0a-aaa7-e28c2fb45042",
+     "soNumber": "SO-3",
+     "status": "OUT_FOR_DELIVERY",
+     "totalAmount": "1800.00",
+     "shop": {
+      "id": "01ae0a5e-6432-43c6-8d80-a06858d86fb3",
+      "name": "New Madina Store",
+      "area": "Uttara"
+     },
+     "pieces": 72,
+     "lineCount": 1,
+     "products": [
+      {
+       "name": "Mango juice 250 ml",
+       "category": "Drinks"
+      }
+     ]
+    }
+   ]
+  },
+  "waiting": {
+   "total": 5,
+   "counts": {
+    "approvals": 1,
+    "confirmations": 1,
+    "arrivals": 2,
+    "unanswered": 1
+   },
+   "items": [
+    {
+     "kind": "APPROVE_PURCHASE",
+     "id": "4362dcc6-feaf-4bfe-b3ab-a393ebdb2de8",
+     "number": "PO-4",
+     "party": "Meghna Home Care",
+     "totalAmount": "84000.00",
+     "dueDate": null,
+     "product": {
+      "name": "Dish soap 500 ml",
+      "category": "Household"
+     }
+    },
+    {
+     "kind": "CONFIRM_SALE",
+     "id": "b199891e-ab89-4702-9682-2720b55071e5",
+     "number": "SO-9",
+     "party": "Green Corner Shop",
+     "totalAmount": "2340.00",
+     "dueDate": null,
+     "product": {
+      "name": "Miniket rice 5 kg",
+      "category": "Grocery"
+     }
+    },
+    {
+     "kind": "RECEIVE_GOODS",
+     "id": "58833ce6-3b40-4f26-930d-74a106ceea4e",
+     "number": "PO-1",
+     "party": "Fresh Foods",
+     "totalAmount": "24840.00",
+     "dueDate": "2026-12-27",
+     "product": {
+      "name": "Mango juice 250 ml",
+      "category": "Drinks"
+     }
+    },
+    {
+     "kind": "RECEIVE_GOODS",
+     "id": "6035e277-4b89-4555-8cc5-b4001e373c8c",
+     "number": "PO-7",
+     "party": "Golden Grain Mills",
+     "totalAmount": "45600.00",
+     "dueDate": "2026-12-27",
+     "product": {
+      "name": "Miniket rice 5 kg",
+      "category": "Grocery"
+     }
+    },
+    {
+     "kind": "SUPPLIER_ANSWER",
+     "id": "cce583c0-c1a2-4015-9f22-6ffbb16db114",
+     "number": "PO-5",
+     "party": "Fresh Foods",
+     "totalAmount": "10720.00",
+     "dueDate": null,
+     "product": {
+      "name": "Butter biscuit 200 g",
+      "category": "Grocery"
+     }
+    }
+   ]
+  }
+ },
+ "PO-4": {
+  "id": "4362dcc6-feaf-4bfe-b3ab-a393ebdb2de8",
+  "poNumber": "PO-4",
+  "supplier": {
+   "id": "7d7ea938-7739-4747-ba23-cced0edbcf51",
+   "name": "Meghna Home Care",
+   "email": "care@example.com",
+   "phone": "01800001006",
+   "usesPortal": false
+  },
+  "warehouse": {
+   "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+   "name": "Dhaka Main",
+   "code": "DHK"
+  },
+  "status": "WAITING_FOR_APPROVAL",
+  "source": "MANUAL",
+  "totalAmount": "84000.00",
+  "requestedDeliveryDate": "2026-12-31",
+  "promisedDeliveryDate": null,
+  "acceptedVia": null,
+  "responseRecordedBy": null,
+  "declineReason": null,
+  "createdBy": {
+   "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+   "name": "Nadia Rahman"
+  },
+  "approvedBy": null,
+  "approvedAt": null,
+  "sentAt": null,
+  "respondedAt": null,
+  "closedAt": null,
+  "createdAt": "2026-12-26T14:17:25.663Z",
+  "updatedAt": "2026-12-26T14:17:25.704Z",
+  "lineCount": 1,
+  "piecesOrdered": 1200,
+  "paidAmount": "0.00",
+  "lateDays": 0,
+  "notes": null,
+  "supplierNote": null,
+  "items": [
+   {
+    "id": "147cab6e-350d-4872-bc1d-e441492106f4",
+    "product": {
+     "id": "c0e0f3eb-5ce1-4575-abdb-63f54d4ade90",
+     "name": "Dish soap 500 ml",
+     "sku": "SOAP-01"
+    },
+    "quantityOrdered": 1200,
+    "unitBuyingPrice": "70.00",
+    "quantityGood": 0,
+    "quantityDamaged": 0,
+    "quantityOutstanding": 1200,
+    "lineTotal": "84000.00"
+   }
+  ],
+  "receipts": [],
+  "statusHistory": [
+   {
+    "id": "e7d14d84-781f-421c-bd1c-f97643ca44c1",
+    "fromStatus": null,
+    "toStatus": "DRAFT",
+    "reason": null,
+    "changedBy": {
+     "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+     "name": "Nadia Rahman"
+    },
+    "changedBySupplierAccountId": null,
+    "createdAt": "2026-12-26T14:17:25.670Z"
+   },
+   {
+    "id": "e4985b1b-3aef-4351-b574-7d0e425e3d61",
+    "fromStatus": "DRAFT",
+    "toStatus": "WAITING_FOR_APPROVAL",
+    "reason": null,
+    "changedBy": {
+     "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+     "name": "Nadia Rahman"
+    },
+    "changedBySupplierAccountId": null,
+    "createdAt": "2026-12-26T14:17:25.706Z"
+   }
+  ]
+ },
+ "SO-9": {
+  "id": "b199891e-ab89-4702-9682-2720b55071e5",
+  "soNumber": "SO-9",
+  "warehouse": {
+   "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+   "name": "Dhaka Main",
+   "code": "DHK"
+  },
+  "status": "PENDING",
+  "confirmedAt": null,
+  "creditOverrideReason": null,
+  "subtotalAmount": "2340.00",
+  "discountType": null,
+  "discountValue": null,
+  "discountAmount": "0.00",
+  "totalAmount": "2340.00",
+  "amountPaid": "0.00",
+  "paymentStatus": "UNPAID",
+  "dueDate": null,
+  "requestedDeliveryDate": "2026-12-27",
+  "deliveredAt": null,
+  "createdAt": "2026-12-26T14:17:30.955Z",
+  "updatedAt": "2026-12-26T14:17:30.955Z",
+  "shop": {
+   "id": "845f8e87-7283-4b58-9aad-d19b18ff8934",
+   "name": "Green Corner Shop",
+   "contactPerson": "Monir Hossain",
+   "phone": "01700002004",
+   "email": null,
+   "area": "Dhanmondi",
+   "address": "7 Dhanmondi Road, Dhaka",
+   "paymentTermsDays": 15,
+   "creditLimit": "50000.00",
+   "due": "0.00",
+   "balance": "0.00"
+  },
+  "area": "Dhanmondi",
+  "enteredBy": {
+   "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+   "name": "Rana Hossain"
+  },
+  "salesRep": {
+   "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+   "name": "Rana Hossain"
+  },
+  "confirmedBy": null,
+  "discountGivenBy": null,
+  "isOverdue": false,
+  "lineCount": 1,
+  "pieces": 6,
+  "deliveryAddress": "7 Dhanmondi Road, Dhaka",
+  "notes": null,
+  "items": [
+   {
+    "id": "bc5d646d-626d-4ec3-bacc-042d7a6c99af",
+    "product": {
+     "id": "1fb24847-b25f-4526-b749-c094dc3266d3",
+     "name": "Miniket rice 5 kg",
+     "sku": "RICE-01"
+    },
+    "quantityOrdered": 6,
+    "unitSellingPrice": "390.00",
+    "unitBuyingCost": "340.00",
+    "quantityAccepted": null,
+    "lineTotal": "2340.00",
+    "available": 100,
+    "quantityShort": 0,
+    "reservations": []
+   }
+  ],
+  "delivery": null,
+  "invoices": [],
+  "statusHistory": [
+   {
+    "id": "a2a8b4a0-71ad-4ed4-80e7-a7563df78ffa",
+    "fromStatus": null,
+    "toStatus": "PENDING",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:30.962Z",
+    "changedBy": {
+     "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+     "name": "Rana Hossain"
+    }
+   }
+  ]
+ },
+ "PO-1": {
+  "id": "58833ce6-3b40-4f26-930d-74a106ceea4e",
+  "poNumber": "PO-1",
+  "supplier": {
+   "id": "b46e17ef-2ae8-47d9-b7ec-77ad7e9740df",
+   "name": "Fresh Foods",
+   "email": "supplier@example.com",
+   "phone": "01800001001",
+   "usesPortal": true
+  },
+  "warehouse": {
+   "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+   "name": "Dhaka Main",
+   "code": "DHK"
+  },
+  "status": "PARTLY_RECEIVED",
+  "source": "MANUAL",
+  "totalAmount": "24840.00",
+  "requestedDeliveryDate": "2026-12-27",
+  "promisedDeliveryDate": "2026-12-27",
+  "acceptedVia": "PORTAL",
+  "responseRecordedBy": null,
+  "declineReason": null,
+  "createdBy": {
+   "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+   "name": "Karim Ahmed"
+  },
+  "approvedBy": {
+   "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+   "name": "Karim Ahmed"
+  },
+  "approvedAt": "2026-12-26T14:17:24.387Z",
+  "sentAt": "2026-12-26T14:17:24.387Z",
+  "respondedAt": "2026-12-26T14:17:24.446Z",
+  "closedAt": null,
+  "createdAt": "2026-12-26T14:17:24.135Z",
+  "updatedAt": "2026-12-26T14:17:25.046Z",
+  "lineCount": 3,
+  "piecesOrdered": 1380,
+  "paidAmount": "0.00",
+  "lateDays": 0,
+  "notes": null,
+  "supplierNote": null,
+  "items": [
+   {
+    "id": "33145ee4-e3c2-4768-a924-320f4d844734",
+    "product": {
+     "id": "17bdf515-7a32-4fd1-9933-b483b5a12549",
+     "name": "Mango juice 250 ml",
+     "sku": "MANGO-01"
+    },
+    "quantityOrdered": 480,
+    "unitBuyingPrice": "18.00",
+    "quantityGood": 474,
+    "quantityDamaged": 6,
+    "quantityOutstanding": 6,
+    "lineTotal": "8640.00"
+   },
+   {
+    "id": "4f3be876-6bb2-4c08-9bcf-2fdaa021eb94",
+    "product": {
+     "id": "20cf77d6-27a6-4088-a4d0-dc598d11f117",
+     "name": "Mineral water 500 ml",
+     "sku": "WATER-01"
+    },
+    "quantityOrdered": 600,
+    "unitBuyingPrice": "11.00",
+    "quantityGood": 600,
+    "quantityDamaged": 0,
+    "quantityOutstanding": 0,
+    "lineTotal": "6600.00"
+   },
+   {
+    "id": "a12c0761-9a3d-4bb7-8d23-8678924e13e5",
+    "product": {
+     "id": "a1926b76-aa4d-4a00-b1a4-9315eabed017",
+     "name": "Butter biscuit 200 g",
+     "sku": "BISCUIT-01"
+    },
+    "quantityOrdered": 300,
+    "unitBuyingPrice": "32.00",
+    "quantityGood": 300,
+    "quantityDamaged": 0,
+    "quantityOutstanding": 0,
+    "lineTotal": "9600.00"
+   }
+  ],
+  "receipts": [
+   {
+    "id": "59aa8834-9a2b-474d-afc0-80f27fd57e85",
+    "grnNumber": "GRN-1",
+    "purchaseOrder": {
+     "id": "58833ce6-3b40-4f26-930d-74a106ceea4e",
+     "poNumber": "PO-1"
+    },
+    "warehouse": {
+     "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+     "name": "Dhaka Main",
+     "code": "DHK"
+    },
+    "receivedBy": {
+     "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+     "name": "Rana Hossain"
+    },
+    "receivedAt": "2026-12-26T14:17:24.538Z",
+    "damageNote": "Wet boxes at the bottom of the pallet",
+    "checklist": {
+     "packagingIntact": false,
+     "labelsMatch": false,
+     "expiryOk": false,
+     "sealOk": false
+    },
+    "createdAt": "2026-12-26T14:17:24.538Z",
+    "updatedAt": "2026-12-26T14:17:24.538Z",
+    "items": [
+     {
+      "id": "83d5b6b3-3dce-4a4a-9759-eae7e8c6edb9",
+      "purchaseOrderItemId": "33145ee4-e3c2-4768-a924-320f4d844734",
+      "quantityArrived": 480,
+      "quantityGood": 474,
+      "quantityDamaged": 6,
+      "product": {
+       "id": "17bdf515-7a32-4fd1-9933-b483b5a12549",
+       "name": "Mango juice 250 ml",
+       "sku": "MANGO-01"
+      },
+      "putawayShelf": null,
+      "batch": {
+       "id": "91ab84e3-c405-45b4-aa4a-c21332fdcbdd",
+       "batchNumber": "B-O-1-1",
+       "expiryDate": "2027-01-20"
+      }
+     },
+     {
+      "id": "b27b1f4c-a643-4cb1-b4fd-f74451d9b063",
+      "purchaseOrderItemId": "a12c0761-9a3d-4bb7-8d23-8678924e13e5",
+      "quantityArrived": 300,
+      "quantityGood": 300,
+      "quantityDamaged": 0,
+      "product": {
+       "id": "a1926b76-aa4d-4a00-b1a4-9315eabed017",
+       "name": "Butter biscuit 200 g",
+       "sku": "BISCUIT-01"
+      },
+      "putawayShelf": null,
+      "batch": {
+       "id": "bbdb246f-f714-40e7-bf3e-fd986482aa6c",
+       "batchNumber": "B-O-1-3",
+       "expiryDate": "2027-08-23"
+      }
+     },
+     {
+      "id": "f82a4d58-a13d-4530-b26b-00342e48ea05",
+      "purchaseOrderItemId": "4f3be876-6bb2-4c08-9bcf-2fdaa021eb94",
+      "quantityArrived": 600,
+      "quantityGood": 600,
+      "quantityDamaged": 0,
+      "product": {
+       "id": "20cf77d6-27a6-4088-a4d0-dc598d11f117",
+       "name": "Mineral water 500 ml",
+       "sku": "WATER-01"
+      },
+      "putawayShelf": null,
+      "batch": {
+       "id": "c981242c-957a-49f4-a978-45e619830ba1",
+       "batchNumber": "B-O-1-2",
+       "expiryDate": "2027-08-23"
+      }
+     }
+    ]
+   }
+  ],
+  "statusHistory": [
+   {
+    "id": "fcf4d5dd-2fd9-4d43-a916-d2b6011e1f16",
+    "fromStatus": null,
+    "toStatus": "DRAFT",
+    "reason": null,
+    "changedBy": {
+     "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+     "name": "Karim Ahmed"
+    },
+    "changedBySupplierAccountId": null,
+    "createdAt": "2026-12-26T14:17:24.156Z"
+   },
+   {
+    "id": "455ce05e-faf2-44fd-9cf2-f3a977ce1e10",
+    "fromStatus": "DRAFT",
+    "toStatus": "WAITING_FOR_APPROVAL",
+    "reason": null,
+    "changedBy": {
+     "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+     "name": "Karim Ahmed"
+    },
+    "changedBySupplierAccountId": null,
+    "createdAt": "2026-12-26T14:17:24.292Z"
+   },
+   {
+    "id": "79ec22fc-71ba-45ff-b779-a6730c5e4494",
+    "fromStatus": "WAITING_FOR_APPROVAL",
+    "toStatus": "APPROVED",
+    "reason": null,
+    "changedBy": {
+     "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+     "name": "Karim Ahmed"
+    },
+    "changedBySupplierAccountId": null,
+    "createdAt": "2026-12-26T14:17:24.393Z"
+   },
+   {
+    "id": "937df4bf-e5ae-4065-9a91-774defa27653",
+    "fromStatus": "APPROVED",
+    "toStatus": "ACCEPTED",
+    "reason": null,
+    "changedBy": null,
+    "changedBySupplierAccountId": "02d33b89-b94d-4252-b92e-668868333659",
+    "createdAt": "2026-12-26T14:17:24.451Z"
+   },
+   {
+    "id": "4b1382a3-32db-48d6-9ae7-c5ab1d583cd4",
+    "fromStatus": "ACCEPTED",
+    "toStatus": "PARTLY_RECEIVED",
+    "reason": null,
+    "changedBy": {
+     "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+     "name": "Rana Hossain"
+    },
+    "changedBySupplierAccountId": null,
+    "createdAt": "2026-12-26T14:17:25.049Z"
+   }
+  ]
+ },
+ "PO-7": {
+  "id": "6035e277-4b89-4555-8cc5-b4001e373c8c",
+  "poNumber": "PO-7",
+  "supplier": {
+   "id": "c295c674-a35c-4633-856f-5b7e66fac5c1",
+   "name": "Golden Grain Mills",
+   "email": "grain@example.com",
+   "phone": "01800001003",
+   "usesPortal": false
+  },
+  "warehouse": {
+   "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+   "name": "Dhaka Main",
+   "code": "DHK"
+  },
+  "status": "PARTLY_RECEIVED",
+  "source": "MANUAL",
+  "totalAmount": "45600.00",
+  "requestedDeliveryDate": "2026-12-27",
+  "promisedDeliveryDate": "2026-12-27",
+  "acceptedVia": "PHONE",
+  "responseRecordedBy": {
+   "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+   "name": "Karim Ahmed"
+  },
+  "declineReason": null,
+  "createdBy": {
+   "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+   "name": "Karim Ahmed"
+  },
+  "approvedBy": {
+   "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+   "name": "Karim Ahmed"
+  },
+  "approvedAt": "2026-12-26T14:17:26.770Z",
+  "sentAt": "2026-12-26T14:17:26.770Z",
+  "respondedAt": "2026-12-26T14:17:26.862Z",
+  "closedAt": null,
+  "createdAt": "2026-12-26T14:17:26.645Z",
+  "updatedAt": "2026-12-26T14:17:27.048Z",
+  "lineCount": 2,
+  "piecesOrdered": 280,
+  "paidAmount": "0.00",
+  "lateDays": 0,
+  "notes": null,
+  "supplierNote": null,
+  "items": [
+   {
+    "id": "1a8145dd-7edb-4458-bec5-a49bd71ade7f",
+    "product": {
+     "id": "1fb24847-b25f-4526-b749-c094dc3266d3",
+     "name": "Miniket rice 5 kg",
+     "sku": "RICE-01"
+    },
+    "quantityOrdered": 80,
+    "unitBuyingPrice": "340.00",
+    "quantityGood": 40,
+    "quantityDamaged": 0,
+    "quantityOutstanding": 40,
+    "lineTotal": "27200.00"
+   },
+   {
+    "id": "d0fcf406-0b31-44b5-88c1-70c6466ba8cf",
+    "product": {
+     "id": "42256679-0520-4ab1-8269-f29b982efaae",
+     "name": "Wheat flour 2 kg",
+     "sku": "FLOUR-01"
+    },
+    "quantityOrdered": 200,
+    "unitBuyingPrice": "92.00",
+    "quantityGood": 100,
+    "quantityDamaged": 0,
+    "quantityOutstanding": 100,
+    "lineTotal": "18400.00"
+   }
+  ],
+  "receipts": [
+   {
+    "id": "f0dae68d-4baa-4392-a31b-9258cf4223b0",
+    "grnNumber": "GRN-3",
+    "purchaseOrder": {
+     "id": "6035e277-4b89-4555-8cc5-b4001e373c8c",
+     "poNumber": "PO-7"
+    },
+    "warehouse": {
+     "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+     "name": "Dhaka Main",
+     "code": "DHK"
+    },
+    "receivedBy": {
+     "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+     "name": "Rana Hossain"
+    },
+    "receivedAt": "2026-12-26T14:17:26.994Z",
+    "damageNote": null,
+    "checklist": {
+     "packagingIntact": false,
+     "labelsMatch": false,
+     "expiryOk": false,
+     "sealOk": false
+    },
+    "createdAt": "2026-12-26T14:17:26.994Z",
+    "updatedAt": "2026-12-26T14:17:26.994Z",
+    "items": [
+     {
+      "id": "75f11583-e99f-4d5a-b25e-e8783450353c",
+      "purchaseOrderItemId": "d0fcf406-0b31-44b5-88c1-70c6466ba8cf",
+      "quantityArrived": 100,
+      "quantityGood": 100,
+      "quantityDamaged": 0,
+      "product": {
+       "id": "42256679-0520-4ab1-8269-f29b982efaae",
+       "name": "Wheat flour 2 kg",
+       "sku": "FLOUR-01"
+      },
+      "putawayShelf": null,
+      "batch": {
+       "id": "8fa04023-6e28-48dd-8d95-0e4f94113bec",
+       "batchNumber": "B-O-7-2",
+       "expiryDate": "2027-08-23"
+      }
+     },
+     {
+      "id": "8368b1ea-9594-4de6-ad54-798349eda914",
+      "purchaseOrderItemId": "1a8145dd-7edb-4458-bec5-a49bd71ade7f",
+      "quantityArrived": 40,
+      "quantityGood": 40,
+      "quantityDamaged": 0,
+      "product": {
+       "id": "1fb24847-b25f-4526-b749-c094dc3266d3",
+       "name": "Miniket rice 5 kg",
+       "sku": "RICE-01"
+      },
+      "putawayShelf": null,
+      "batch": {
+       "id": "c3421f1f-4e68-4ec6-822d-34472a522f0d",
+       "batchNumber": "B-O-7-1",
+       "expiryDate": "2027-01-20"
+      }
+     }
+    ]
+   }
+  ],
+  "statusHistory": [
+   {
+    "id": "ac75ff1a-3594-4842-9585-e034cb669aa0",
+    "fromStatus": null,
+    "toStatus": "DRAFT",
+    "reason": null,
+    "changedBy": {
+     "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+     "name": "Karim Ahmed"
+    },
+    "changedBySupplierAccountId": null,
+    "createdAt": "2026-12-26T14:17:26.652Z"
+   },
+   {
+    "id": "b32d9306-df54-4306-9c48-5776db3cb068",
+    "fromStatus": "DRAFT",
+    "toStatus": "WAITING_FOR_APPROVAL",
+    "reason": null,
+    "changedBy": {
+     "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+     "name": "Karim Ahmed"
+    },
+    "changedBySupplierAccountId": null,
+    "createdAt": "2026-12-26T14:17:26.685Z"
+   },
+   {
+    "id": "e65d26e6-6997-4304-a77b-fbc1e8f582ee",
+    "fromStatus": "WAITING_FOR_APPROVAL",
+    "toStatus": "APPROVED",
+    "reason": null,
+    "changedBy": {
+     "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+     "name": "Karim Ahmed"
+    },
+    "changedBySupplierAccountId": null,
+    "createdAt": "2026-12-26T14:17:26.773Z"
+   },
+   {
+    "id": "01b7f9ec-f281-4d7d-b523-b0d07383af8b",
+    "fromStatus": "APPROVED",
+    "toStatus": "ACCEPTED",
+    "reason": null,
+    "changedBy": {
+     "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+     "name": "Karim Ahmed"
+    },
+    "changedBySupplierAccountId": null,
+    "createdAt": "2026-12-26T14:17:26.865Z"
+   },
+   {
+    "id": "7b860089-67e4-43d0-88b5-64b9c2b7d42d",
+    "fromStatus": "ACCEPTED",
+    "toStatus": "PARTLY_RECEIVED",
+    "reason": null,
+    "changedBy": {
+     "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+     "name": "Rana Hossain"
+    },
+    "changedBySupplierAccountId": null,
+    "createdAt": "2026-12-26T14:17:27.050Z"
+   }
+  ]
+ },
+ "PO-5": {
+  "id": "cce583c0-c1a2-4015-9f22-6ffbb16db114",
+  "poNumber": "PO-5",
+  "supplier": {
+   "id": "b46e17ef-2ae8-47d9-b7ec-77ad7e9740df",
+   "name": "Fresh Foods",
+   "email": "supplier@example.com",
+   "phone": "01800001001",
+   "usesPortal": true
+  },
+  "warehouse": {
+   "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+   "name": "Dhaka Main",
+   "code": "DHK"
+  },
+  "status": "APPROVED",
+  "source": "MANUAL",
+  "totalAmount": "10720.00",
+  "requestedDeliveryDate": "2026-12-30",
+  "promisedDeliveryDate": null,
+  "acceptedVia": null,
+  "responseRecordedBy": null,
+  "declineReason": null,
+  "createdBy": {
+   "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+   "name": "Karim Ahmed"
+  },
+  "approvedBy": {
+   "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+   "name": "Karim Ahmed"
+  },
+  "approvedAt": "2026-12-26T14:17:25.898Z",
+  "sentAt": "2026-12-26T14:17:25.898Z",
+  "respondedAt": null,
+  "closedAt": null,
+  "createdAt": "2026-12-26T14:17:25.747Z",
+  "updatedAt": "2026-12-26T14:17:25.898Z",
+  "lineCount": 2,
+  "piecesOrdered": 440,
+  "paidAmount": "0.00",
+  "lateDays": 0,
+  "notes": null,
+  "supplierNote": null,
+  "items": [
+   {
+    "id": "c97776ca-cd90-4f87-879d-44108800d295",
+    "product": {
+     "id": "a1926b76-aa4d-4a00-b1a4-9315eabed017",
+     "name": "Butter biscuit 200 g",
+     "sku": "BISCUIT-01"
+    },
+    "quantityOrdered": 200,
+    "unitBuyingPrice": "32.00",
+    "quantityGood": 0,
+    "quantityDamaged": 0,
+    "quantityOutstanding": 200,
+    "lineTotal": "6400.00"
+   },
+   {
+    "id": "cb04a12a-9a79-4b9a-95dc-d03bd5193e20",
+    "product": {
+     "id": "17bdf515-7a32-4fd1-9933-b483b5a12549",
+     "name": "Mango juice 250 ml",
+     "sku": "MANGO-01"
+    },
+    "quantityOrdered": 240,
+    "unitBuyingPrice": "18.00",
+    "quantityGood": 0,
+    "quantityDamaged": 0,
+    "quantityOutstanding": 240,
+    "lineTotal": "4320.00"
+   }
+  ],
+  "receipts": [],
+  "statusHistory": [
+   {
+    "id": "e89552a7-10bc-4248-ac7d-f584f886c36b",
+    "fromStatus": null,
+    "toStatus": "DRAFT",
+    "reason": null,
+    "changedBy": {
+     "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+     "name": "Karim Ahmed"
+    },
+    "changedBySupplierAccountId": null,
+    "createdAt": "2026-12-26T14:17:25.755Z"
+   },
+   {
+    "id": "b464deaf-09b6-4f9b-b28d-61ed7dd6752b",
+    "fromStatus": "DRAFT",
+    "toStatus": "WAITING_FOR_APPROVAL",
+    "reason": null,
+    "changedBy": {
+     "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+     "name": "Karim Ahmed"
+    },
+    "changedBySupplierAccountId": null,
+    "createdAt": "2026-12-26T14:17:25.788Z"
+   },
+   {
+    "id": "07c08f52-83e8-4dae-aacd-662d5d85a57a",
+    "fromStatus": "WAITING_FOR_APPROVAL",
+    "toStatus": "APPROVED",
+    "reason": null,
+    "changedBy": {
+     "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+     "name": "Karim Ahmed"
+    },
+    "changedBySupplierAccountId": null,
+    "createdAt": "2026-12-26T14:17:25.900Z"
+   }
+  ]
+ }
+}

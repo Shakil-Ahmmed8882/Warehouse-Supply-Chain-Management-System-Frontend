@@ -1,0 +1,3920 @@
+{
+ "owner GET /sales-orders?limit=50": [
+  {
+   "id": "b199891e-ab89-4702-9682-2720b55071e5",
+   "soNumber": "SO-9",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "PENDING",
+   "confirmedAt": null,
+   "creditOverrideReason": null,
+   "subtotalAmount": "2340.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "2340.00",
+   "amountPaid": "0.00",
+   "paymentStatus": "UNPAID",
+   "dueDate": null,
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": null,
+   "createdAt": "2026-12-26T14:17:30.955Z",
+   "updatedAt": "2026-12-26T14:17:30.955Z",
+   "shop": {
+    "id": "845f8e87-7283-4b58-9aad-d19b18ff8934",
+    "name": "Green Corner Shop"
+   },
+   "area": "Dhanmondi",
+   "enteredBy": {
+    "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+    "name": "Rana Hossain"
+   },
+   "salesRep": {
+    "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+    "name": "Rana Hossain"
+   },
+   "confirmedBy": null,
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 1,
+   "pieces": 6
+  },
+  {
+   "id": "334439d3-6308-4479-9a25-59cca4f96b8a",
+   "soNumber": "SO-8",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "CONFIRMED",
+   "confirmedAt": "2026-12-26T19:09:40.484Z",
+   "creditOverrideReason": null,
+   "subtotalAmount": "600.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "600.00",
+   "amountPaid": "0.00",
+   "paymentStatus": "UNPAID",
+   "dueDate": null,
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": null,
+   "createdAt": "2026-12-26T14:17:30.872Z",
+   "updatedAt": "2026-12-26T19:09:40.490Z",
+   "shop": {
+    "id": "37da7e1c-d328-4207-abb8-cfb512fb0cd9",
+    "name": "Bhai Bhai Store"
+   },
+   "area": "Mirpur",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "salesRep": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+    "name": "Karim Ahmed"
+   },
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 1,
+   "pieces": 24
+  },
+  {
+   "id": "32b4fc86-dd40-436c-9ee6-5c30ba560848",
+   "soNumber": "SO-7",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "CONFIRMED",
+   "confirmedAt": "2026-12-26T14:17:30.828Z",
+   "creditOverrideReason": null,
+   "subtotalAmount": "3240.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "3240.00",
+   "amountPaid": "0.00",
+   "paymentStatus": "UNPAID",
+   "dueDate": null,
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": null,
+   "createdAt": "2026-12-26T14:17:30.772Z",
+   "updatedAt": "2026-12-26T14:17:30.828Z",
+   "shop": {
+    "id": "845f8e87-7283-4b58-9aad-d19b18ff8934",
+    "name": "Green Corner Shop"
+   },
+   "area": "Dhanmondi",
+   "enteredBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "salesRep": null,
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 2,
+   "pieces": 108
+  },
+  {
+   "id": "bea4c290-4c53-4546-b409-1154be8e357e",
+   "soNumber": "SO-6",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "PICKING",
+   "confirmedAt": "2026-12-26T14:17:30.663Z",
+   "creditOverrideReason": null,
+   "subtotalAmount": "3480.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "3480.00",
+   "amountPaid": "0.00",
+   "paymentStatus": "UNPAID",
+   "dueDate": null,
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": null,
+   "createdAt": "2026-12-26T14:17:30.576Z",
+   "updatedAt": "2026-12-26T14:17:30.712Z",
+   "shop": {
+    "id": "01ae0a5e-6432-43c6-8d80-a06858d86fb3",
+    "name": "New Madina Store"
+   },
+   "area": "Uttara",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "salesRep": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 2,
+   "pieces": 32
+  },
+  {
+   "id": "860056a4-c863-476f-97e3-0139a329bd40",
+   "soNumber": "SO-5",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "PACKED",
+   "confirmedAt": "2026-12-26T14:17:30.342Z",
+   "creditOverrideReason": null,
+   "subtotalAmount": "1700.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "1700.00",
+   "amountPaid": "0.00",
+   "paymentStatus": "UNPAID",
+   "dueDate": null,
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": null,
+   "createdAt": "2026-12-26T14:17:30.286Z",
+   "updatedAt": "2026-12-26T14:17:30.526Z",
+   "shop": {
+    "id": "43e9dac1-8005-4f80-a83d-5852068801f6",
+    "name": "Rupali Traders"
+   },
+   "area": "Banani",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "salesRep": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 2,
+   "pieces": 34
+  },
+  {
+   "id": "b2fb8f20-29ee-4d3f-8c3e-85b55e05bf72",
+   "soNumber": "SO-4",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "PACKED",
+   "confirmedAt": "2026-12-26T14:17:30.063Z",
+   "creditOverrideReason": null,
+   "subtotalAmount": "1440.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "1440.00",
+   "amountPaid": "0.00",
+   "paymentStatus": "UNPAID",
+   "dueDate": null,
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": null,
+   "createdAt": "2026-12-26T14:17:30.013Z",
+   "updatedAt": "2026-12-26T14:17:30.218Z",
+   "shop": {
+    "id": "37da7e1c-d328-4207-abb8-cfb512fb0cd9",
+    "name": "Bhai Bhai Store"
+   },
+   "area": "Mirpur",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "salesRep": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 1,
+   "pieces": 96
+  },
+  {
+   "id": "afd01364-52c6-4b0a-aaa7-e28c2fb45042",
+   "soNumber": "SO-3",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "OUT_FOR_DELIVERY",
+   "confirmedAt": "2026-12-26T14:17:29.746Z",
+   "creditOverrideReason": null,
+   "subtotalAmount": "1800.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "1800.00",
+   "amountPaid": "0.00",
+   "paymentStatus": "UNPAID",
+   "dueDate": null,
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": null,
+   "createdAt": "2026-12-26T14:17:29.696Z",
+   "updatedAt": "2026-12-26T14:17:29.977Z",
+   "shop": {
+    "id": "01ae0a5e-6432-43c6-8d80-a06858d86fb3",
+    "name": "New Madina Store"
+   },
+   "area": "Uttara",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "salesRep": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 1,
+   "pieces": 72
+  },
+  {
+   "id": "d35e5ba0-9036-4cdb-a10a-32e19ab94488",
+   "soNumber": "SO-2",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "DELIVERED",
+   "confirmedAt": "2026-12-26T14:17:28.685Z",
+   "creditOverrideReason": null,
+   "subtotalAmount": "6360.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "6360.00",
+   "amountPaid": "2000.00",
+   "paymentStatus": "PARTLY_PAID",
+   "dueDate": "2027-01-10",
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": "2026-12-26T14:17:29.349Z",
+   "createdAt": "2026-12-26T14:17:28.594Z",
+   "updatedAt": "2026-12-26T14:17:29.390Z",
+   "shop": {
+    "id": "43e9dac1-8005-4f80-a83d-5852068801f6",
+    "name": "Rupali Traders"
+   },
+   "area": "Banani",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "salesRep": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 2,
+   "pieces": 52
+  },
+  {
+   "id": "2f88ba4e-13dd-445d-a001-e519eba4885d",
+   "soNumber": "SO-1",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "DELIVERED",
+   "confirmedAt": "2026-12-26T14:17:27.962Z",
+   "creditOverrideReason": null,
+   "subtotalAmount": "1920.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "1920.00",
+   "amountPaid": "1920.00",
+   "paymentStatus": "PAID",
+   "dueDate": "2027-01-10",
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": "2026-12-26T14:17:28.503Z",
+   "createdAt": "2026-12-26T14:17:27.776Z",
+   "updatedAt": "2026-12-26T14:17:28.545Z",
+   "shop": {
+    "id": "37da7e1c-d328-4207-abb8-cfb512fb0cd9",
+    "name": "Bhai Bhai Store"
+   },
+   "area": "Mirpur",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "salesRep": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 2,
+   "pieces": 96
+  }
+ ],
+ "owner GET /sales-orders/b199891e-ab89-4702-9682-2720b55071e5": {
+  "id": "b199891e-ab89-4702-9682-2720b55071e5",
+  "soNumber": "SO-9",
+  "warehouse": {
+   "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+   "name": "Dhaka Main",
+   "code": "DHK"
+  },
+  "status": "PENDING",
+  "confirmedAt": null,
+  "creditOverrideReason": null,
+  "subtotalAmount": "2340.00",
+  "discountType": null,
+  "discountValue": null,
+  "discountAmount": "0.00",
+  "totalAmount": "2340.00",
+  "amountPaid": "0.00",
+  "paymentStatus": "UNPAID",
+  "dueDate": null,
+  "requestedDeliveryDate": "2026-12-27",
+  "deliveredAt": null,
+  "createdAt": "2026-12-26T14:17:30.955Z",
+  "updatedAt": "2026-12-26T14:17:30.955Z",
+  "shop": {
+   "id": "845f8e87-7283-4b58-9aad-d19b18ff8934",
+   "name": "Green Corner Shop",
+   "contactPerson": "Monir Hossain",
+   "phone": "01700002004",
+   "email": null,
+   "area": "Dhanmondi",
+   "address": "7 Dhanmondi Road, Dhaka",
+   "paymentTermsDays": 15,
+   "creditLimit": "50000.00",
+   "due": "0.00",
+   "balance": "0.00"
+  },
+  "area": "Dhanmondi",
+  "enteredBy": {
+   "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+   "name": "Rana Hossain"
+  },
+  "salesRep": {
+   "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+   "name": "Rana Hossain"
+  },
+  "confirmedBy": null,
+  "discountGivenBy": null,
+  "isOverdue": false,
+  "lineCount": 1,
+  "pieces": 6,
+  "deliveryAddress": "7 Dhanmondi Road, Dhaka",
+  "notes": null,
+  "items": [
+   {
+    "id": "bc5d646d-626d-4ec3-bacc-042d7a6c99af",
+    "product": {
+     "id": "1fb24847-b25f-4526-b749-c094dc3266d3",
+     "name": "Miniket rice 5 kg",
+     "sku": "RICE-01"
+    },
+    "quantityOrdered": 6,
+    "unitSellingPrice": "390.00",
+    "unitBuyingCost": "340.00",
+    "quantityAccepted": null,
+    "lineTotal": "2340.00",
+    "available": 100,
+    "quantityShort": 0,
+    "reservations": []
+   }
+  ],
+  "delivery": null,
+  "invoices": [],
+  "statusHistory": [
+   {
+    "id": "a2a8b4a0-71ad-4ed4-80e7-a7563df78ffa",
+    "fromStatus": null,
+    "toStatus": "PENDING",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:30.962Z",
+    "changedBy": {
+     "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+     "name": "Rana Hossain"
+    }
+   }
+  ]
+ },
+ "owner GET /sales-orders/334439d3-6308-4479-9a25-59cca4f96b8a": {
+  "id": "334439d3-6308-4479-9a25-59cca4f96b8a",
+  "soNumber": "SO-8",
+  "warehouse": {
+   "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+   "name": "Dhaka Main",
+   "code": "DHK"
+  },
+  "status": "CONFIRMED",
+  "confirmedAt": "2026-12-26T19:09:40.484Z",
+  "creditOverrideReason": null,
+  "subtotalAmount": "600.00",
+  "discountType": null,
+  "discountValue": null,
+  "discountAmount": "0.00",
+  "totalAmount": "600.00",
+  "amountPaid": "0.00",
+  "paymentStatus": "UNPAID",
+  "dueDate": null,
+  "requestedDeliveryDate": "2026-12-27",
+  "deliveredAt": null,
+  "createdAt": "2026-12-26T14:17:30.872Z",
+  "updatedAt": "2026-12-26T19:09:40.490Z",
+  "shop": {
+   "id": "37da7e1c-d328-4207-abb8-cfb512fb0cd9",
+   "name": "Bhai Bhai Store",
+   "contactPerson": "Abdul Malek",
+   "phone": "01700002001",
+   "email": null,
+   "area": "Mirpur",
+   "address": "4 Mirpur Road, Dhaka",
+   "paymentTermsDays": 15,
+   "creditLimit": "50000.00",
+   "due": "0.00",
+   "balance": "0.00"
+  },
+  "area": "Mirpur",
+  "enteredBy": {
+   "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+   "name": "Sumi Akter"
+  },
+  "salesRep": {
+   "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+   "name": "Sumi Akter"
+  },
+  "confirmedBy": {
+   "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+   "name": "Karim Ahmed"
+  },
+  "discountGivenBy": null,
+  "isOverdue": false,
+  "lineCount": 1,
+  "pieces": 24,
+  "deliveryAddress": "4 Mirpur Road, Dhaka",
+  "notes": null,
+  "items": [
+   {
+    "id": "424565ab-e86a-462b-87a7-0cc955e48679",
+    "product": {
+     "id": "17bdf515-7a32-4fd1-9933-b483b5a12549",
+     "name": "Mango juice 250 ml",
+     "sku": "MANGO-01"
+    },
+    "quantityOrdered": 24,
+    "unitSellingPrice": "25.00",
+    "unitBuyingCost": "18.00",
+    "quantityAccepted": null,
+    "lineTotal": "600.00",
+    "available": 306,
+    "quantityShort": 0,
+    "reservations": [
+     {
+      "id": "f0357984-a5bd-49e2-b5d9-cb61932a00b0",
+      "quantity": 24,
+      "pickedQuantity": 0,
+      "status": "ACTIVE",
+      "shelf": {
+       "id": "a4e320a3-bbdd-4f66-8a0f-5508e46555db",
+       "code": "B-05",
+       "type": "SHELF"
+      },
+      "batch": {
+       "id": "91ab84e3-c405-45b4-aa4a-c21332fdcbdd",
+       "batchNumber": "B-O-1-1",
+       "expiryDate": "2027-01-20"
+      }
+     }
+    ]
+   }
+  ],
+  "delivery": null,
+  "invoices": [],
+  "statusHistory": [
+   {
+    "id": "8e5e1979-5a39-422b-89f9-5048a4ad4cf5",
+    "fromStatus": null,
+    "toStatus": "PENDING",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:30.877Z",
+    "changedBy": {
+     "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+     "name": "Sumi Akter"
+    }
+   },
+   {
+    "id": "26f7f21c-015a-464b-bd15-414fcf9e2612",
+    "fromStatus": "PENDING",
+    "toStatus": "CONFIRMED",
+    "reason": null,
+    "createdAt": "2026-12-26T19:09:40.497Z",
+    "changedBy": {
+     "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+     "name": "Karim Ahmed"
+    }
+   }
+  ]
+ },
+ "owner GET /sales-orders/32b4fc86-dd40-436c-9ee6-5c30ba560848": {
+  "id": "32b4fc86-dd40-436c-9ee6-5c30ba560848",
+  "soNumber": "SO-7",
+  "warehouse": {
+   "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+   "name": "Dhaka Main",
+   "code": "DHK"
+  },
+  "status": "CONFIRMED",
+  "confirmedAt": "2026-12-26T14:17:30.828Z",
+  "creditOverrideReason": null,
+  "subtotalAmount": "3240.00",
+  "discountType": null,
+  "discountValue": null,
+  "discountAmount": "0.00",
+  "totalAmount": "3240.00",
+  "amountPaid": "0.00",
+  "paymentStatus": "UNPAID",
+  "dueDate": null,
+  "requestedDeliveryDate": "2026-12-27",
+  "deliveredAt": null,
+  "createdAt": "2026-12-26T14:17:30.772Z",
+  "updatedAt": "2026-12-26T14:17:30.828Z",
+  "shop": {
+   "id": "845f8e87-7283-4b58-9aad-d19b18ff8934",
+   "name": "Green Corner Shop",
+   "contactPerson": "Monir Hossain",
+   "phone": "01700002004",
+   "email": null,
+   "area": "Dhanmondi",
+   "address": "7 Dhanmondi Road, Dhaka",
+   "paymentTermsDays": 15,
+   "creditLimit": "50000.00",
+   "due": "0.00",
+   "balance": "0.00"
+  },
+  "area": "Dhanmondi",
+  "enteredBy": {
+   "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+   "name": "Nadia Rahman"
+  },
+  "salesRep": null,
+  "confirmedBy": {
+   "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+   "name": "Nadia Rahman"
+  },
+  "discountGivenBy": null,
+  "isOverdue": false,
+  "lineCount": 2,
+  "pieces": 108,
+  "deliveryAddress": "7 Dhanmondi Road, Dhaka",
+  "notes": null,
+  "items": [
+   {
+    "id": "cf3fca05-3d3e-4a16-8633-6bf65d61c614",
+    "product": {
+     "id": "a1926b76-aa4d-4a00-b1a4-9315eabed017",
+     "name": "Butter biscuit 200 g",
+     "sku": "BISCUIT-01"
+    },
+    "quantityOrdered": 60,
+    "unitSellingPrice": "42.00",
+    "unitBuyingCost": "32.00",
+    "quantityAccepted": null,
+    "lineTotal": "2520.00",
+    "available": 200,
+    "quantityShort": 0,
+    "reservations": [
+     {
+      "id": "dbfdb784-76dc-49d6-84e9-52fe90604304",
+      "quantity": 60,
+      "pickedQuantity": 0,
+      "status": "ACTIVE",
+      "shelf": {
+       "id": "1d2f78d7-fb80-4c22-8abb-756c0b2c0599",
+       "code": "B-02",
+       "type": "SHELF"
+      },
+      "batch": {
+       "id": "bbdb246f-f714-40e7-bf3e-fd986482aa6c",
+       "batchNumber": "B-O-1-3",
+       "expiryDate": "2027-08-23"
+      }
+     }
+    ]
+   },
+   {
+    "id": "6a3769dc-01d0-4bb0-b770-6ad60e8207f2",
+    "product": {
+     "id": "20cf77d6-27a6-4088-a4d0-dc598d11f117",
+     "name": "Mineral water 500 ml",
+     "sku": "WATER-01"
+    },
+    "quantityOrdered": 48,
+    "unitSellingPrice": "15.00",
+    "unitBuyingCost": "11.00",
+    "quantityAccepted": null,
+    "lineTotal": "720.00",
+    "available": 384,
+    "quantityShort": 0,
+    "reservations": [
+     {
+      "id": "e313008d-2746-4192-be25-a2403dca3066",
+      "quantity": 48,
+      "pickedQuantity": 0,
+      "status": "ACTIVE",
+      "shelf": {
+       "id": "08d064aa-1413-41f6-b000-846c37bb9dfa",
+       "code": "C-03",
+       "type": "SHELF"
+      },
+      "batch": {
+       "id": "c981242c-957a-49f4-a978-45e619830ba1",
+       "batchNumber": "B-O-1-2",
+       "expiryDate": "2027-08-23"
+      }
+     }
+    ]
+   }
+  ],
+  "delivery": null,
+  "invoices": [],
+  "statusHistory": [
+   {
+    "id": "ca3e5716-05ef-4124-ad3a-de778800d56c",
+    "fromStatus": null,
+    "toStatus": "PENDING",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:30.779Z",
+    "changedBy": {
+     "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+     "name": "Nadia Rahman"
+    }
+   },
+   {
+    "id": "aa50f457-a7b1-46ef-ab1e-6f4f57d08ed4",
+    "fromStatus": "PENDING",
+    "toStatus": "CONFIRMED",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:30.831Z",
+    "changedBy": {
+     "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+     "name": "Nadia Rahman"
+    }
+   }
+  ]
+ },
+ "owner GET /sales-orders/bea4c290-4c53-4546-b409-1154be8e357e": {
+  "id": "bea4c290-4c53-4546-b409-1154be8e357e",
+  "soNumber": "SO-6",
+  "warehouse": {
+   "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+   "name": "Dhaka Main",
+   "code": "DHK"
+  },
+  "status": "PICKING",
+  "confirmedAt": "2026-12-26T14:17:30.663Z",
+  "creditOverrideReason": null,
+  "subtotalAmount": "3480.00",
+  "discountType": null,
+  "discountValue": null,
+  "discountAmount": "0.00",
+  "totalAmount": "3480.00",
+  "amountPaid": "0.00",
+  "paymentStatus": "UNPAID",
+  "dueDate": null,
+  "requestedDeliveryDate": "2026-12-27",
+  "deliveredAt": null,
+  "createdAt": "2026-12-26T14:17:30.576Z",
+  "updatedAt": "2026-12-26T14:17:30.712Z",
+  "shop": {
+   "id": "01ae0a5e-6432-43c6-8d80-a06858d86fb3",
+   "name": "New Madina Store",
+   "contactPerson": "Jahangir Alam",
+   "phone": "01700002003",
+   "email": null,
+   "area": "Uttara",
+   "address": "6 Uttara Road, Dhaka",
+   "paymentTermsDays": 15,
+   "creditLimit": "50000.00",
+   "due": "0.00",
+   "balance": "0.00"
+  },
+  "area": "Uttara",
+  "enteredBy": {
+   "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+   "name": "Sumi Akter"
+  },
+  "salesRep": {
+   "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+   "name": "Sumi Akter"
+  },
+  "confirmedBy": {
+   "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+   "name": "Nadia Rahman"
+  },
+  "discountGivenBy": null,
+  "isOverdue": false,
+  "lineCount": 2,
+  "pieces": 32,
+  "deliveryAddress": "6 Uttara Road, Dhaka",
+  "notes": null,
+  "items": [
+   {
+    "id": "671ddbd5-288d-437f-8d54-b476fad52e82",
+    "product": {
+     "id": "1fb24847-b25f-4526-b749-c094dc3266d3",
+     "name": "Miniket rice 5 kg",
+     "sku": "RICE-01"
+    },
+    "quantityOrdered": 8,
+    "unitSellingPrice": "390.00",
+    "unitBuyingCost": "340.00",
+    "quantityAccepted": null,
+    "lineTotal": "3120.00",
+    "available": 100,
+    "quantityShort": 0,
+    "reservations": [
+     {
+      "id": "30af2adb-0408-4c32-820c-f022bfdf3f54",
+      "quantity": 8,
+      "pickedQuantity": 0,
+      "status": "ACTIVE",
+      "shelf": {
+       "id": "ece4cd5e-405f-435d-9f60-244653bc397d",
+       "code": "A-04",
+       "type": "SHELF"
+      },
+      "batch": {
+       "id": "2815f9a1-7d59-414c-a6f8-242c25dd23c7",
+       "batchNumber": "B-O-2-2",
+       "expiryDate": "2027-08-23"
+      }
+     }
+    ]
+   },
+   {
+    "id": "8c3be983-bedc-4581-9e85-db5d48aa5489",
+    "product": {
+     "id": "20cf77d6-27a6-4088-a4d0-dc598d11f117",
+     "name": "Mineral water 500 ml",
+     "sku": "WATER-01"
+    },
+    "quantityOrdered": 24,
+    "unitSellingPrice": "15.00",
+    "unitBuyingCost": "11.00",
+    "quantityAccepted": null,
+    "lineTotal": "360.00",
+    "available": 384,
+    "quantityShort": 0,
+    "reservations": [
+     {
+      "id": "308bfa28-213b-4f02-8305-e8c560a3bca0",
+      "quantity": 24,
+      "pickedQuantity": 0,
+      "status": "ACTIVE",
+      "shelf": {
+       "id": "08d064aa-1413-41f6-b000-846c37bb9dfa",
+       "code": "C-03",
+       "type": "SHELF"
+      },
+      "batch": {
+       "id": "c981242c-957a-49f4-a978-45e619830ba1",
+       "batchNumber": "B-O-1-2",
+       "expiryDate": "2027-08-23"
+      }
+     }
+    ]
+   }
+  ],
+  "delivery": null,
+  "invoices": [],
+  "statusHistory": [
+   {
+    "id": "a8f6133f-c928-4f99-949d-4ac33c64740d",
+    "fromStatus": null,
+    "toStatus": "PENDING",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:30.583Z",
+    "changedBy": {
+     "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+     "name": "Sumi Akter"
+    }
+   },
+   {
+    "id": "1367b32a-a33e-433f-a98f-dfbb9eb63f18",
+    "fromStatus": "PENDING",
+    "toStatus": "CONFIRMED",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:30.666Z",
+    "changedBy": {
+     "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+     "name": "Nadia Rahman"
+    }
+   },
+   {
+    "id": "d99e4a1f-d95c-48d1-a2fb-d25ad7fbecd7",
+    "fromStatus": "CONFIRMED",
+    "toStatus": "PICKING",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:30.714Z",
+    "changedBy": {
+     "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+     "name": "Rana Hossain"
+    }
+   }
+  ]
+ },
+ "owner GET /sales-orders/860056a4-c863-476f-97e3-0139a329bd40": {
+  "id": "860056a4-c863-476f-97e3-0139a329bd40",
+  "soNumber": "SO-5",
+  "warehouse": {
+   "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+   "name": "Dhaka Main",
+   "code": "DHK"
+  },
+  "status": "PACKED",
+  "confirmedAt": "2026-12-26T14:17:30.342Z",
+  "creditOverrideReason": null,
+  "subtotalAmount": "1700.00",
+  "discountType": null,
+  "discountValue": null,
+  "discountAmount": "0.00",
+  "totalAmount": "1700.00",
+  "amountPaid": "0.00",
+  "paymentStatus": "UNPAID",
+  "dueDate": null,
+  "requestedDeliveryDate": "2026-12-27",
+  "deliveredAt": null,
+  "createdAt": "2026-12-26T14:17:30.286Z",
+  "updatedAt": "2026-12-26T14:17:30.526Z",
+  "shop": {
+   "id": "43e9dac1-8005-4f80-a83d-5852068801f6",
+   "name": "Rupali Traders",
+   "contactPerson": "Shirin Sultana",
+   "phone": "01700002002",
+   "email": null,
+   "area": "Banani",
+   "address": "5 Banani Road, Dhaka",
+   "paymentTermsDays": 15,
+   "creditLimit": "50000.00",
+   "due": "4360.00",
+   "balance": "0.00"
+  },
+  "area": "Banani",
+  "enteredBy": {
+   "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+   "name": "Sumi Akter"
+  },
+  "salesRep": {
+   "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+   "name": "Sumi Akter"
+  },
+  "confirmedBy": {
+   "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+   "name": "Nadia Rahman"
+  },
+  "discountGivenBy": null,
+  "isOverdue": false,
+  "lineCount": 2,
+  "pieces": 34,
+  "deliveryAddress": "5 Banani Road, Dhaka",
+  "notes": null,
+  "items": [
+   {
+    "id": "c1401c21-ea66-4d9f-97e9-e6b57ba33807",
+    "product": {
+     "id": "42256679-0520-4ab1-8269-f29b982efaae",
+     "name": "Wheat flour 2 kg",
+     "sku": "FLOUR-01"
+    },
+    "quantityOrdered": 10,
+    "unitSellingPrice": "110.00",
+    "unitBuyingCost": "92.00",
+    "quantityAccepted": null,
+    "lineTotal": "1100.00",
+    "available": 40,
+    "quantityShort": 0,
+    "reservations": [
+     {
+      "id": "b1e99201-1f04-49d8-bec3-55e59b29bfa9",
+      "quantity": 10,
+      "pickedQuantity": 10,
+      "status": "ACTIVE",
+      "shelf": {
+       "id": "b0236d94-2646-45d0-9118-6f5a4000c27a",
+       "code": "A-01",
+       "type": "SHELF"
+      },
+      "batch": {
+       "id": "121de7f0-cbd0-412a-8c81-52c9c791f3f8",
+       "batchNumber": "B-O-2-1",
+       "expiryDate": "2027-01-20"
+      }
+     }
+    ]
+   },
+   {
+    "id": "1b2aa5e1-dca7-4804-a7e5-0148817d5613",
+    "product": {
+     "id": "17bdf515-7a32-4fd1-9933-b483b5a12549",
+     "name": "Mango juice 250 ml",
+     "sku": "MANGO-01"
+    },
+    "quantityOrdered": 24,
+    "unitSellingPrice": "25.00",
+    "unitBuyingCost": "18.00",
+    "quantityAccepted": null,
+    "lineTotal": "600.00",
+    "available": 306,
+    "quantityShort": 0,
+    "reservations": [
+     {
+      "id": "a2703179-ac6e-4891-96d9-d256c11daa37",
+      "quantity": 24,
+      "pickedQuantity": 24,
+      "status": "ACTIVE",
+      "shelf": {
+       "id": "a4e320a3-bbdd-4f66-8a0f-5508e46555db",
+       "code": "B-05",
+       "type": "SHELF"
+      },
+      "batch": {
+       "id": "91ab84e3-c405-45b4-aa4a-c21332fdcbdd",
+       "batchNumber": "B-O-1-1",
+       "expiryDate": "2027-01-20"
+      }
+     }
+    ]
+   }
+  ],
+  "delivery": null,
+  "invoices": [
+   {
+    "id": "1a84059f-e026-4203-a88d-472a39c3e3e7",
+    "invoiceNumber": "INV-5",
+    "revisionNo": 1,
+    "isCurrent": true
+   }
+  ],
+  "statusHistory": [
+   {
+    "id": "382bc1c3-c003-44c3-8986-1a7270fe3a31",
+    "fromStatus": null,
+    "toStatus": "PENDING",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:30.292Z",
+    "changedBy": {
+     "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+     "name": "Sumi Akter"
+    }
+   },
+   {
+    "id": "a771a2af-667e-4473-9dae-a10675c814e2",
+    "fromStatus": "PENDING",
+    "toStatus": "CONFIRMED",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:30.344Z",
+    "changedBy": {
+     "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+     "name": "Nadia Rahman"
+    }
+   },
+   {
+    "id": "7c44cb5a-f08e-4b85-b7e8-ee3e514261d6",
+    "fromStatus": "CONFIRMED",
+    "toStatus": "PICKING",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:30.379Z",
+    "changedBy": {
+     "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+     "name": "Rana Hossain"
+    }
+   },
+   {
+    "id": "c10eabd0-1043-4c73-8e84-10a3434e5c18",
+    "fromStatus": "PICKING",
+    "toStatus": "PACKED",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:30.528Z",
+    "changedBy": {
+     "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+     "name": "Rana Hossain"
+    }
+   }
+  ]
+ },
+ "owner GET /sales-orders/b2fb8f20-29ee-4d3f-8c3e-85b55e05bf72": {
+  "id": "b2fb8f20-29ee-4d3f-8c3e-85b55e05bf72",
+  "soNumber": "SO-4",
+  "warehouse": {
+   "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+   "name": "Dhaka Main",
+   "code": "DHK"
+  },
+  "status": "PACKED",
+  "confirmedAt": "2026-12-26T14:17:30.063Z",
+  "creditOverrideReason": null,
+  "subtotalAmount": "1440.00",
+  "discountType": null,
+  "discountValue": null,
+  "discountAmount": "0.00",
+  "totalAmount": "1440.00",
+  "amountPaid": "0.00",
+  "paymentStatus": "UNPAID",
+  "dueDate": null,
+  "requestedDeliveryDate": "2026-12-27",
+  "deliveredAt": null,
+  "createdAt": "2026-12-26T14:17:30.013Z",
+  "updatedAt": "2026-12-26T14:17:30.218Z",
+  "shop": {
+   "id": "37da7e1c-d328-4207-abb8-cfb512fb0cd9",
+   "name": "Bhai Bhai Store",
+   "contactPerson": "Abdul Malek",
+   "phone": "01700002001",
+   "email": null,
+   "area": "Mirpur",
+   "address": "4 Mirpur Road, Dhaka",
+   "paymentTermsDays": 15,
+   "creditLimit": "50000.00",
+   "due": "0.00",
+   "balance": "0.00"
+  },
+  "area": "Mirpur",
+  "enteredBy": {
+   "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+   "name": "Sumi Akter"
+  },
+  "salesRep": {
+   "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+   "name": "Sumi Akter"
+  },
+  "confirmedBy": {
+   "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+   "name": "Nadia Rahman"
+  },
+  "discountGivenBy": null,
+  "isOverdue": false,
+  "lineCount": 1,
+  "pieces": 96,
+  "deliveryAddress": "4 Mirpur Road, Dhaka",
+  "notes": null,
+  "items": [
+   {
+    "id": "1e0932d9-9af6-4869-a739-9204414689d0",
+    "product": {
+     "id": "20cf77d6-27a6-4088-a4d0-dc598d11f117",
+     "name": "Mineral water 500 ml",
+     "sku": "WATER-01"
+    },
+    "quantityOrdered": 96,
+    "unitSellingPrice": "15.00",
+    "unitBuyingCost": "11.00",
+    "quantityAccepted": null,
+    "lineTotal": "1440.00",
+    "available": 384,
+    "quantityShort": 0,
+    "reservations": [
+     {
+      "id": "0cd1c7ee-2341-480f-8203-18dff6b9c1eb",
+      "quantity": 96,
+      "pickedQuantity": 96,
+      "status": "ACTIVE",
+      "shelf": {
+       "id": "08d064aa-1413-41f6-b000-846c37bb9dfa",
+       "code": "C-03",
+       "type": "SHELF"
+      },
+      "batch": {
+       "id": "c981242c-957a-49f4-a978-45e619830ba1",
+       "batchNumber": "B-O-1-2",
+       "expiryDate": "2027-08-23"
+      }
+     }
+    ]
+   }
+  ],
+  "delivery": {
+   "id": "8b9a2b72-e207-4e83-9801-a0fb0887b429",
+   "salesOrder": {
+    "id": "b2fb8f20-29ee-4d3f-8c3e-85b55e05bf72",
+    "soNumber": "SO-4"
+   },
+   "attemptNo": 1,
+   "assignedTo": {
+    "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+    "name": "Rana Hossain"
+   },
+   "status": "ASSIGNED",
+   "trackingToken": null,
+   "codeSentAt": null,
+   "wrongCodeCount": 0,
+   "dispatchedAt": null,
+   "completedAt": null,
+   "failureReason": null,
+   "failureOutcome": null,
+   "overrideBy": null,
+   "note": null,
+   "createdAt": "2026-12-26T14:17:30.257Z",
+   "updatedAt": "2026-12-26T14:17:30.257Z",
+   "shop": {
+    "id": "37da7e1c-d328-4207-abb8-cfb512fb0cd9",
+    "name": "Bhai Bhai Store",
+    "phone": "01700002001",
+    "email": null,
+    "address": "4 Mirpur Road, Dhaka",
+    "area": "Mirpur"
+   },
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "orderStatus": "PACKED",
+   "pieces": 96,
+   "totalAmount": "1440.00",
+   "codeTriesLeft": 5
+  },
+  "invoices": [
+   {
+    "id": "74decadc-ce66-429c-8316-59a8701b4fd0",
+    "invoiceNumber": "INV-4",
+    "revisionNo": 1,
+    "isCurrent": true
+   }
+  ],
+  "statusHistory": [
+   {
+    "id": "43185ddc-acdb-4b55-b92d-160ac5e8fe31",
+    "fromStatus": null,
+    "toStatus": "PENDING",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:30.018Z",
+    "changedBy": {
+     "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+     "name": "Sumi Akter"
+    }
+   },
+   {
+    "id": "5a877de9-5e17-41c0-a5a4-dc6039c9281e",
+    "fromStatus": "PENDING",
+    "toStatus": "CONFIRMED",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:30.066Z",
+    "changedBy": {
+     "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+     "name": "Nadia Rahman"
+    }
+   },
+   {
+    "id": "657b2d3c-637c-47f6-93cd-8fd536dc6612",
+    "fromStatus": "CONFIRMED",
+    "toStatus": "PICKING",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:30.108Z",
+    "changedBy": {
+     "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+     "name": "Rana Hossain"
+    }
+   },
+   {
+    "id": "8d118c15-b147-4efd-8d8f-6861a8354312",
+    "fromStatus": "PICKING",
+    "toStatus": "PACKED",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:30.220Z",
+    "changedBy": {
+     "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+     "name": "Rana Hossain"
+    }
+   }
+  ]
+ },
+ "owner GET /sales-orders/afd01364-52c6-4b0a-aaa7-e28c2fb45042": {
+  "id": "afd01364-52c6-4b0a-aaa7-e28c2fb45042",
+  "soNumber": "SO-3",
+  "warehouse": {
+   "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+   "name": "Dhaka Main",
+   "code": "DHK"
+  },
+  "status": "OUT_FOR_DELIVERY",
+  "confirmedAt": "2026-12-26T14:17:29.746Z",
+  "creditOverrideReason": null,
+  "subtotalAmount": "1800.00",
+  "discountType": null,
+  "discountValue": null,
+  "discountAmount": "0.00",
+  "totalAmount": "1800.00",
+  "amountPaid": "0.00",
+  "paymentStatus": "UNPAID",
+  "dueDate": null,
+  "requestedDeliveryDate": "2026-12-27",
+  "deliveredAt": null,
+  "createdAt": "2026-12-26T14:17:29.696Z",
+  "updatedAt": "2026-12-26T14:17:29.977Z",
+  "shop": {
+   "id": "01ae0a5e-6432-43c6-8d80-a06858d86fb3",
+   "name": "New Madina Store",
+   "contactPerson": "Jahangir Alam",
+   "phone": "01700002003",
+   "email": null,
+   "area": "Uttara",
+   "address": "6 Uttara Road, Dhaka",
+   "paymentTermsDays": 15,
+   "creditLimit": "50000.00",
+   "due": "0.00",
+   "balance": "0.00"
+  },
+  "area": "Uttara",
+  "enteredBy": {
+   "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+   "name": "Sumi Akter"
+  },
+  "salesRep": {
+   "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+   "name": "Sumi Akter"
+  },
+  "confirmedBy": {
+   "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+   "name": "Nadia Rahman"
+  },
+  "discountGivenBy": null,
+  "isOverdue": false,
+  "lineCount": 1,
+  "pieces": 72,
+  "deliveryAddress": "6 Uttara Road, Dhaka",
+  "notes": null,
+  "items": [
+   {
+    "id": "a438614c-35fc-4775-8e69-eb46f2ab63e4",
+    "product": {
+     "id": "17bdf515-7a32-4fd1-9933-b483b5a12549",
+     "name": "Mango juice 250 ml",
+     "sku": "MANGO-01"
+    },
+    "quantityOrdered": 72,
+    "unitSellingPrice": "25.00",
+    "unitBuyingCost": "18.00",
+    "quantityAccepted": null,
+    "lineTotal": "1800.00",
+    "available": 306,
+    "quantityShort": 0,
+    "reservations": [
+     {
+      "id": "0c14d8b2-13c3-49bd-9d96-50f6f6629b9f",
+      "quantity": 72,
+      "pickedQuantity": 72,
+      "status": "FULFILLED",
+      "shelf": {
+       "id": "a4e320a3-bbdd-4f66-8a0f-5508e46555db",
+       "code": "B-05",
+       "type": "SHELF"
+      },
+      "batch": {
+       "id": "91ab84e3-c405-45b4-aa4a-c21332fdcbdd",
+       "batchNumber": "B-O-1-1",
+       "expiryDate": "2027-01-20"
+      }
+     }
+    ]
+   }
+  ],
+  "delivery": {
+   "id": "d2a7e771-c8ed-4c29-821b-25f204753338",
+   "salesOrder": {
+    "id": "afd01364-52c6-4b0a-aaa7-e28c2fb45042",
+    "soNumber": "SO-3"
+   },
+   "attemptNo": 1,
+   "assignedTo": {
+    "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+    "name": "Rana Hossain"
+   },
+   "status": "OUT",
+   "trackingToken": null,
+   "codeSentAt": null,
+   "wrongCodeCount": 0,
+   "dispatchedAt": "2026-12-26T14:17:29.975Z",
+   "completedAt": null,
+   "failureReason": null,
+   "failureOutcome": null,
+   "overrideBy": null,
+   "note": null,
+   "createdAt": "2026-12-26T14:17:29.936Z",
+   "updatedAt": "2026-12-26T14:17:29.975Z",
+   "shop": {
+    "id": "01ae0a5e-6432-43c6-8d80-a06858d86fb3",
+    "name": "New Madina Store",
+    "phone": "01700002003",
+    "email": null,
+    "address": "6 Uttara Road, Dhaka",
+    "area": "Uttara"
+   },
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "orderStatus": "OUT_FOR_DELIVERY",
+   "pieces": 72,
+   "totalAmount": "1800.00",
+   "codeTriesLeft": 5
+  },
+  "invoices": [
+   {
+    "id": "252f5b99-830c-4767-b584-869e3583dc4b",
+    "invoiceNumber": "INV-3",
+    "revisionNo": 1,
+    "isCurrent": true
+   }
+  ],
+  "statusHistory": [
+   {
+    "id": "1d786560-f2ec-4c4d-a8ed-e418315d459c",
+    "fromStatus": null,
+    "toStatus": "PENDING",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:29.701Z",
+    "changedBy": {
+     "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+     "name": "Sumi Akter"
+    }
+   },
+   {
+    "id": "81ec0cf9-3027-46b6-82f4-20a300f95abf",
+    "fromStatus": "PENDING",
+    "toStatus": "CONFIRMED",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:29.747Z",
+    "changedBy": {
+     "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+     "name": "Nadia Rahman"
+    }
+   },
+   {
+    "id": "55f3106c-2495-4b2f-924c-b51815530bc1",
+    "fromStatus": "CONFIRMED",
+    "toStatus": "PICKING",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:29.781Z",
+    "changedBy": {
+     "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+     "name": "Rana Hossain"
+    }
+   },
+   {
+    "id": "9ee1c89b-53de-4c4a-a225-68806dfe59f1",
+    "fromStatus": "PICKING",
+    "toStatus": "PACKED",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:29.899Z",
+    "changedBy": {
+     "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+     "name": "Rana Hossain"
+    }
+   },
+   {
+    "id": "bdebc62e-6d1b-4687-8235-d0dff34caa57",
+    "fromStatus": "PACKED",
+    "toStatus": "OUT_FOR_DELIVERY",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:29.979Z",
+    "changedBy": {
+     "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+     "name": "Rana Hossain"
+    }
+   }
+  ]
+ },
+ "owner GET /sales-orders/d35e5ba0-9036-4cdb-a10a-32e19ab94488": {
+  "id": "d35e5ba0-9036-4cdb-a10a-32e19ab94488",
+  "soNumber": "SO-2",
+  "warehouse": {
+   "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+   "name": "Dhaka Main",
+   "code": "DHK"
+  },
+  "status": "DELIVERED",
+  "confirmedAt": "2026-12-26T14:17:28.685Z",
+  "creditOverrideReason": null,
+  "subtotalAmount": "6360.00",
+  "discountType": null,
+  "discountValue": null,
+  "discountAmount": "0.00",
+  "totalAmount": "6360.00",
+  "amountPaid": "2000.00",
+  "paymentStatus": "PARTLY_PAID",
+  "dueDate": "2027-01-10",
+  "requestedDeliveryDate": "2026-12-27",
+  "deliveredAt": "2026-12-26T14:17:29.349Z",
+  "createdAt": "2026-12-26T14:17:28.594Z",
+  "updatedAt": "2026-12-26T14:17:29.390Z",
+  "shop": {
+   "id": "43e9dac1-8005-4f80-a83d-5852068801f6",
+   "name": "Rupali Traders",
+   "contactPerson": "Shirin Sultana",
+   "phone": "01700002002",
+   "email": null,
+   "area": "Banani",
+   "address": "5 Banani Road, Dhaka",
+   "paymentTermsDays": 15,
+   "creditLimit": "50000.00",
+   "due": "4360.00",
+   "balance": "0.00"
+  },
+  "area": "Banani",
+  "enteredBy": {
+   "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+   "name": "Sumi Akter"
+  },
+  "salesRep": {
+   "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+   "name": "Sumi Akter"
+  },
+  "confirmedBy": {
+   "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+   "name": "Nadia Rahman"
+  },
+  "discountGivenBy": null,
+  "isOverdue": false,
+  "lineCount": 2,
+  "pieces": 52,
+  "deliveryAddress": "5 Banani Road, Dhaka",
+  "notes": null,
+  "items": [
+   {
+    "id": "bacc2c24-b2dc-4b7c-b27c-b8c68131339c",
+    "product": {
+     "id": "1fb24847-b25f-4526-b749-c094dc3266d3",
+     "name": "Miniket rice 5 kg",
+     "sku": "RICE-01"
+    },
+    "quantityOrdered": 12,
+    "unitSellingPrice": "390.00",
+    "unitBuyingCost": "340.00",
+    "quantityAccepted": 12,
+    "lineTotal": "4680.00",
+    "available": 100,
+    "quantityShort": 0,
+    "reservations": [
+     {
+      "id": "8b3404dd-9d56-477e-ac3e-2d096cc47953",
+      "quantity": 12,
+      "pickedQuantity": 12,
+      "status": "FULFILLED",
+      "shelf": {
+       "id": "ece4cd5e-405f-435d-9f60-244653bc397d",
+       "code": "A-04",
+       "type": "SHELF"
+      },
+      "batch": {
+       "id": "2815f9a1-7d59-414c-a6f8-242c25dd23c7",
+       "batchNumber": "B-O-2-2",
+       "expiryDate": "2027-08-23"
+      }
+     }
+    ]
+   },
+   {
+    "id": "99768281-f4ba-4705-9354-ad32f89183e6",
+    "product": {
+     "id": "a1926b76-aa4d-4a00-b1a4-9315eabed017",
+     "name": "Butter biscuit 200 g",
+     "sku": "BISCUIT-01"
+    },
+    "quantityOrdered": 40,
+    "unitSellingPrice": "42.00",
+    "unitBuyingCost": "32.00",
+    "quantityAccepted": 40,
+    "lineTotal": "1680.00",
+    "available": 200,
+    "quantityShort": 0,
+    "reservations": [
+     {
+      "id": "13792a69-7a2b-47b0-a3c3-a3a4d1d02aeb",
+      "quantity": 40,
+      "pickedQuantity": 40,
+      "status": "FULFILLED",
+      "shelf": {
+       "id": "1d2f78d7-fb80-4c22-8abb-756c0b2c0599",
+       "code": "B-02",
+       "type": "SHELF"
+      },
+      "batch": {
+       "id": "bbdb246f-f714-40e7-bf3e-fd986482aa6c",
+       "batchNumber": "B-O-1-3",
+       "expiryDate": "2027-08-23"
+      }
+     }
+    ]
+   }
+  ],
+  "delivery": {
+   "id": "f2ae5a81-29d1-45d9-8b7e-48c0eb03d27e",
+   "salesOrder": {
+    "id": "d35e5ba0-9036-4cdb-a10a-32e19ab94488",
+    "soNumber": "SO-2"
+   },
+   "attemptNo": 1,
+   "assignedTo": {
+    "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+    "name": "Rana Hossain"
+   },
+   "status": "DELIVERED",
+   "trackingToken": null,
+   "codeSentAt": null,
+   "wrongCodeCount": 0,
+   "dispatchedAt": "2026-12-26T14:17:29.320Z",
+   "completedAt": "2026-12-26T14:17:29.349Z",
+   "failureReason": null,
+   "failureOutcome": null,
+   "overrideBy": null,
+   "note": null,
+   "createdAt": "2026-12-26T14:17:29.282Z",
+   "updatedAt": "2026-12-26T14:17:29.349Z",
+   "shop": {
+    "id": "43e9dac1-8005-4f80-a83d-5852068801f6",
+    "name": "Rupali Traders",
+    "phone": "01700002002",
+    "email": null,
+    "address": "5 Banani Road, Dhaka",
+    "area": "Banani"
+   },
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "orderStatus": "DELIVERED",
+   "pieces": 52,
+   "totalAmount": "6360.00",
+   "codeTriesLeft": 5
+  },
+  "invoices": [
+   {
+    "id": "da648fd8-d75d-4740-9bf5-e92ceceb2640",
+    "invoiceNumber": "INV-2",
+    "revisionNo": 1,
+    "isCurrent": true
+   }
+  ],
+  "statusHistory": [
+   {
+    "id": "18549741-dce6-4650-9cd3-6c276cccca84",
+    "fromStatus": null,
+    "toStatus": "PENDING",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:28.600Z",
+    "changedBy": {
+     "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+     "name": "Sumi Akter"
+    }
+   },
+   {
+    "id": "631ddbcd-b5b1-46cf-bcd7-d32b4c870211",
+    "fromStatus": "PENDING",
+    "toStatus": "CONFIRMED",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:28.688Z",
+    "changedBy": {
+     "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+     "name": "Nadia Rahman"
+    }
+   },
+   {
+    "id": "765646ec-9146-4cf3-a991-d051da9525f0",
+    "fromStatus": "CONFIRMED",
+    "toStatus": "PICKING",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:29.080Z",
+    "changedBy": {
+     "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+     "name": "Rana Hossain"
+    }
+   },
+   {
+    "id": "ab36aa7e-6f10-4197-9d63-0d7a3b660f20",
+    "fromStatus": "PICKING",
+    "toStatus": "PACKED",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:29.243Z",
+    "changedBy": {
+     "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+     "name": "Rana Hossain"
+    }
+   },
+   {
+    "id": "64e18f89-39cd-4cee-b234-2c8dddd9833c",
+    "fromStatus": "PACKED",
+    "toStatus": "OUT_FOR_DELIVERY",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:29.324Z",
+    "changedBy": {
+     "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+     "name": "Rana Hossain"
+    }
+   },
+   {
+    "id": "16052b5d-b195-450b-a7fe-0eb8f746e7c2",
+    "fromStatus": "OUT_FOR_DELIVERY",
+    "toStatus": "DELIVERED",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:29.355Z",
+    "changedBy": {
+     "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+     "name": "Rana Hossain"
+    }
+   }
+  ]
+ },
+ "owner GET /sales-orders/2f88ba4e-13dd-445d-a001-e519eba4885d": {
+  "id": "2f88ba4e-13dd-445d-a001-e519eba4885d",
+  "soNumber": "SO-1",
+  "warehouse": {
+   "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+   "name": "Dhaka Main",
+   "code": "DHK"
+  },
+  "status": "DELIVERED",
+  "confirmedAt": "2026-12-26T14:17:27.962Z",
+  "creditOverrideReason": null,
+  "subtotalAmount": "1920.00",
+  "discountType": null,
+  "discountValue": null,
+  "discountAmount": "0.00",
+  "totalAmount": "1920.00",
+  "amountPaid": "1920.00",
+  "paymentStatus": "PAID",
+  "dueDate": "2027-01-10",
+  "requestedDeliveryDate": "2026-12-27",
+  "deliveredAt": "2026-12-26T14:17:28.503Z",
+  "createdAt": "2026-12-26T14:17:27.776Z",
+  "updatedAt": "2026-12-26T14:17:28.545Z",
+  "shop": {
+   "id": "37da7e1c-d328-4207-abb8-cfb512fb0cd9",
+   "name": "Bhai Bhai Store",
+   "contactPerson": "Abdul Malek",
+   "phone": "01700002001",
+   "email": null,
+   "area": "Mirpur",
+   "address": "4 Mirpur Road, Dhaka",
+   "paymentTermsDays": 15,
+   "creditLimit": "50000.00",
+   "due": "0.00",
+   "balance": "0.00"
+  },
+  "area": "Mirpur",
+  "enteredBy": {
+   "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+   "name": "Sumi Akter"
+  },
+  "salesRep": {
+   "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+   "name": "Sumi Akter"
+  },
+  "confirmedBy": {
+   "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+   "name": "Nadia Rahman"
+  },
+  "discountGivenBy": null,
+  "isOverdue": false,
+  "lineCount": 2,
+  "pieces": 96,
+  "deliveryAddress": "4 Mirpur Road, Dhaka",
+  "notes": null,
+  "items": [
+   {
+    "id": "f537505f-569c-4473-a302-b1f74503d495",
+    "product": {
+     "id": "17bdf515-7a32-4fd1-9933-b483b5a12549",
+     "name": "Mango juice 250 ml",
+     "sku": "MANGO-01"
+    },
+    "quantityOrdered": 48,
+    "unitSellingPrice": "25.00",
+    "unitBuyingCost": "18.00",
+    "quantityAccepted": 48,
+    "lineTotal": "1200.00",
+    "available": 306,
+    "quantityShort": 0,
+    "reservations": [
+     {
+      "id": "fba25cad-9967-43f5-af30-80264900a773",
+      "quantity": 48,
+      "pickedQuantity": 48,
+      "status": "FULFILLED",
+      "shelf": {
+       "id": "a4e320a3-bbdd-4f66-8a0f-5508e46555db",
+       "code": "B-05",
+       "type": "SHELF"
+      },
+      "batch": {
+       "id": "91ab84e3-c405-45b4-aa4a-c21332fdcbdd",
+       "batchNumber": "B-O-1-1",
+       "expiryDate": "2027-01-20"
+      }
+     }
+    ]
+   },
+   {
+    "id": "babda041-4823-4d39-b6a6-7cb8d7b94c1c",
+    "product": {
+     "id": "20cf77d6-27a6-4088-a4d0-dc598d11f117",
+     "name": "Mineral water 500 ml",
+     "sku": "WATER-01"
+    },
+    "quantityOrdered": 48,
+    "unitSellingPrice": "15.00",
+    "unitBuyingCost": "11.00",
+    "quantityAccepted": 48,
+    "lineTotal": "720.00",
+    "available": 384,
+    "quantityShort": 0,
+    "reservations": [
+     {
+      "id": "2a652a8d-4a39-41b3-8797-afd5feaaafac",
+      "quantity": 48,
+      "pickedQuantity": 48,
+      "status": "FULFILLED",
+      "shelf": {
+       "id": "08d064aa-1413-41f6-b000-846c37bb9dfa",
+       "code": "C-03",
+       "type": "SHELF"
+      },
+      "batch": {
+       "id": "c981242c-957a-49f4-a978-45e619830ba1",
+       "batchNumber": "B-O-1-2",
+       "expiryDate": "2027-08-23"
+      }
+     }
+    ]
+   }
+  ],
+  "delivery": {
+   "id": "a54d474b-b668-4fb7-9ca7-611b1ac12b43",
+   "salesOrder": {
+    "id": "2f88ba4e-13dd-445d-a001-e519eba4885d",
+    "soNumber": "SO-1"
+   },
+   "attemptNo": 1,
+   "assignedTo": {
+    "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+    "name": "Rana Hossain"
+   },
+   "status": "DELIVERED",
+   "trackingToken": null,
+   "codeSentAt": null,
+   "wrongCodeCount": 0,
+   "dispatchedAt": "2026-12-26T14:17:28.462Z",
+   "completedAt": "2026-12-26T14:17:28.503Z",
+   "failureReason": null,
+   "failureOutcome": null,
+   "overrideBy": null,
+   "note": null,
+   "createdAt": "2026-12-26T14:17:28.382Z",
+   "updatedAt": "2026-12-26T14:17:28.504Z",
+   "shop": {
+    "id": "37da7e1c-d328-4207-abb8-cfb512fb0cd9",
+    "name": "Bhai Bhai Store",
+    "phone": "01700002001",
+    "email": null,
+    "address": "4 Mirpur Road, Dhaka",
+    "area": "Mirpur"
+   },
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "orderStatus": "DELIVERED",
+   "pieces": 96,
+   "totalAmount": "1920.00",
+   "codeTriesLeft": 5
+  },
+  "invoices": [
+   {
+    "id": "ec90153f-0841-432c-9806-7534035bd8aa",
+    "invoiceNumber": "INV-1",
+    "revisionNo": 1,
+    "isCurrent": true
+   }
+  ],
+  "statusHistory": [
+   {
+    "id": "769a7cc8-676d-41ab-ae22-adaccea737c9",
+    "fromStatus": null,
+    "toStatus": "PENDING",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:27.798Z",
+    "changedBy": {
+     "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+     "name": "Sumi Akter"
+    }
+   },
+   {
+    "id": "d5348e35-b3be-4d74-938d-2a37ac110eff",
+    "fromStatus": "PENDING",
+    "toStatus": "CONFIRMED",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:27.969Z",
+    "changedBy": {
+     "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+     "name": "Nadia Rahman"
+    }
+   },
+   {
+    "id": "343d9536-78dc-441a-a925-4175e2a80674",
+    "fromStatus": "CONFIRMED",
+    "toStatus": "PICKING",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:28.072Z",
+    "changedBy": {
+     "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+     "name": "Rana Hossain"
+    }
+   },
+   {
+    "id": "0e6d6347-b21c-4152-b124-2cb0285b791f",
+    "fromStatus": "PICKING",
+    "toStatus": "PACKED",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:28.329Z",
+    "changedBy": {
+     "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+     "name": "Rana Hossain"
+    }
+   },
+   {
+    "id": "04337339-1cbd-4e01-ad0b-7a84452962f2",
+    "fromStatus": "PACKED",
+    "toStatus": "OUT_FOR_DELIVERY",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:28.470Z",
+    "changedBy": {
+     "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+     "name": "Rana Hossain"
+    }
+   },
+   {
+    "id": "0e8917e2-acdc-4fa8-bf89-be7e3b947d85",
+    "fromStatus": "OUT_FOR_DELIVERY",
+    "toStatus": "DELIVERED",
+    "reason": null,
+    "createdAt": "2026-12-26T14:17:28.513Z",
+    "changedBy": {
+     "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+     "name": "Rana Hossain"
+    }
+   }
+  ]
+ },
+ "owner GET /shops?limit=50": [
+  {
+   "id": "845f8e87-7283-4b58-9aad-d19b18ff8934",
+   "name": "Green Corner Shop",
+   "contactPerson": "Monir Hossain",
+   "phone": "01700002004",
+   "email": null,
+   "area": "Dhanmondi",
+   "address": "7 Dhanmondi Road, Dhaka",
+   "creditLimit": "50000.00",
+   "paymentTermsDays": 15,
+   "isActive": true,
+   "createdAt": "2026-12-26T14:17:27.278Z",
+   "updatedAt": "2026-12-26T14:17:27.278Z",
+   "homeWarehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "assignedSr": {
+    "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+    "name": "Rana Hossain"
+   },
+   "addedBy": {
+    "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+    "name": "Karim Ahmed"
+   },
+   "due": "0.00",
+   "balance": "0.00",
+   "oldestUnpaidDays": null,
+   "isOverdue": false
+  },
+  {
+   "id": "01ae0a5e-6432-43c6-8d80-a06858d86fb3",
+   "name": "New Madina Store",
+   "contactPerson": "Jahangir Alam",
+   "phone": "01700002003",
+   "email": null,
+   "area": "Uttara",
+   "address": "6 Uttara Road, Dhaka",
+   "creditLimit": "50000.00",
+   "paymentTermsDays": 15,
+   "isActive": true,
+   "createdAt": "2026-12-26T14:17:27.207Z",
+   "updatedAt": "2026-12-26T14:17:27.207Z",
+   "homeWarehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "assignedSr": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "addedBy": {
+    "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+    "name": "Karim Ahmed"
+   },
+   "due": "0.00",
+   "balance": "0.00",
+   "oldestUnpaidDays": null,
+   "isOverdue": false
+  },
+  {
+   "id": "43e9dac1-8005-4f80-a83d-5852068801f6",
+   "name": "Rupali Traders",
+   "contactPerson": "Shirin Sultana",
+   "phone": "01700002002",
+   "email": null,
+   "area": "Banani",
+   "address": "5 Banani Road, Dhaka",
+   "creditLimit": "50000.00",
+   "paymentTermsDays": 15,
+   "isActive": true,
+   "createdAt": "2026-12-26T14:17:27.167Z",
+   "updatedAt": "2026-12-26T14:17:29.392Z",
+   "homeWarehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "assignedSr": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "addedBy": {
+    "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+    "name": "Karim Ahmed"
+   },
+   "due": "4360.00",
+   "balance": "0.00",
+   "oldestUnpaidDays": 1,
+   "isOverdue": false
+  },
+  {
+   "id": "37da7e1c-d328-4207-abb8-cfb512fb0cd9",
+   "name": "Bhai Bhai Store",
+   "contactPerson": "Abdul Malek",
+   "phone": "01700002001",
+   "email": null,
+   "area": "Mirpur",
+   "address": "4 Mirpur Road, Dhaka",
+   "creditLimit": "50000.00",
+   "paymentTermsDays": 15,
+   "isActive": true,
+   "createdAt": "2026-12-26T14:17:27.084Z",
+   "updatedAt": "2026-12-26T14:17:28.548Z",
+   "homeWarehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "assignedSr": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "addedBy": {
+    "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+    "name": "Karim Ahmed"
+   },
+   "due": "0.00",
+   "balance": "0.00",
+   "oldestUnpaidDays": null,
+   "isOverdue": false
+  }
+ ],
+ "owner GET /products?limit=50": [
+  {
+   "id": "c0e0f3eb-5ce1-4575-abdb-63f54d4ade90",
+   "name": "Dish soap 500 ml",
+   "sku": "SOAP-01",
+   "barcode": "8941000010006",
+   "category": {
+    "id": "30432db1-1b37-47a3-98a5-e052853b8889",
+    "name": "Household"
+   },
+   "mainSupplier": {
+    "id": "7d7ea938-7739-4747-ba23-cced0edbcf51",
+    "name": "Meghna Home Care"
+   },
+   "cartonSize": 12,
+   "cartonLabel": "carton",
+   "tracksBatch": true,
+   "reorderPoint": 50,
+   "imagePath": null,
+   "isActive": true,
+   "buyingPrice": "70.00",
+   "sellingPrice": "88.00",
+   "createdAt": "2026-12-26T14:17:24.089Z",
+   "updatedAt": "2026-12-26T14:17:24.089Z",
+   "stock": {
+    "onHand": 0,
+    "reserved": 0,
+    "available": 0,
+    "quarantined": 0
+   }
+  },
+  {
+   "id": "a1926b76-aa4d-4a00-b1a4-9315eabed017",
+   "name": "Butter biscuit 200 g",
+   "sku": "BISCUIT-01",
+   "barcode": "8941000010005",
+   "category": {
+    "id": "13d97f41-d213-4d2b-b156-f463aad6fe65",
+    "name": "Grocery"
+   },
+   "mainSupplier": {
+    "id": "b46e17ef-2ae8-47d9-b7ec-77ad7e9740df",
+    "name": "Fresh Foods"
+   },
+   "cartonSize": 20,
+   "cartonLabel": "carton",
+   "tracksBatch": true,
+   "reorderPoint": 80,
+   "imagePath": null,
+   "isActive": true,
+   "buyingPrice": "32.00",
+   "sellingPrice": "42.00",
+   "createdAt": "2026-12-26T14:17:24.048Z",
+   "updatedAt": "2026-12-26T14:17:24.048Z",
+   "stock": {
+    "onHand": 260,
+    "reserved": 60,
+    "available": 200,
+    "quarantined": 0
+   }
+  },
+  {
+   "id": "42256679-0520-4ab1-8269-f29b982efaae",
+   "name": "Wheat flour 2 kg",
+   "sku": "FLOUR-01",
+   "barcode": "8941000010004",
+   "category": {
+    "id": "13d97f41-d213-4d2b-b156-f463aad6fe65",
+    "name": "Grocery"
+   },
+   "mainSupplier": {
+    "id": "c295c674-a35c-4633-856f-5b7e66fac5c1",
+    "name": "Golden Grain Mills"
+   },
+   "cartonSize": 10,
+   "cartonLabel": "carton",
+   "tracksBatch": true,
+   "reorderPoint": 60,
+   "imagePath": null,
+   "isActive": true,
+   "buyingPrice": "92.00",
+   "sellingPrice": "110.00",
+   "createdAt": "2026-12-26T14:17:24.020Z",
+   "updatedAt": "2026-12-26T14:17:24.020Z",
+   "stock": {
+    "onHand": 150,
+    "reserved": 10,
+    "available": 40,
+    "quarantined": 0
+   }
+  },
+  {
+   "id": "1fb24847-b25f-4526-b749-c094dc3266d3",
+   "name": "Miniket rice 5 kg",
+   "sku": "RICE-01",
+   "barcode": "8941000010003",
+   "category": {
+    "id": "13d97f41-d213-4d2b-b156-f463aad6fe65",
+    "name": "Grocery"
+   },
+   "mainSupplier": {
+    "id": "c295c674-a35c-4633-856f-5b7e66fac5c1",
+    "name": "Golden Grain Mills"
+   },
+   "cartonSize": 4,
+   "cartonLabel": "carton",
+   "tracksBatch": true,
+   "reorderPoint": 40,
+   "imagePath": null,
+   "isActive": true,
+   "buyingPrice": "340.00",
+   "sellingPrice": "390.00",
+   "createdAt": "2026-12-26T14:17:23.992Z",
+   "updatedAt": "2026-12-26T14:17:23.992Z",
+   "stock": {
+    "onHand": 148,
+    "reserved": 8,
+    "available": 100,
+    "quarantined": 0
+   }
+  },
+  {
+   "id": "20cf77d6-27a6-4088-a4d0-dc598d11f117",
+   "name": "Mineral water 500 ml",
+   "sku": "WATER-01",
+   "barcode": "8941000010002",
+   "category": {
+    "id": "9b130aa7-ae70-4bdd-9bb2-7ed829be2549",
+    "name": "Drinks"
+   },
+   "mainSupplier": {
+    "id": "b46e17ef-2ae8-47d9-b7ec-77ad7e9740df",
+    "name": "Fresh Foods"
+   },
+   "cartonSize": 24,
+   "cartonLabel": "carton",
+   "tracksBatch": true,
+   "reorderPoint": 120,
+   "imagePath": null,
+   "isActive": true,
+   "buyingPrice": "11.00",
+   "sellingPrice": "15.00",
+   "createdAt": "2026-12-26T14:17:23.934Z",
+   "updatedAt": "2026-12-26T14:17:23.934Z",
+   "stock": {
+    "onHand": 552,
+    "reserved": 168,
+    "available": 384,
+    "quarantined": 0
+   }
+  },
+  {
+   "id": "17bdf515-7a32-4fd1-9933-b483b5a12549",
+   "name": "Mango juice 250 ml",
+   "sku": "MANGO-01",
+   "barcode": "8941000010001",
+   "category": {
+    "id": "9b130aa7-ae70-4bdd-9bb2-7ed829be2549",
+    "name": "Drinks"
+   },
+   "mainSupplier": {
+    "id": "b46e17ef-2ae8-47d9-b7ec-77ad7e9740df",
+    "name": "Fresh Foods"
+   },
+   "cartonSize": 24,
+   "cartonLabel": "carton",
+   "tracksBatch": true,
+   "reorderPoint": 100,
+   "imagePath": null,
+   "isActive": true,
+   "buyingPrice": "18.00",
+   "sellingPrice": "25.00",
+   "createdAt": "2026-12-26T14:17:23.805Z",
+   "updatedAt": "2026-12-26T14:17:23.805Z",
+   "stock": {
+    "onHand": 360,
+    "reserved": 48,
+    "available": 306,
+    "quarantined": 6
+   }
+  }
+ ],
+ "owner GET /deliveries?limit=50": [
+  {
+   "id": "8b9a2b72-e207-4e83-9801-a0fb0887b429",
+   "salesOrder": {
+    "id": "b2fb8f20-29ee-4d3f-8c3e-85b55e05bf72",
+    "soNumber": "SO-4"
+   },
+   "attemptNo": 1,
+   "assignedTo": {
+    "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+    "name": "Rana Hossain"
+   },
+   "status": "ASSIGNED",
+   "trackingToken": null,
+   "codeSentAt": null,
+   "wrongCodeCount": 0,
+   "dispatchedAt": null,
+   "completedAt": null,
+   "failureReason": null,
+   "failureOutcome": null,
+   "overrideBy": null,
+   "note": null,
+   "createdAt": "2026-12-26T14:17:30.257Z",
+   "updatedAt": "2026-12-26T14:17:30.257Z",
+   "shop": {
+    "id": "37da7e1c-d328-4207-abb8-cfb512fb0cd9",
+    "name": "Bhai Bhai Store",
+    "phone": "01700002001",
+    "email": null,
+    "address": "4 Mirpur Road, Dhaka",
+    "area": "Mirpur"
+   },
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "orderStatus": "PACKED",
+   "pieces": 96,
+   "totalAmount": "1440.00",
+   "codeTriesLeft": 5
+  },
+  {
+   "id": "d2a7e771-c8ed-4c29-821b-25f204753338",
+   "salesOrder": {
+    "id": "afd01364-52c6-4b0a-aaa7-e28c2fb45042",
+    "soNumber": "SO-3"
+   },
+   "attemptNo": 1,
+   "assignedTo": {
+    "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+    "name": "Rana Hossain"
+   },
+   "status": "OUT",
+   "trackingToken": null,
+   "codeSentAt": null,
+   "wrongCodeCount": 0,
+   "dispatchedAt": "2026-12-26T14:17:29.975Z",
+   "completedAt": null,
+   "failureReason": null,
+   "failureOutcome": null,
+   "overrideBy": null,
+   "note": null,
+   "createdAt": "2026-12-26T14:17:29.936Z",
+   "updatedAt": "2026-12-26T14:17:29.975Z",
+   "shop": {
+    "id": "01ae0a5e-6432-43c6-8d80-a06858d86fb3",
+    "name": "New Madina Store",
+    "phone": "01700002003",
+    "email": null,
+    "address": "6 Uttara Road, Dhaka",
+    "area": "Uttara"
+   },
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "orderStatus": "OUT_FOR_DELIVERY",
+   "pieces": 72,
+   "totalAmount": "1800.00",
+   "codeTriesLeft": 5
+  },
+  {
+   "id": "f2ae5a81-29d1-45d9-8b7e-48c0eb03d27e",
+   "salesOrder": {
+    "id": "d35e5ba0-9036-4cdb-a10a-32e19ab94488",
+    "soNumber": "SO-2"
+   },
+   "attemptNo": 1,
+   "assignedTo": {
+    "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+    "name": "Rana Hossain"
+   },
+   "status": "DELIVERED",
+   "trackingToken": null,
+   "codeSentAt": null,
+   "wrongCodeCount": 0,
+   "dispatchedAt": "2026-12-26T14:17:29.320Z",
+   "completedAt": "2026-12-26T14:17:29.349Z",
+   "failureReason": null,
+   "failureOutcome": null,
+   "overrideBy": null,
+   "note": null,
+   "createdAt": "2026-12-26T14:17:29.282Z",
+   "updatedAt": "2026-12-26T14:17:29.349Z",
+   "shop": {
+    "id": "43e9dac1-8005-4f80-a83d-5852068801f6",
+    "name": "Rupali Traders",
+    "phone": "01700002002",
+    "email": null,
+    "address": "5 Banani Road, Dhaka",
+    "area": "Banani"
+   },
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "orderStatus": "DELIVERED",
+   "pieces": 52,
+   "totalAmount": "6360.00",
+   "codeTriesLeft": 5
+  },
+  {
+   "id": "a54d474b-b668-4fb7-9ca7-611b1ac12b43",
+   "salesOrder": {
+    "id": "2f88ba4e-13dd-445d-a001-e519eba4885d",
+    "soNumber": "SO-1"
+   },
+   "attemptNo": 1,
+   "assignedTo": {
+    "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+    "name": "Rana Hossain"
+   },
+   "status": "DELIVERED",
+   "trackingToken": null,
+   "codeSentAt": null,
+   "wrongCodeCount": 0,
+   "dispatchedAt": "2026-12-26T14:17:28.462Z",
+   "completedAt": "2026-12-26T14:17:28.503Z",
+   "failureReason": null,
+   "failureOutcome": null,
+   "overrideBy": null,
+   "note": null,
+   "createdAt": "2026-12-26T14:17:28.382Z",
+   "updatedAt": "2026-12-26T14:17:28.504Z",
+   "shop": {
+    "id": "37da7e1c-d328-4207-abb8-cfb512fb0cd9",
+    "name": "Bhai Bhai Store",
+    "phone": "01700002001",
+    "email": null,
+    "address": "4 Mirpur Road, Dhaka",
+    "area": "Mirpur"
+   },
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "orderStatus": "DELIVERED",
+   "pieces": 96,
+   "totalAmount": "1920.00",
+   "codeTriesLeft": 5
+  }
+ ],
+ "owner GET /invoices?limit=50": [
+  {
+   "id": "1a84059f-e026-4203-a88d-472a39c3e3e7",
+   "invoiceNumber": "INV-5",
+   "revisionNo": 1,
+   "isCurrent": true,
+   "revisionReason": null,
+   "shopName": "Rupali Traders",
+   "shopPhone": "01700002002",
+   "shopAddress": "5 Banani Road, Dhaka",
+   "companyName": "City Traders",
+   "companyAddress": "12 Tejgaon Road",
+   "companyPhone": "01710000001",
+   "companyEmail": null,
+   "subtotalAmount": "1700.00",
+   "discountAmount": "0.00",
+   "totalAmount": "1700.00",
+   "paidAmount": "0.00",
+   "previousDueAmount": "4360.00",
+   "paymentTermsDays": 15,
+   "createdAt": "2026-12-26T14:17:30.520Z",
+   "salesOrder": {
+    "id": "860056a4-c863-476f-97e3-0139a329bd40",
+    "soNumber": "SO-5"
+   },
+   "dueAmount": "1700.00",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "deliveredBy": null,
+   "lineCount": 2
+  },
+  {
+   "id": "74decadc-ce66-429c-8316-59a8701b4fd0",
+   "invoiceNumber": "INV-4",
+   "revisionNo": 1,
+   "isCurrent": true,
+   "revisionReason": null,
+   "shopName": "Bhai Bhai Store",
+   "shopPhone": "01700002001",
+   "shopAddress": "4 Mirpur Road, Dhaka",
+   "companyName": "City Traders",
+   "companyAddress": "12 Tejgaon Road",
+   "companyPhone": "01710000001",
+   "companyEmail": null,
+   "subtotalAmount": "1440.00",
+   "discountAmount": "0.00",
+   "totalAmount": "1440.00",
+   "paidAmount": "0.00",
+   "previousDueAmount": "0.00",
+   "paymentTermsDays": 15,
+   "createdAt": "2026-12-26T14:17:30.213Z",
+   "salesOrder": {
+    "id": "b2fb8f20-29ee-4d3f-8c3e-85b55e05bf72",
+    "soNumber": "SO-4"
+   },
+   "dueAmount": "1440.00",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "deliveredBy": null,
+   "lineCount": 1
+  },
+  {
+   "id": "252f5b99-830c-4767-b584-869e3583dc4b",
+   "invoiceNumber": "INV-3",
+   "revisionNo": 1,
+   "isCurrent": true,
+   "revisionReason": null,
+   "shopName": "New Madina Store",
+   "shopPhone": "01700002003",
+   "shopAddress": "6 Uttara Road, Dhaka",
+   "companyName": "City Traders",
+   "companyAddress": "12 Tejgaon Road",
+   "companyPhone": "01710000001",
+   "companyEmail": null,
+   "subtotalAmount": "1800.00",
+   "discountAmount": "0.00",
+   "totalAmount": "1800.00",
+   "paidAmount": "0.00",
+   "previousDueAmount": "0.00",
+   "paymentTermsDays": 15,
+   "createdAt": "2026-12-26T14:17:29.891Z",
+   "salesOrder": {
+    "id": "afd01364-52c6-4b0a-aaa7-e28c2fb45042",
+    "soNumber": "SO-3"
+   },
+   "dueAmount": "1800.00",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "deliveredBy": null,
+   "lineCount": 1
+  },
+  {
+   "id": "da648fd8-d75d-4740-9bf5-e92ceceb2640",
+   "invoiceNumber": "INV-2",
+   "revisionNo": 1,
+   "isCurrent": true,
+   "revisionReason": null,
+   "shopName": "Rupali Traders",
+   "shopPhone": "01700002002",
+   "shopAddress": "5 Banani Road, Dhaka",
+   "companyName": "City Traders",
+   "companyAddress": "12 Tejgaon Road",
+   "companyPhone": "01710000001",
+   "companyEmail": null,
+   "subtotalAmount": "6360.00",
+   "discountAmount": "0.00",
+   "totalAmount": "6360.00",
+   "paidAmount": "0.00",
+   "previousDueAmount": "0.00",
+   "paymentTermsDays": 15,
+   "createdAt": "2026-12-26T14:17:29.233Z",
+   "salesOrder": {
+    "id": "d35e5ba0-9036-4cdb-a10a-32e19ab94488",
+    "soNumber": "SO-2"
+   },
+   "dueAmount": "6360.00",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "deliveredBy": {
+    "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+    "name": "Rana Hossain"
+   },
+   "lineCount": 2
+  },
+  {
+   "id": "ec90153f-0841-432c-9806-7534035bd8aa",
+   "invoiceNumber": "INV-1",
+   "revisionNo": 1,
+   "isCurrent": true,
+   "revisionReason": null,
+   "shopName": "Bhai Bhai Store",
+   "shopPhone": "01700002001",
+   "shopAddress": "4 Mirpur Road, Dhaka",
+   "companyName": "City Traders",
+   "companyAddress": "12 Tejgaon Road",
+   "companyPhone": "01710000001",
+   "companyEmail": null,
+   "subtotalAmount": "1920.00",
+   "discountAmount": "0.00",
+   "totalAmount": "1920.00",
+   "paidAmount": "0.00",
+   "previousDueAmount": "0.00",
+   "paymentTermsDays": 15,
+   "createdAt": "2026-12-26T14:17:28.297Z",
+   "salesOrder": {
+    "id": "2f88ba4e-13dd-445d-a001-e519eba4885d",
+    "soNumber": "SO-1"
+   },
+   "dueAmount": "1920.00",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "deliveredBy": {
+    "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+    "name": "Rana Hossain"
+   },
+   "lineCount": 2
+  }
+ ],
+ "owner GET /pick-lists?limit=50": [
+  {
+   "id": "30af2adb-0408-4c32-820c-f022bfdf3f54",
+   "quantity": 8,
+   "pickedQuantity": 0,
+   "pickedAt": null,
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "shelf": {
+    "id": "ece4cd5e-405f-435d-9f60-244653bc397d",
+    "code": "A-04",
+    "type": "SHELF"
+   },
+   "product": {
+    "id": "1fb24847-b25f-4526-b749-c094dc3266d3",
+    "name": "Miniket rice 5 kg",
+    "sku": "RICE-01",
+    "barcode": "8941000010003"
+   },
+   "batch": {
+    "id": "2815f9a1-7d59-414c-a6f8-242c25dd23c7",
+    "batchNumber": "B-O-2-2",
+    "expiryDate": "2027-08-23"
+   },
+   "pickedBy": null,
+   "salesOrder": {
+    "id": "bea4c290-4c53-4546-b409-1154be8e357e",
+    "soNumber": "SO-6",
+    "status": "PICKING"
+   },
+   "shop": {
+    "id": "01ae0a5e-6432-43c6-8d80-a06858d86fb3",
+    "name": "New Madina Store"
+   }
+  },
+  {
+   "id": "dbfdb784-76dc-49d6-84e9-52fe90604304",
+   "quantity": 60,
+   "pickedQuantity": 0,
+   "pickedAt": null,
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "shelf": {
+    "id": "1d2f78d7-fb80-4c22-8abb-756c0b2c0599",
+    "code": "B-02",
+    "type": "SHELF"
+   },
+   "product": {
+    "id": "a1926b76-aa4d-4a00-b1a4-9315eabed017",
+    "name": "Butter biscuit 200 g",
+    "sku": "BISCUIT-01",
+    "barcode": "8941000010005"
+   },
+   "batch": {
+    "id": "bbdb246f-f714-40e7-bf3e-fd986482aa6c",
+    "batchNumber": "B-O-1-3",
+    "expiryDate": "2027-08-23"
+   },
+   "pickedBy": null,
+   "salesOrder": {
+    "id": "32b4fc86-dd40-436c-9ee6-5c30ba560848",
+    "soNumber": "SO-7",
+    "status": "CONFIRMED"
+   },
+   "shop": {
+    "id": "845f8e87-7283-4b58-9aad-d19b18ff8934",
+    "name": "Green Corner Shop"
+   }
+  },
+  {
+   "id": "f0357984-a5bd-49e2-b5d9-cb61932a00b0",
+   "quantity": 24,
+   "pickedQuantity": 0,
+   "pickedAt": null,
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "shelf": {
+    "id": "a4e320a3-bbdd-4f66-8a0f-5508e46555db",
+    "code": "B-05",
+    "type": "SHELF"
+   },
+   "product": {
+    "id": "17bdf515-7a32-4fd1-9933-b483b5a12549",
+    "name": "Mango juice 250 ml",
+    "sku": "MANGO-01",
+    "barcode": "8941000010001"
+   },
+   "batch": {
+    "id": "91ab84e3-c405-45b4-aa4a-c21332fdcbdd",
+    "batchNumber": "B-O-1-1",
+    "expiryDate": "2027-01-20"
+   },
+   "pickedBy": null,
+   "salesOrder": {
+    "id": "334439d3-6308-4479-9a25-59cca4f96b8a",
+    "soNumber": "SO-8",
+    "status": "CONFIRMED"
+   },
+   "shop": {
+    "id": "37da7e1c-d328-4207-abb8-cfb512fb0cd9",
+    "name": "Bhai Bhai Store"
+   }
+  },
+  {
+   "id": "e313008d-2746-4192-be25-a2403dca3066",
+   "quantity": 48,
+   "pickedQuantity": 0,
+   "pickedAt": null,
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "shelf": {
+    "id": "08d064aa-1413-41f6-b000-846c37bb9dfa",
+    "code": "C-03",
+    "type": "SHELF"
+   },
+   "product": {
+    "id": "20cf77d6-27a6-4088-a4d0-dc598d11f117",
+    "name": "Mineral water 500 ml",
+    "sku": "WATER-01",
+    "barcode": "8941000010002"
+   },
+   "batch": {
+    "id": "c981242c-957a-49f4-a978-45e619830ba1",
+    "batchNumber": "B-O-1-2",
+    "expiryDate": "2027-08-23"
+   },
+   "pickedBy": null,
+   "salesOrder": {
+    "id": "32b4fc86-dd40-436c-9ee6-5c30ba560848",
+    "soNumber": "SO-7",
+    "status": "CONFIRMED"
+   },
+   "shop": {
+    "id": "845f8e87-7283-4b58-9aad-d19b18ff8934",
+    "name": "Green Corner Shop"
+   }
+  },
+  {
+   "id": "308bfa28-213b-4f02-8305-e8c560a3bca0",
+   "quantity": 24,
+   "pickedQuantity": 0,
+   "pickedAt": null,
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "shelf": {
+    "id": "08d064aa-1413-41f6-b000-846c37bb9dfa",
+    "code": "C-03",
+    "type": "SHELF"
+   },
+   "product": {
+    "id": "20cf77d6-27a6-4088-a4d0-dc598d11f117",
+    "name": "Mineral water 500 ml",
+    "sku": "WATER-01",
+    "barcode": "8941000010002"
+   },
+   "batch": {
+    "id": "c981242c-957a-49f4-a978-45e619830ba1",
+    "batchNumber": "B-O-1-2",
+    "expiryDate": "2027-08-23"
+   },
+   "pickedBy": null,
+   "salesOrder": {
+    "id": "bea4c290-4c53-4546-b409-1154be8e357e",
+    "soNumber": "SO-6",
+    "status": "PICKING"
+   },
+   "shop": {
+    "id": "01ae0a5e-6432-43c6-8d80-a06858d86fb3",
+    "name": "New Madina Store"
+   }
+  }
+ ],
+ "staff GET /sales-orders?limit=50": [
+  {
+   "id": "b199891e-ab89-4702-9682-2720b55071e5",
+   "soNumber": "SO-9",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "PENDING",
+   "confirmedAt": null,
+   "creditOverrideReason": null,
+   "subtotalAmount": "2340.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "2340.00",
+   "amountPaid": "0.00",
+   "paymentStatus": "UNPAID",
+   "dueDate": null,
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": null,
+   "createdAt": "2026-12-26T14:17:30.955Z",
+   "updatedAt": "2026-12-26T14:17:30.955Z",
+   "shop": {
+    "id": "845f8e87-7283-4b58-9aad-d19b18ff8934",
+    "name": "Green Corner Shop"
+   },
+   "area": "Dhanmondi",
+   "enteredBy": {
+    "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+    "name": "Rana Hossain"
+   },
+   "salesRep": {
+    "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+    "name": "Rana Hossain"
+   },
+   "confirmedBy": null,
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 1,
+   "pieces": 6
+  },
+  {
+   "id": "334439d3-6308-4479-9a25-59cca4f96b8a",
+   "soNumber": "SO-8",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "CONFIRMED",
+   "confirmedAt": "2026-12-26T19:09:40.484Z",
+   "creditOverrideReason": null,
+   "subtotalAmount": "600.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "600.00",
+   "amountPaid": "0.00",
+   "paymentStatus": "UNPAID",
+   "dueDate": null,
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": null,
+   "createdAt": "2026-12-26T14:17:30.872Z",
+   "updatedAt": "2026-12-26T19:09:40.490Z",
+   "shop": {
+    "id": "37da7e1c-d328-4207-abb8-cfb512fb0cd9",
+    "name": "Bhai Bhai Store"
+   },
+   "area": "Mirpur",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "salesRep": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+    "name": "Karim Ahmed"
+   },
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 1,
+   "pieces": 24
+  },
+  {
+   "id": "32b4fc86-dd40-436c-9ee6-5c30ba560848",
+   "soNumber": "SO-7",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "CONFIRMED",
+   "confirmedAt": "2026-12-26T14:17:30.828Z",
+   "creditOverrideReason": null,
+   "subtotalAmount": "3240.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "3240.00",
+   "amountPaid": "0.00",
+   "paymentStatus": "UNPAID",
+   "dueDate": null,
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": null,
+   "createdAt": "2026-12-26T14:17:30.772Z",
+   "updatedAt": "2026-12-26T14:17:30.828Z",
+   "shop": {
+    "id": "845f8e87-7283-4b58-9aad-d19b18ff8934",
+    "name": "Green Corner Shop"
+   },
+   "area": "Dhanmondi",
+   "enteredBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "salesRep": null,
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 2,
+   "pieces": 108
+  },
+  {
+   "id": "bea4c290-4c53-4546-b409-1154be8e357e",
+   "soNumber": "SO-6",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "PICKING",
+   "confirmedAt": "2026-12-26T14:17:30.663Z",
+   "creditOverrideReason": null,
+   "subtotalAmount": "3480.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "3480.00",
+   "amountPaid": "0.00",
+   "paymentStatus": "UNPAID",
+   "dueDate": null,
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": null,
+   "createdAt": "2026-12-26T14:17:30.576Z",
+   "updatedAt": "2026-12-26T14:17:30.712Z",
+   "shop": {
+    "id": "01ae0a5e-6432-43c6-8d80-a06858d86fb3",
+    "name": "New Madina Store"
+   },
+   "area": "Uttara",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "salesRep": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 2,
+   "pieces": 32
+  },
+  {
+   "id": "860056a4-c863-476f-97e3-0139a329bd40",
+   "soNumber": "SO-5",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "PACKED",
+   "confirmedAt": "2026-12-26T14:17:30.342Z",
+   "creditOverrideReason": null,
+   "subtotalAmount": "1700.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "1700.00",
+   "amountPaid": "0.00",
+   "paymentStatus": "UNPAID",
+   "dueDate": null,
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": null,
+   "createdAt": "2026-12-26T14:17:30.286Z",
+   "updatedAt": "2026-12-26T14:17:30.526Z",
+   "shop": {
+    "id": "43e9dac1-8005-4f80-a83d-5852068801f6",
+    "name": "Rupali Traders"
+   },
+   "area": "Banani",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "salesRep": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 2,
+   "pieces": 34
+  },
+  {
+   "id": "b2fb8f20-29ee-4d3f-8c3e-85b55e05bf72",
+   "soNumber": "SO-4",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "PACKED",
+   "confirmedAt": "2026-12-26T14:17:30.063Z",
+   "creditOverrideReason": null,
+   "subtotalAmount": "1440.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "1440.00",
+   "amountPaid": "0.00",
+   "paymentStatus": "UNPAID",
+   "dueDate": null,
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": null,
+   "createdAt": "2026-12-26T14:17:30.013Z",
+   "updatedAt": "2026-12-26T14:17:30.218Z",
+   "shop": {
+    "id": "37da7e1c-d328-4207-abb8-cfb512fb0cd9",
+    "name": "Bhai Bhai Store"
+   },
+   "area": "Mirpur",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "salesRep": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 1,
+   "pieces": 96
+  },
+  {
+   "id": "afd01364-52c6-4b0a-aaa7-e28c2fb45042",
+   "soNumber": "SO-3",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "OUT_FOR_DELIVERY",
+   "confirmedAt": "2026-12-26T14:17:29.746Z",
+   "creditOverrideReason": null,
+   "subtotalAmount": "1800.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "1800.00",
+   "amountPaid": "0.00",
+   "paymentStatus": "UNPAID",
+   "dueDate": null,
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": null,
+   "createdAt": "2026-12-26T14:17:29.696Z",
+   "updatedAt": "2026-12-26T14:17:29.977Z",
+   "shop": {
+    "id": "01ae0a5e-6432-43c6-8d80-a06858d86fb3",
+    "name": "New Madina Store"
+   },
+   "area": "Uttara",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "salesRep": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 1,
+   "pieces": 72
+  },
+  {
+   "id": "d35e5ba0-9036-4cdb-a10a-32e19ab94488",
+   "soNumber": "SO-2",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "DELIVERED",
+   "confirmedAt": "2026-12-26T14:17:28.685Z",
+   "creditOverrideReason": null,
+   "subtotalAmount": "6360.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "6360.00",
+   "amountPaid": "2000.00",
+   "paymentStatus": "PARTLY_PAID",
+   "dueDate": "2027-01-10",
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": "2026-12-26T14:17:29.349Z",
+   "createdAt": "2026-12-26T14:17:28.594Z",
+   "updatedAt": "2026-12-26T14:17:29.390Z",
+   "shop": {
+    "id": "43e9dac1-8005-4f80-a83d-5852068801f6",
+    "name": "Rupali Traders"
+   },
+   "area": "Banani",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "salesRep": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 2,
+   "pieces": 52
+  },
+  {
+   "id": "2f88ba4e-13dd-445d-a001-e519eba4885d",
+   "soNumber": "SO-1",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "DELIVERED",
+   "confirmedAt": "2026-12-26T14:17:27.962Z",
+   "creditOverrideReason": null,
+   "subtotalAmount": "1920.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "1920.00",
+   "amountPaid": "1920.00",
+   "paymentStatus": "PAID",
+   "dueDate": "2027-01-10",
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": "2026-12-26T14:17:28.503Z",
+   "createdAt": "2026-12-26T14:17:27.776Z",
+   "updatedAt": "2026-12-26T14:17:28.545Z",
+   "shop": {
+    "id": "37da7e1c-d328-4207-abb8-cfb512fb0cd9",
+    "name": "Bhai Bhai Store"
+   },
+   "area": "Mirpur",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "salesRep": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 2,
+   "pieces": 96
+  }
+ ],
+ "staff GET /pick-lists?limit=50": [
+  {
+   "id": "30af2adb-0408-4c32-820c-f022bfdf3f54",
+   "quantity": 8,
+   "pickedQuantity": 0,
+   "pickedAt": null,
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "shelf": {
+    "id": "ece4cd5e-405f-435d-9f60-244653bc397d",
+    "code": "A-04",
+    "type": "SHELF"
+   },
+   "product": {
+    "id": "1fb24847-b25f-4526-b749-c094dc3266d3",
+    "name": "Miniket rice 5 kg",
+    "sku": "RICE-01",
+    "barcode": "8941000010003"
+   },
+   "batch": {
+    "id": "2815f9a1-7d59-414c-a6f8-242c25dd23c7",
+    "batchNumber": "B-O-2-2",
+    "expiryDate": "2027-08-23"
+   },
+   "pickedBy": null,
+   "salesOrder": {
+    "id": "bea4c290-4c53-4546-b409-1154be8e357e",
+    "soNumber": "SO-6",
+    "status": "PICKING"
+   },
+   "shop": {
+    "id": "01ae0a5e-6432-43c6-8d80-a06858d86fb3",
+    "name": "New Madina Store"
+   }
+  },
+  {
+   "id": "dbfdb784-76dc-49d6-84e9-52fe90604304",
+   "quantity": 60,
+   "pickedQuantity": 0,
+   "pickedAt": null,
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "shelf": {
+    "id": "1d2f78d7-fb80-4c22-8abb-756c0b2c0599",
+    "code": "B-02",
+    "type": "SHELF"
+   },
+   "product": {
+    "id": "a1926b76-aa4d-4a00-b1a4-9315eabed017",
+    "name": "Butter biscuit 200 g",
+    "sku": "BISCUIT-01",
+    "barcode": "8941000010005"
+   },
+   "batch": {
+    "id": "bbdb246f-f714-40e7-bf3e-fd986482aa6c",
+    "batchNumber": "B-O-1-3",
+    "expiryDate": "2027-08-23"
+   },
+   "pickedBy": null,
+   "salesOrder": {
+    "id": "32b4fc86-dd40-436c-9ee6-5c30ba560848",
+    "soNumber": "SO-7",
+    "status": "CONFIRMED"
+   },
+   "shop": {
+    "id": "845f8e87-7283-4b58-9aad-d19b18ff8934",
+    "name": "Green Corner Shop"
+   }
+  },
+  {
+   "id": "f0357984-a5bd-49e2-b5d9-cb61932a00b0",
+   "quantity": 24,
+   "pickedQuantity": 0,
+   "pickedAt": null,
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "shelf": {
+    "id": "a4e320a3-bbdd-4f66-8a0f-5508e46555db",
+    "code": "B-05",
+    "type": "SHELF"
+   },
+   "product": {
+    "id": "17bdf515-7a32-4fd1-9933-b483b5a12549",
+    "name": "Mango juice 250 ml",
+    "sku": "MANGO-01",
+    "barcode": "8941000010001"
+   },
+   "batch": {
+    "id": "91ab84e3-c405-45b4-aa4a-c21332fdcbdd",
+    "batchNumber": "B-O-1-1",
+    "expiryDate": "2027-01-20"
+   },
+   "pickedBy": null,
+   "salesOrder": {
+    "id": "334439d3-6308-4479-9a25-59cca4f96b8a",
+    "soNumber": "SO-8",
+    "status": "CONFIRMED"
+   },
+   "shop": {
+    "id": "37da7e1c-d328-4207-abb8-cfb512fb0cd9",
+    "name": "Bhai Bhai Store"
+   }
+  },
+  {
+   "id": "e313008d-2746-4192-be25-a2403dca3066",
+   "quantity": 48,
+   "pickedQuantity": 0,
+   "pickedAt": null,
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "shelf": {
+    "id": "08d064aa-1413-41f6-b000-846c37bb9dfa",
+    "code": "C-03",
+    "type": "SHELF"
+   },
+   "product": {
+    "id": "20cf77d6-27a6-4088-a4d0-dc598d11f117",
+    "name": "Mineral water 500 ml",
+    "sku": "WATER-01",
+    "barcode": "8941000010002"
+   },
+   "batch": {
+    "id": "c981242c-957a-49f4-a978-45e619830ba1",
+    "batchNumber": "B-O-1-2",
+    "expiryDate": "2027-08-23"
+   },
+   "pickedBy": null,
+   "salesOrder": {
+    "id": "32b4fc86-dd40-436c-9ee6-5c30ba560848",
+    "soNumber": "SO-7",
+    "status": "CONFIRMED"
+   },
+   "shop": {
+    "id": "845f8e87-7283-4b58-9aad-d19b18ff8934",
+    "name": "Green Corner Shop"
+   }
+  },
+  {
+   "id": "308bfa28-213b-4f02-8305-e8c560a3bca0",
+   "quantity": 24,
+   "pickedQuantity": 0,
+   "pickedAt": null,
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "shelf": {
+    "id": "08d064aa-1413-41f6-b000-846c37bb9dfa",
+    "code": "C-03",
+    "type": "SHELF"
+   },
+   "product": {
+    "id": "20cf77d6-27a6-4088-a4d0-dc598d11f117",
+    "name": "Mineral water 500 ml",
+    "sku": "WATER-01",
+    "barcode": "8941000010002"
+   },
+   "batch": {
+    "id": "c981242c-957a-49f4-a978-45e619830ba1",
+    "batchNumber": "B-O-1-2",
+    "expiryDate": "2027-08-23"
+   },
+   "pickedBy": null,
+   "salesOrder": {
+    "id": "bea4c290-4c53-4546-b409-1154be8e357e",
+    "soNumber": "SO-6",
+    "status": "PICKING"
+   },
+   "shop": {
+    "id": "01ae0a5e-6432-43c6-8d80-a06858d86fb3",
+    "name": "New Madina Store"
+   }
+  }
+ ],
+ "staff GET /deliveries?limit=50": [
+  {
+   "id": "8b9a2b72-e207-4e83-9801-a0fb0887b429",
+   "salesOrder": {
+    "id": "b2fb8f20-29ee-4d3f-8c3e-85b55e05bf72",
+    "soNumber": "SO-4"
+   },
+   "attemptNo": 1,
+   "assignedTo": {
+    "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+    "name": "Rana Hossain"
+   },
+   "status": "ASSIGNED",
+   "trackingToken": null,
+   "codeSentAt": null,
+   "wrongCodeCount": 0,
+   "dispatchedAt": null,
+   "completedAt": null,
+   "failureReason": null,
+   "failureOutcome": null,
+   "overrideBy": null,
+   "note": null,
+   "createdAt": "2026-12-26T14:17:30.257Z",
+   "updatedAt": "2026-12-26T14:17:30.257Z",
+   "shop": {
+    "id": "37da7e1c-d328-4207-abb8-cfb512fb0cd9",
+    "name": "Bhai Bhai Store",
+    "phone": "01700002001",
+    "email": null,
+    "address": "4 Mirpur Road, Dhaka",
+    "area": "Mirpur"
+   },
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "orderStatus": "PACKED",
+   "pieces": 96,
+   "totalAmount": "1440.00",
+   "codeTriesLeft": 5
+  },
+  {
+   "id": "d2a7e771-c8ed-4c29-821b-25f204753338",
+   "salesOrder": {
+    "id": "afd01364-52c6-4b0a-aaa7-e28c2fb45042",
+    "soNumber": "SO-3"
+   },
+   "attemptNo": 1,
+   "assignedTo": {
+    "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+    "name": "Rana Hossain"
+   },
+   "status": "OUT",
+   "trackingToken": null,
+   "codeSentAt": null,
+   "wrongCodeCount": 0,
+   "dispatchedAt": "2026-12-26T14:17:29.975Z",
+   "completedAt": null,
+   "failureReason": null,
+   "failureOutcome": null,
+   "overrideBy": null,
+   "note": null,
+   "createdAt": "2026-12-26T14:17:29.936Z",
+   "updatedAt": "2026-12-26T14:17:29.975Z",
+   "shop": {
+    "id": "01ae0a5e-6432-43c6-8d80-a06858d86fb3",
+    "name": "New Madina Store",
+    "phone": "01700002003",
+    "email": null,
+    "address": "6 Uttara Road, Dhaka",
+    "area": "Uttara"
+   },
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "orderStatus": "OUT_FOR_DELIVERY",
+   "pieces": 72,
+   "totalAmount": "1800.00",
+   "codeTriesLeft": 5
+  },
+  {
+   "id": "f2ae5a81-29d1-45d9-8b7e-48c0eb03d27e",
+   "salesOrder": {
+    "id": "d35e5ba0-9036-4cdb-a10a-32e19ab94488",
+    "soNumber": "SO-2"
+   },
+   "attemptNo": 1,
+   "assignedTo": {
+    "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+    "name": "Rana Hossain"
+   },
+   "status": "DELIVERED",
+   "trackingToken": null,
+   "codeSentAt": null,
+   "wrongCodeCount": 0,
+   "dispatchedAt": "2026-12-26T14:17:29.320Z",
+   "completedAt": "2026-12-26T14:17:29.349Z",
+   "failureReason": null,
+   "failureOutcome": null,
+   "overrideBy": null,
+   "note": null,
+   "createdAt": "2026-12-26T14:17:29.282Z",
+   "updatedAt": "2026-12-26T14:17:29.349Z",
+   "shop": {
+    "id": "43e9dac1-8005-4f80-a83d-5852068801f6",
+    "name": "Rupali Traders",
+    "phone": "01700002002",
+    "email": null,
+    "address": "5 Banani Road, Dhaka",
+    "area": "Banani"
+   },
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "orderStatus": "DELIVERED",
+   "pieces": 52,
+   "totalAmount": "6360.00",
+   "codeTriesLeft": 5
+  },
+  {
+   "id": "a54d474b-b668-4fb7-9ca7-611b1ac12b43",
+   "salesOrder": {
+    "id": "2f88ba4e-13dd-445d-a001-e519eba4885d",
+    "soNumber": "SO-1"
+   },
+   "attemptNo": 1,
+   "assignedTo": {
+    "id": "f918b567-7cd0-4dc0-a1b4-d8667508e698",
+    "name": "Rana Hossain"
+   },
+   "status": "DELIVERED",
+   "trackingToken": null,
+   "codeSentAt": null,
+   "wrongCodeCount": 0,
+   "dispatchedAt": "2026-12-26T14:17:28.462Z",
+   "completedAt": "2026-12-26T14:17:28.503Z",
+   "failureReason": null,
+   "failureOutcome": null,
+   "overrideBy": null,
+   "note": null,
+   "createdAt": "2026-12-26T14:17:28.382Z",
+   "updatedAt": "2026-12-26T14:17:28.504Z",
+   "shop": {
+    "id": "37da7e1c-d328-4207-abb8-cfb512fb0cd9",
+    "name": "Bhai Bhai Store",
+    "phone": "01700002001",
+    "email": null,
+    "address": "4 Mirpur Road, Dhaka",
+    "area": "Mirpur"
+   },
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "orderStatus": "DELIVERED",
+   "pieces": 96,
+   "totalAmount": "1920.00",
+   "codeTriesLeft": 5
+  }
+ ],
+ "sales GET /sales-orders?limit=50": [
+  {
+   "id": "334439d3-6308-4479-9a25-59cca4f96b8a",
+   "soNumber": "SO-8",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "CONFIRMED",
+   "confirmedAt": "2026-12-26T19:09:40.484Z",
+   "creditOverrideReason": null,
+   "subtotalAmount": "600.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "600.00",
+   "amountPaid": "0.00",
+   "paymentStatus": "UNPAID",
+   "dueDate": null,
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": null,
+   "createdAt": "2026-12-26T14:17:30.872Z",
+   "updatedAt": "2026-12-26T19:09:40.490Z",
+   "shop": {
+    "id": "37da7e1c-d328-4207-abb8-cfb512fb0cd9",
+    "name": "Bhai Bhai Store"
+   },
+   "area": "Mirpur",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "salesRep": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "43db7d19-8912-4cf0-b165-9c74c58f6d93",
+    "name": "Karim Ahmed"
+   },
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 1,
+   "pieces": 24
+  },
+  {
+   "id": "32b4fc86-dd40-436c-9ee6-5c30ba560848",
+   "soNumber": "SO-7",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "CONFIRMED",
+   "confirmedAt": "2026-12-26T14:17:30.828Z",
+   "creditOverrideReason": null,
+   "subtotalAmount": "3240.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "3240.00",
+   "amountPaid": "0.00",
+   "paymentStatus": "UNPAID",
+   "dueDate": null,
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": null,
+   "createdAt": "2026-12-26T14:17:30.772Z",
+   "updatedAt": "2026-12-26T14:17:30.828Z",
+   "shop": {
+    "id": "845f8e87-7283-4b58-9aad-d19b18ff8934",
+    "name": "Green Corner Shop"
+   },
+   "area": "Dhanmondi",
+   "enteredBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "salesRep": null,
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 2,
+   "pieces": 108
+  },
+  {
+   "id": "bea4c290-4c53-4546-b409-1154be8e357e",
+   "soNumber": "SO-6",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "PICKING",
+   "confirmedAt": "2026-12-26T14:17:30.663Z",
+   "creditOverrideReason": null,
+   "subtotalAmount": "3480.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "3480.00",
+   "amountPaid": "0.00",
+   "paymentStatus": "UNPAID",
+   "dueDate": null,
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": null,
+   "createdAt": "2026-12-26T14:17:30.576Z",
+   "updatedAt": "2026-12-26T14:17:30.712Z",
+   "shop": {
+    "id": "01ae0a5e-6432-43c6-8d80-a06858d86fb3",
+    "name": "New Madina Store"
+   },
+   "area": "Uttara",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "salesRep": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 2,
+   "pieces": 32
+  },
+  {
+   "id": "860056a4-c863-476f-97e3-0139a329bd40",
+   "soNumber": "SO-5",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "PACKED",
+   "confirmedAt": "2026-12-26T14:17:30.342Z",
+   "creditOverrideReason": null,
+   "subtotalAmount": "1700.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "1700.00",
+   "amountPaid": "0.00",
+   "paymentStatus": "UNPAID",
+   "dueDate": null,
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": null,
+   "createdAt": "2026-12-26T14:17:30.286Z",
+   "updatedAt": "2026-12-26T14:17:30.526Z",
+   "shop": {
+    "id": "43e9dac1-8005-4f80-a83d-5852068801f6",
+    "name": "Rupali Traders"
+   },
+   "area": "Banani",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "salesRep": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 2,
+   "pieces": 34
+  },
+  {
+   "id": "b2fb8f20-29ee-4d3f-8c3e-85b55e05bf72",
+   "soNumber": "SO-4",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "PACKED",
+   "confirmedAt": "2026-12-26T14:17:30.063Z",
+   "creditOverrideReason": null,
+   "subtotalAmount": "1440.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "1440.00",
+   "amountPaid": "0.00",
+   "paymentStatus": "UNPAID",
+   "dueDate": null,
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": null,
+   "createdAt": "2026-12-26T14:17:30.013Z",
+   "updatedAt": "2026-12-26T14:17:30.218Z",
+   "shop": {
+    "id": "37da7e1c-d328-4207-abb8-cfb512fb0cd9",
+    "name": "Bhai Bhai Store"
+   },
+   "area": "Mirpur",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "salesRep": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 1,
+   "pieces": 96
+  },
+  {
+   "id": "afd01364-52c6-4b0a-aaa7-e28c2fb45042",
+   "soNumber": "SO-3",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "OUT_FOR_DELIVERY",
+   "confirmedAt": "2026-12-26T14:17:29.746Z",
+   "creditOverrideReason": null,
+   "subtotalAmount": "1800.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "1800.00",
+   "amountPaid": "0.00",
+   "paymentStatus": "UNPAID",
+   "dueDate": null,
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": null,
+   "createdAt": "2026-12-26T14:17:29.696Z",
+   "updatedAt": "2026-12-26T14:17:29.977Z",
+   "shop": {
+    "id": "01ae0a5e-6432-43c6-8d80-a06858d86fb3",
+    "name": "New Madina Store"
+   },
+   "area": "Uttara",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "salesRep": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 1,
+   "pieces": 72
+  },
+  {
+   "id": "d35e5ba0-9036-4cdb-a10a-32e19ab94488",
+   "soNumber": "SO-2",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "DELIVERED",
+   "confirmedAt": "2026-12-26T14:17:28.685Z",
+   "creditOverrideReason": null,
+   "subtotalAmount": "6360.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "6360.00",
+   "amountPaid": "2000.00",
+   "paymentStatus": "PARTLY_PAID",
+   "dueDate": "2027-01-10",
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": "2026-12-26T14:17:29.349Z",
+   "createdAt": "2026-12-26T14:17:28.594Z",
+   "updatedAt": "2026-12-26T14:17:29.390Z",
+   "shop": {
+    "id": "43e9dac1-8005-4f80-a83d-5852068801f6",
+    "name": "Rupali Traders"
+   },
+   "area": "Banani",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "salesRep": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 2,
+   "pieces": 52
+  },
+  {
+   "id": "2f88ba4e-13dd-445d-a001-e519eba4885d",
+   "soNumber": "SO-1",
+   "warehouse": {
+    "id": "f0667fcc-0a9f-4029-b4c1-79cd2c8cecb8",
+    "name": "Dhaka Main",
+    "code": "DHK"
+   },
+   "status": "DELIVERED",
+   "confirmedAt": "2026-12-26T14:17:27.962Z",
+   "creditOverrideReason": null,
+   "subtotalAmount": "1920.00",
+   "discountType": null,
+   "discountValue": null,
+   "discountAmount": "0.00",
+   "totalAmount": "1920.00",
+   "amountPaid": "1920.00",
+   "paymentStatus": "PAID",
+   "dueDate": "2027-01-10",
+   "requestedDeliveryDate": "2026-12-27",
+   "deliveredAt": "2026-12-26T14:17:28.503Z",
+   "createdAt": "2026-12-26T14:17:27.776Z",
+   "updatedAt": "2026-12-26T14:17:28.545Z",
+   "shop": {
+    "id": "37da7e1c-d328-4207-abb8-cfb512fb0cd9",
+    "name": "Bhai Bhai Store"
+   },
+   "area": "Mirpur",
+   "enteredBy": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "salesRep": {
+    "id": "10dd2ec0-216e-4ad0-9289-82878cdb32ec",
+    "name": "Sumi Akter"
+   },
+   "confirmedBy": {
+    "id": "b1e17496-eab3-46ab-a5e2-0cd63181e872",
+    "name": "Nadia Rahman"
+   },
+   "discountGivenBy": null,
+   "isOverdue": false,
+   "lineCount": 2,
+   "pieces": 96
+  }
+ ]
+}
