@@ -1,6 +1,6 @@
 "use client";
 
-import { PackageCheck, ScanBarcode } from "lucide-react";
+import { PackageCheck } from "lucide-react";
 import { Suspense, use, useState } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { useListParams } from "@/components/data-table/useListParams";
@@ -14,14 +14,14 @@ import { CustomSuspense } from "@/components/reusable-components/layouts/wrapper
 import { NoResultFoundWrapper } from "@/components/reusable-components/placeholder/NoResultFoundWrapper";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/apiError";
-import { cn } from "@/lib/cn";
 import { todayInDhaka } from "@/lib/formatDate";
 import { formatCount } from "@/lib/formatNumber";
-import { ProductMark } from "../sections/ProductMark";
 import { isExpired } from "./putaway-calc";
 import type { TPutawayTask } from "./putaway.types";
 import { FindProductDrawer } from "./sections/FindProductDrawer";
 import { PutAwayDrawer } from "./sections/PutAwayDrawer";
+import { ScanCard, TaskCard } from "./sections/TaskCard";
+import { WaitingBanner } from "./sections/WaitingBanner";
 import { usePutawayTasks } from "./services/putaway.service.hooks";
 
 type TPutawayHomeLayoutProps = {
@@ -72,9 +72,9 @@ function PutawayContent(props: TPutawayHomeLayoutProps) {
 
   return (
     <>
-      <PageHeader title="Put on shelf" description={waiting} />
+      <PageHeader title="Put on a shelf" description={waiting} />
       {error ? (
-        <Panel>
+        <Panel className="border-0 shadow-card">
           {isApiError(error) && error.kind === "forbidden" ? (
             <AccessDenied backHref={`${base}/dashboard`} />
           ) : (
@@ -86,7 +86,7 @@ function PutawayContent(props: TPutawayHomeLayoutProps) {
           <NoResultFoundWrapper
             data={tasks}
             fallback={
-              <Panel>
+              <Panel className="border-0 shadow-card">
                 <EmptyState
                   icon={PackageCheck}
                   title="The receiving area is empty."
@@ -100,61 +100,25 @@ function PutawayContent(props: TPutawayHomeLayoutProps) {
               </Panel>
             }
           >
-            <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {tasks.map((task, index) => {
-                const expired = isExpired(task, today);
-                return (
+            <>
+              <WaitingBanner tasks={tasks} pieces={pieces} today={today} />
+              <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                {tasks.map((task, index) => (
                   <li key={task.stockBalanceId} className="flex">
-                    <Panel className="flex w-full flex-col overflow-hidden">
-                      <p
-                        className={cn(
-                          "flex h-28 items-center justify-center px-4 text-center text-4xl font-bold break-all",
-                          index === 0 ? "bg-primary text-on-primary" : "bg-ink text-canvas",
-                        )}
-                      >
-                        {expired ? "Expired" : (task.suggestedShelf?.code ?? "New shelf")}
-                      </p>
-                      <div className="flex flex-1 flex-col gap-4 p-4">
-                        <div className="flex items-center gap-3">
-                          <ProductMark name={task.product.name} />
-                          <div className="flex min-w-0 flex-col">
-                            <p className="text-title-sm break-words">{task.product.name}</p>
-                            <p className="text-body-sm text-muted">
-                              {task.batch?.batchNumber ?? task.product.sku}
-                              {hasManyWarehouses ? `, ${task.warehouse.name}` : ""}
-                            </p>
-                          </div>
-                        </div>
-                        <div className="flex items-center justify-between gap-3">
-                          <p className="text-body-sm text-muted">
-                            <strong className="text-display-xl text-ink tabular-nums">
-                              {formatCount(task.onHand)}
-                            </strong>{" "}
-                            pieces
-                          </p>
-                          <BaseButton
-                            variant={index === 0 ? "primary" : "secondary"}
-                            onClick={() => putAway(task)}
-                          >
-                            Put away
-                          </BaseButton>
-                        </div>
-                      </div>
-                    </Panel>
+                    <TaskCard
+                      task={task}
+                      isFirst={index === 0}
+                      isExpired={isExpired(task, today)}
+                      hasManyWarehouses={hasManyWarehouses}
+                      onPutAway={() => putAway(task)}
+                    />
                   </li>
-                );
-              })}
-              <li className="flex">
-                <div className="flex w-full flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed border-border-strong bg-canvas p-6 text-center">
-                  <ScanBarcode className="size-8 text-muted" aria-hidden="true" />
-                  <p className="text-title-md">Scan a product</p>
-                  <p className="text-body-sm text-muted">StockFlow shows the shelf for it</p>
-                  <BaseButton variant="secondary" onClick={() => setFinding(true)}>
-                    Scan
-                  </BaseButton>
-                </div>
-              </li>
-            </ul>
+                ))}
+                <li className="flex">
+                  <ScanCard onScan={() => setFinding(true)} />
+                </li>
+              </ul>
+            </>
           </NoResultFoundWrapper>
         </CustomSuspense>
       )}
@@ -174,6 +138,7 @@ function PutawayContent(props: TPutawayHomeLayoutProps) {
           scannedCode={opened.scannedCode}
           isOpen={isPutting}
           onClose={() => setPutting(false)}
+          tasks={tasks}
         />
       ) : null}
     </>
@@ -182,10 +147,13 @@ function PutawayContent(props: TPutawayHomeLayoutProps) {
 
 function CardsSkeleton() {
   return (
-    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" aria-busy="true">
-      {[0, 1, 2].map((card) => (
-        <Skeleton key={card} className="h-64 w-full rounded-md" />
-      ))}
+    <div className="flex flex-col gap-5" aria-busy="true">
+      <Skeleton className="h-52 w-full rounded-md" />
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {[0, 1, 2].map((card) => (
+          <Skeleton key={card} className="h-96 w-full rounded-md" />
+        ))}
+      </div>
     </div>
   );
 }

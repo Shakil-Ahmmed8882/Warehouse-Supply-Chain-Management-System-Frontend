@@ -23,7 +23,7 @@ export function CountSheet(props: TCountSheetProps) {
         <thead>
           <tr>
             {columns.map((column) => (
-              <th key={column} className="border border-ink p-2 text-left">
+              <th key={column} className="border border-hairline-soft p-2 text-left">
                 {column}
               </th>
             ))}
@@ -32,10 +32,12 @@ export function CountSheet(props: TCountSheetProps) {
         <tbody>
           {arrival.lines.map((line) => (
             <tr key={line.purchaseOrderItemId}>
-              <td className="border border-ink p-2">{line.product.name}</td>
-              <td className="border border-ink p-2">{line.product.barcode ?? line.product.sku}</td>
+              <td className="border border-hairline-soft p-2">{line.product.name}</td>
+              <td className="border border-hairline-soft p-2">
+                {line.product.barcode ?? line.product.sku}
+              </td>
               {columns.slice(2).map((column) => (
-                <td key={column} className="border border-ink p-2">
+                <td key={column} className="border border-hairline-soft p-2">
                   <span className="block h-8" />
                 </td>
               ))}

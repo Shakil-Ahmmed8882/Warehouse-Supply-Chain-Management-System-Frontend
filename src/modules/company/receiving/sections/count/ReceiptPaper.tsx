@@ -29,8 +29,8 @@ export function ReceiptPaper(props: TReceiptPaperProps) {
   ];
 
   return (
-    <div className="flex min-w-0 flex-col gap-5 rounded-sm border border-hairline bg-canvas p-4 sm:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-2 border-b-2 border-ink pb-4">
+    <div className="flex min-w-0 flex-col gap-5 rounded-sm border border-hairline-soft bg-canvas p-4 sm:p-6">
+      <div className="flex flex-wrap items-start justify-between gap-2 border-b border-hairline-soft pb-4">
         <div>
           <p className="text-display-lg">Goods receipt</p>
           <p className="text-body-sm text-muted">
@@ -111,10 +111,10 @@ export function ReceiptPaper(props: TReceiptPaperProps) {
       ) : null}
 
       <div className="hidden grid-cols-2 gap-8 pt-12 text-caption-sm print:grid">
-        <p className="border-t border-ink pt-2">
+        <p className="border-t border-hairline-soft pt-2">
           {receipt.receivedBy.name}, {companyName}
         </p>
-        <p className="border-t border-ink pt-2">Driver, {arrival.supplier.name}</p>
+        <p className="border-t border-hairline-soft pt-2">Driver, {arrival.supplier.name}</p>
       </div>
     </div>
   );

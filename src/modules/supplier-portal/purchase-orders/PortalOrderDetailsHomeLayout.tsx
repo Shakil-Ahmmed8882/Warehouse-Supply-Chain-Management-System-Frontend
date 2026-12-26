@@ -44,7 +44,7 @@ function DetailsContent(props: TPortalOrderDetailsHomeLayoutProps) {
   if (!order) {
     const kind = isApiError(orderQuery.error) ? orderQuery.error.kind : null;
     return (
-      <Panel>
+      <Panel className="border-0 shadow-card">
         {kind === "not-found" ? (
           // A supplier sees only the orders sent to them.
           <NotFoundState backHref="/portal/purchase-orders" backLabel="All purchase orders" />

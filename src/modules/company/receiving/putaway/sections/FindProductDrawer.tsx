@@ -3,7 +3,8 @@ import { Drawer } from "@/components/reusable-components/overlays/drawer/Drawer"
 import { isSameCode } from "../putaway-calc";
 import type { TPutawayTask } from "../putaway.types";
 import { useFindProducts } from "../services/putaway.service.hooks";
-import { CodeEntry } from "./CodeEntry";
+import { CameraView } from "./CameraView";
+import { CodeField } from "./CodeEntry";
 
 type TFindProductDrawerProps = {
   isOpen: boolean;
@@ -47,15 +48,21 @@ export function FindProductDrawer(props: TFindProductDrawerProps) {
       initialPageId="find"
     >
       <Drawer.Page id="find" title="Scan a product" description="StockFlow shows the shelf for it">
-        <Drawer.Body>
-          <CodeEntry
-            label="Barcode or product code"
-            placeholder="Scan or type the code"
-            isLoading={findProducts.isPending}
-            error={isMissing ? "Nothing with this code is waiting." : undefined}
-            onCode={look}
-          />
+        <Drawer.Body className="gap-4 py-4">
+          {/* The field comes first here so it takes the focus and a hand scanner can type at once. */}
+          <div className="rounded-md p-5 shadow-card">
+            <CodeField
+              label="Barcode or product code"
+              placeholder="Scan or type the code"
+              isLoading={findProducts.isPending}
+              error={isMissing ? "Nothing with this code is waiting." : undefined}
+              onCode={look}
+            />
+          </div>
           <FormError message={findProducts.error?.message ?? ""} />
+          <div className="order-first">
+            <CameraView onCode={look} />
+          </div>
         </Drawer.Body>
       </Drawer.Page>
     </Drawer>

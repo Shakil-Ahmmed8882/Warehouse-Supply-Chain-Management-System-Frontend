@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 import { todayInDhaka } from "@/lib/formatDate";
 import { setUrlParams } from "@/lib/urlFilters";
 import type { TArrival } from "./receiving.types";
-import { ArrivalDetail } from "./sections/ArrivalDetail";
+import { ArrivalDetail, ArrivalDetailSkeleton } from "./sections/ArrivalDetail";
 import { ArrivalList, ArrivalListSkeleton } from "./sections/ArrivalList";
 import { CountFlow } from "./sections/count/CountFlow";
 import { useArrivals } from "./services/receiving.service.hooks";
@@ -24,9 +24,12 @@ export function ReceivingHomeLayout(props: TReceivingHomeLayoutProps) {
     <PageBody>
       <Suspense
         fallback={
-          <Panel>
-            <ArrivalListSkeleton />
-          </Panel>
+          <div className="grid items-start gap-4 lg:grid-cols-3 xl:grid-cols-4">
+            <Panel className="border-0 shadow-card">
+              <ArrivalListSkeleton />
+            </Panel>
+            <ArrivalDetailSkeleton className="max-lg:hidden lg:col-span-2 xl:col-span-3" />
+          </div>
         }
       >
         <ReceivingContent params={params} />
@@ -71,7 +74,7 @@ function ReceivingContent(props: TReceivingHomeLayoutProps) {
 
   return (
     <>
-      <div className="grid items-start gap-5 lg:grid-cols-3">
+      <div className="grid items-start gap-4 lg:grid-cols-3 xl:grid-cols-4">
         <ArrivalList
           className={cn(selected && "max-lg:hidden")}
           arrivals={arrivals}
@@ -85,10 +88,13 @@ function ReceivingContent(props: TReceivingHomeLayoutProps) {
           today={today}
           homeHref={`${base}/dashboard`}
         />
+        {query.isPending ? (
+          <ArrivalDetailSkeleton className="max-lg:hidden lg:col-span-2 xl:col-span-3" />
+        ) : null}
         {shown && !error ? (
           <ArrivalDetail
             key={shown.purchaseOrder.id}
-            className={cn("lg:col-span-2", !selected && "max-lg:hidden")}
+            className={cn("lg:col-span-2 xl:col-span-3", !selected && "max-lg:hidden")}
             arrival={shown}
             today={today}
             onCount={() => startCounting(shown)}

@@ -41,9 +41,9 @@ export function ReceiptSums(props: TReceiptSumsProps) {
           <dd className="shrink-0 tabular-nums">− {formatMoney(off)}</dd>
         </div>
       </ShowIf>
-      <div className="flex flex-wrap items-center justify-between gap-x-4 border-t border-hairline pt-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 border-t border-hairline-soft pt-4">
         <dt className="text-title-md font-semibold">{companyName} owes you</dt>
-        <dd className="text-display-xl tabular-nums">{formatMoney(owed)}</dd>
+        <dd className="text-board tabular-nums">{formatMoney(owed)}</dd>
       </div>
     </dl>
   );

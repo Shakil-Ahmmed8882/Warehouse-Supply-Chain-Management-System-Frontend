@@ -1,10 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { FormError } from "@/components/form/FormField";
-import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { MultipageModal } from "@/components/reusable-components/modal/multipage-modal/MultipageModal";
-import { useMultipageModalSelector } from "@/components/reusable-components/modal/multipage-modal/provider/MultipageModalContext";
+import type { useMultipageModalSelector } from "@/components/reusable-components/modal/multipage-modal/provider/MultipageModalContext";
 import { isApiError } from "@/lib/apiError";
 import { todayInDhaka } from "@/lib/formatDate";
 import { setUrlParams } from "@/lib/urlFilters";
@@ -15,19 +13,14 @@ import {
   buildReceiptValues,
   findProblem,
   getArrived,
-  getLineTotals,
   getOwed,
-  getTotals,
   newPart,
   startDraft,
   type TProblem,
 } from "../../receiving-calc";
 import type { TArrival, TCountDraft, TCountPart, TReceivingLine } from "../../receiving.types";
 import { useCreateReceipt } from "../../services/receiving.service.hooks";
-import { useIsWide } from "../../use-is-wide";
-import { BatchFields } from "./BatchFields";
 import { CountStep } from "./CountStep";
-import { FlowSteps } from "./FlowSteps";
 import { QualityStep } from "./QualityStep";
 import { ReceiptStep } from "./ReceiptStep";
 
@@ -50,7 +43,6 @@ export function CountFlow(props: TCountFlowProps) {
   const [problem, setProblem] = useState<TProblem | null>(null);
   const [receipt, setReceipt] = useState<TReceipt | null>(null);
   const createReceipt = useCreateReceipt();
-  const isWide = useIsWide();
   const today = todayInDhaka();
   const { parts } = draft;
 
@@ -71,10 +63,9 @@ export function CountFlow(props: TCountFlowProps) {
   const save = (controls: TControls) => {
     const found = findProblem(arrival, parts, today);
     if (found) {
+      // The message stands beside the field it is about.
       setProblem(found);
-      // The message stands beside the field it is about; phones keep batch and date on their own page.
-      const page = !isWide && found.field !== "count" ? "batch" : "count";
-      controls.goTo(`${page}-${found.partKey}`);
+      controls.goTo("count");
       return;
     }
     const values = buildReceiptValues(arrival, draft, today);
@@ -95,35 +86,36 @@ export function CountFlow(props: TCountFlowProps) {
     );
   };
 
-  // After a part is checked (or nothing of it came) comes the next part, and then the save.
-  const goOn = (index: number, controls: TControls) => {
-    const next = parts[index + 1];
-    if (next) controls.goTo(`count-${next.key}`);
+  // Only what arrived has a quality to check.
+  const checked = parts.filter((part) => {
+    const line = arrival.lines.find((row) => row.purchaseOrderItemId === part.itemId);
+    return line !== undefined && getArrived(part, line) > 0;
+  });
+
+  // After a part is checked comes the next one, and then the save.
+  const goOn = (key: string, controls: TControls) => {
+    const next = checked[checked.findIndex((part) => part.key === key) + 1];
+    if (next) controls.goTo(`check-${next.key}`);
     else save(controls);
   };
 
-  const hasBatch = (part: TCountPart) => part.batch.trim() !== "" && part.expiry !== "";
-
-  // Leaving the batch fields: they must be filled before the quality check.
-  const goToCheck = (part: TCountPart, line: TReceivingLine, controls: TControls) => {
-    if (line.product.tracksBatch && !hasBatch(part)) {
-      setProblem({
-        partKey: part.key,
-        field: part.batch.trim() ? "expiry" : "batch",
-        message: part.batch.trim()
-          ? "Choose the expiry date."
-          : "Type the batch number on the carton.",
-      });
+  // Batch and date must be there before the check. More than expected is allowed here, because
+  // some of it may still be marked as damaged.
+  const startCheck = (controls: TControls) => {
+    const found = findProblem(arrival, parts, today);
+    if (found && found.field !== "count") {
+      setProblem(found);
       return;
     }
-    controls.goTo(`check-${part.key}`);
+    if (checked[0]) controls.goTo(`check-${checked[0].key}`);
   };
 
-  const addBatch = (index: number, line: TReceivingLine, controls: TControls) => {
+  const addBatch = (line: TReceivingLine, controls: TControls) => {
     const own = parts.filter((part) => part.itemId === line.purchaseOrderItemId);
     const added = newPart(line.purchaseOrderItemId, own.length + 1);
-    update({ ...draft, parts: [...parts.slice(0, index + 1), added, ...parts.slice(index + 1)] });
-    controls.goTo(`count-${added.key}`);
+    const after = parts.findLastIndex((part) => part.itemId === line.purchaseOrderItemId);
+    update({ ...draft, parts: parts.toSpliced(after + 1, 0, added) });
+    controls.goTo("count");
   };
 
   const error = createReceipt.error;
@@ -132,7 +124,6 @@ export function CountFlow(props: TCountFlowProps) {
       ? `${error.message} Close this and open the delivery again to see what is still expected.`
       : error.message
     : "";
-  const totals = getTotals(arrival, parts, today);
   const isSaving = createReceipt.isPending;
 
   return (
@@ -141,72 +132,40 @@ export function CountFlow(props: TCountFlowProps) {
       onOpenChange={(open) => {
         if (!open) onClose();
       }}
-      initialPageId={`count-${parts[0]?.key}`}
+      initialPageId="count"
       fullScreenOnPhone
     >
+      <MultipageModal.Page
+        id="count"
+        title="Count the delivery"
+        description={`${arrival.purchaseOrder.poNumber} from ${arrival.supplier.name}`}
+        size="xl"
+      >
+        <CountStep
+          arrival={arrival}
+          parts={parts}
+          today={today}
+          problem={problem}
+          message={saveMessage}
+          isSaving={isSaving}
+          onPartChange={updatePart}
+          onNext={startCheck}
+        />
+      </MultipageModal.Page>
       {parts.map((part, index) => {
         const line = arrival.lines.find((row) => row.purchaseOrderItemId === part.itemId);
         if (!line) return null;
-        const arrived = getArrived(part, line);
-        const isLast = index === parts.length - 1;
-        const own = problem?.partKey === part.key ? problem : null;
-        const description = `${arrival.purchaseOrder.poNumber} from ${arrival.supplier.name}${
-          parts.length > 1 ? `, ${index + 1} of ${parts.length}` : ""
-        }`;
-        const asksBatchNext = !isWide && line.product.tracksBatch;
-        let nextLabel = asksBatchNext ? "Next: batch and expiry" : "Next: check quality";
-        // A typed 0 means nothing of it came, so there is no quality to check.
-        const isUncounted = part.cartons === "" && part.pieces === "";
-        if (arrived === 0 && !isUncounted) nextLabel = isLast ? "Save the receipt" : "Next product";
+        const isLast = checked.at(-1)?.key === part.key;
 
-        return [
-          <MultipageModal.Page
-            key={`count-${part.key}`}
-            id={`count-${part.key}`}
-            title="Count the delivery"
-            description={description}
-            size="lg"
-          >
-            <CountStep
-              line={line}
-              part={part}
-              arrivedOfLine={getLineTotals(parts, line, today).arrived}
-              isPartly={arrival.status === "PARTLY_RECEIVED"}
-              isWide={isWide}
-              problem={own}
-              nextLabel={nextLabel}
-              isNextBlocked={isUncounted || (arrived === 0 && isLast && totals.arrived === 0)}
-              isSaving={isSaving}
-              message={saveMessage}
-              onChange={(patch) => updatePart(part.key, patch)}
-              onNext={(controls) => {
-                if (arrived === 0) goOn(index, controls);
-                else if (asksBatchNext) controls.goTo(`batch-${part.key}`);
-                else goToCheck(part, line, controls);
-              }}
-            />
-          </MultipageModal.Page>,
-          // Phones only: the batch and the date get a page of their own.
-          <MultipageModal.Page
-            key={`batch-${part.key}`}
-            id={`batch-${part.key}`}
-            title="Batch and expiry"
-            description={line.product.name}
-            size="lg"
-          >
-            <BatchStep
-              part={part}
-              problem={own}
-              onChange={(patch) => updatePart(part.key, patch)}
-              onNext={(controls) => goToCheck(part, line, controls)}
-            />
-          </MultipageModal.Page>,
+        return (
           <MultipageModal.Page
             key={`check-${part.key}`}
             id={`check-${part.key}`}
             title="Check the quality"
-            description={description}
-            size="lg"
+            description={`${arrival.purchaseOrder.poNumber} from ${arrival.supplier.name}${
+              parts.length > 1 ? `, ${index + 1} of ${parts.length}` : ""
+            }`}
+            size="xl"
           >
             <QualityStep
               line={line}
@@ -219,17 +178,21 @@ export function CountFlow(props: TCountFlowProps) {
               isOffline={createReceipt.isPaused}
               onChange={(patch) => updatePart(part.key, patch)}
               onNoteChange={(damageNote) => update({ ...draft, damageNote })}
-              onAddBatch={(controls) => addBatch(index, line, controls)}
-              onNext={(controls) => goOn(index, controls)}
+              onAddBatch={(controls) => addBatch(line, controls)}
+              onNext={(controls) => goOn(part.key, controls)}
             />
-          </MultipageModal.Page>,
-        ];
+          </MultipageModal.Page>
+        );
       })}
       <MultipageModal.Page
         id="receipt"
-        title={receipt?.grnNumber ?? "Goods receipt"}
-        description="Saved"
-        size="lg"
+        title="Receipt saved"
+        description={
+          receipt
+            ? `${receipt.grnNumber} for ${receipt.purchaseOrder.poNumber} from ${arrival.supplier.name}`
+            : undefined
+        }
+        size="xl"
         isFinal
       >
         {receipt ? (
@@ -249,33 +212,5 @@ export function CountFlow(props: TCountFlowProps) {
         ) : null}
       </MultipageModal.Page>
     </MultipageModal>
-  );
-}
-
-type TBatchStepProps = {
-  part: TCountPart;
-  problem: TProblem | null;
-  onChange: (patch: Partial<TCountPart>) => void;
-  onNext: (controls: TControls) => void;
-};
-
-function BatchStep(props: TBatchStepProps) {
-  const { part, problem, onChange, onNext } = props;
-  const controls = useMultipageModalSelector();
-
-  return (
-    <>
-      <MultipageModal.Body>
-        <FlowSteps current={1} />
-        <BatchFields part={part} problem={problem} onChange={onChange} />
-        <FormError message={problem?.field === "count" ? problem.message : ""} />
-      </MultipageModal.Body>
-      <MultipageModal.Footer>
-        <BaseButton variant="secondary" onClick={controls.close}>
-          Save for later
-        </BaseButton>
-        <BaseButton onClick={() => onNext(controls)}>Next: check quality</BaseButton>
-      </MultipageModal.Footer>
-    </>
   );
 }

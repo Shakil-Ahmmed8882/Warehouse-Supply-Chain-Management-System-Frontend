@@ -1,18 +1,21 @@
 import { Printer } from "lucide-react";
 import { useState } from "react";
-import { UnderlineTabs } from "@/components/data-table/UnderlineTabs";
+import { DeliveryBanner } from "@/components/art/DeliveryBanner";
 import { Link } from "@/components/navigation/Link";
-import { Panel } from "@/components/Panel";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { Button } from "@/components/ui/button";
-import { formatMoment } from "@/lib/formatDate";
+import { cn } from "@/lib/cn";
 import { formatCount } from "@/lib/formatNumber";
-import { CompanyMark } from "../../CompanyMark";
-import { formatLongDay, goodOf, outstandingOf, piecesOf } from "../../portal-orders";
+import { goodOf, outstandingOf, piecesOf } from "../../portal-orders";
 import type { TPortalOrder } from "../../portal.types";
+import { ReceiptFacts } from "./ReceiptFacts";
+import { ReceiptPaper } from "./ReceiptPaper";
 import { ReceiptSums } from "./ReceiptSums";
-import { ReceiptTable } from "./ReceiptTable";
+import { ReceivedProduct } from "./ReceivedProduct";
+
+// Packs drawn in the crate on the banner.
+const CRATE_SLOTS = 10;
 
 type TOrderReceiptProps = {
   order: TPortalOrder;
@@ -20,96 +23,118 @@ type TOrderReceiptProps = {
   supplierName: string;
 };
 
-// What arrived, on paper (18.5). Printing keeps only the paper.
+// What arrived (18.5). The screen draws it; printing puts only the paper out.
 export function OrderReceipt(props: TOrderReceiptProps) {
   const { order, companyName, supplierName } = props;
-  const { receipts, poNumber, deliverTo, promisedDeliveryDate } = order;
+  const { receipts, poNumber, deliverTo, items } = order;
   const [chosen, setChosen] = useState("");
   // The newest delivery unless another tab is chosen.
   const receipt = receipts.find((item) => item.grnNumber === chosen) ?? receipts.at(-1);
   if (!receipt) return null;
-  const isSeveral = receipts.length > 1;
 
   return (
-    <div className="mx-auto grid w-full max-w-5xl gap-5 lg:grid-cols-3 lg:items-start print:block">
-      <article className="min-w-0 rounded-sm border border-hairline bg-canvas px-5 py-8 shadow-float sm:px-12 lg:col-span-2 print:border-0 print:p-0 print:shadow-none">
-        <div className="flex flex-col gap-6">
-          <ShowIf condition={isSeveral}>
-            <div className="border-b border-hairline-soft print:hidden">
-              <UnderlineTabs
-                label="Deliveries"
-                tabs={receipts.map((item) => ({ value: item.grnNumber, label: item.grnNumber }))}
-                value={receipt.grnNumber}
-                onChange={setChosen}
-              />
-            </div>
-          </ShowIf>
-          <header className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <h1 className="text-display-xl">Receipt {receipt.grnNumber}</h1>
-              <p className="text-body-sm text-muted">Order {poNumber}</p>
-            </div>
-            <div className="flex items-center gap-3">
-              <CompanyMark name={companyName} className="size-12" />
-              <div>
-                <p className="text-title-sm font-semibold">{companyName}</p>
-                <p className="text-body-sm text-muted">{deliverTo.name}</p>
-              </div>
-            </div>
-          </header>
-          <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3">
-            <Fact label="From" value={supplierName} />
-            <Fact
-              label="Promised"
-              value={promisedDeliveryDate ? formatLongDay(promisedDeliveryDate) : "No day"}
-            />
-            <Fact label="Arrived" value={formatMoment(receipt.receivedAt)} />
-          </dl>
-          <ShowIf condition={isSeveral}>
-            <p className="text-body-sm">
-              This delivery: {formatCount(receipt.quantityGood)} good,{" "}
-              {formatCount(receipt.quantityDamaged)} broken. The table and the sum count all{" "}
-              {receipts.length} deliveries.
+    <div className="mx-auto w-full max-w-6xl">
+      <article className="overflow-hidden rounded-md bg-canvas shadow-card print:hidden">
+        <header className="flex flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
+          <div className="min-w-0">
+            <h1 className="text-board">Receipt {receipt.grnNumber}</h1>
+            <p className="text-body-sm break-words text-muted">
+              Order {poNumber} from {companyName}, {deliverTo.name}
             </p>
+          </div>
+          <ShowIf condition={receipts.length > 1}>
+            <DeliveryTabs receipts={receipts} value={receipt.grnNumber} onChange={setChosen} />
           </ShowIf>
-          <ReceiptTable items={order.items} />
-          <ReceiptSums order={order} companyName={companyName} />
+        </header>
+
+        <DeliveryBanner
+          label={`Good pieces ${companyName} took`}
+          figure={goodOf(order)}
+          total={piecesOf(order)}
+          crate={crateOf(order)}
+        />
+
+        <div className="flex flex-col gap-4 p-4 sm:p-6">
+          <div className={cn("grid gap-4", items.length > 1 && "md:grid-cols-2")}>
+            {items.map((line) => (
+              <ReceivedProduct key={line.id} line={line} />
+            ))}
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            <section className="flex min-w-0 flex-col justify-between gap-4 rounded-md p-4 shadow-card">
+              <h2 className="text-title-md">Money</h2>
+              <ReceiptSums order={order} companyName={companyName} />
+            </section>
+            <section className="flex min-w-0 flex-col justify-between gap-4 rounded-md p-4 shadow-card">
+              <OpenPieces order={order} companyName={companyName} />
+              <ReceiptFacts order={order} receipt={receipt} supplierName={supplierName} />
+            </section>
+          </div>
         </div>
+
+        <footer className="flex flex-col gap-3 px-4 pb-5 sm:flex-row sm:justify-end sm:px-6">
+          <Button asChild variant="secondary">
+            <Link href="/portal/purchase-orders">All purchase orders</Link>
+          </Button>
+          <BaseButton onClick={() => window.print()}>
+            <Printer aria-hidden="true" />
+            Print or save as PDF
+          </BaseButton>
+        </footer>
       </article>
 
-      <aside className="flex flex-col gap-3 print:hidden">
-        <OpenPieces order={order} companyName={companyName} />
-        <BaseButton variant="secondary" onClick={() => window.print()}>
-          <Printer aria-hidden="true" />
-          Print or save as PDF
-        </BaseButton>
-        <Button asChild variant="secondary">
-          <Link href="/portal/purchase-orders">All purchase orders</Link>
-        </Button>
-      </aside>
+      <ReceiptPaper
+        order={order}
+        receipt={receipt}
+        companyName={companyName}
+        supplierName={supplierName}
+      />
     </div>
   );
 }
 
-function Fact(props: { label: string; value: string }) {
-  const { label, value } = props;
+type TDeliveryTabsProps = {
+  receipts: TPortalOrder["receipts"];
+  value: string;
+  onChange: (grnNumber: string) => void;
+};
+
+function DeliveryTabs(props: TDeliveryTabsProps) {
+  const { receipts, value, onChange } = props;
+
   return (
-    <div className="min-w-0">
-      <dt className="text-caption-sm text-muted">{label}</dt>
-      <dd className="text-title-sm font-semibold break-words">{value}</dd>
+    <div role="group" aria-label="Deliveries" className="flex flex-wrap items-center gap-1">
+      <span aria-hidden="true" className="mr-2 text-caption-sm text-muted">
+        Deliveries
+      </span>
+      {receipts.map(({ grnNumber }) => (
+        <button
+          key={grnNumber}
+          type="button"
+          aria-pressed={grnNumber === value}
+          onClick={() => onChange(grnNumber)}
+          className={cn(
+            "h-10 cursor-pointer rounded-full px-4 text-body-sm font-medium",
+            grnNumber === value ? "bg-primary-soft text-ink" : "text-muted hover:text-ink",
+          )}
+        >
+          {grnNumber}
+        </button>
+      ))}
     </div>
   );
 }
 
-// What is left of the order after this count.
+// What is left of the order after this count. Pink only while the supplier still has to bring some.
 function OpenPieces(props: { order: TPortalOrder; companyName: string }) {
   const { order, companyName } = props;
   const good = formatCount(goodOf(order));
   const open = formatCount(outstandingOf(order));
+  const isOpen = order.status === "PARTLY_RECEIVED";
 
   let title = "Everything arrived";
   let text = `${companyName} took all ${good} pieces.`;
-  if (order.status === "PARTLY_RECEIVED") {
+  if (isOpen) {
     title = `${open} ${outstandingOf(order) === 1 ? "is" : "are"} still open`;
     text = `Bring ${open} new ones, or ${companyName} closes the order with ${good}.`;
   } else if (order.status === "CLOSED") {
@@ -118,9 +143,27 @@ function OpenPieces(props: { order: TPortalOrder; companyName: string }) {
   }
 
   return (
-    <Panel className="flex flex-col gap-2 px-6 py-5">
-      <h2 className="text-display-sm">{title}</h2>
-      <p className="text-body-sm text-muted">{text}</p>
-    </Panel>
+    <div>
+      <h2 className={cn("text-title-md", isOpen && "text-primary-text")}>{title}</h2>
+      <p className="mt-1 text-body-sm text-muted">{text}</p>
+    </div>
   );
+}
+
+// The good products in turn, then a cross for each broken piece (half the crate at most).
+function crateOf(order: TPortalOrder) {
+  const broken = order.items
+    .flatMap((line) =>
+      Array.from({ length: Math.min(line.quantityDamaged, CRATE_SLOTS / 2) }, () => ({
+        name: line.product.name,
+        isDamaged: true,
+      })),
+    )
+    .slice(0, CRATE_SLOTS / 2);
+  const good = order.items.filter((line) => line.quantityGood > 0);
+  const slots = Math.min(CRATE_SLOTS - broken.length, goodOf(order));
+  const packs = Array.from({ length: slots }, (_, position) => ({
+    name: good[Math.floor((position * good.length) / slots)].product.name,
+  }));
+  return [...packs, ...broken];
 }

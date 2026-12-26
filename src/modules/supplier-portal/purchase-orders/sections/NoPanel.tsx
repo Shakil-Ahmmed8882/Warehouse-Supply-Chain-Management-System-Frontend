@@ -47,7 +47,7 @@ export function NoPanel(props: TNoPanelProps) {
           </span>
         }
         lead="Because"
-        className={cn(isActive && "border-ink ring-1 ring-ink", className)}
+        className={cn(isActive && "border-border-strong", className)}
         action={
           <BaseButton
             size="lg"

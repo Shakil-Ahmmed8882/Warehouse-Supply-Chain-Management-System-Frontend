@@ -8,21 +8,26 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useCallback, useState } from "react";
-import { Avatar } from "@/components/Avatar";
+import { PackArt } from "@/components/art/PackArt";
 import { Panel } from "@/components/Panel";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
+import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/formatDate";
 import { formatCount } from "@/lib/formatNumber";
-import { toneOf } from "@/lib/packArt";
+import { packKindOf, toneOf } from "@/lib/packArt";
 import { useSupplier } from "@/modules/company/suppliers/services/suppliers.service.hooks";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { countWord, getArrivalDay, getArrivalPieces, getCartons } from "../receiving-calc";
-import type { TArrival } from "../receiving.types";
+import type { TArrival, TReceivingLine } from "../receiving.types";
+import { ArrivalBanner } from "./ArrivalBanner";
 import { CountSheet } from "./CountSheet";
 import { PrintSheet } from "./PrintSheet";
 import { ProductMark } from "./ProductMark";
+
+// Packs drawn on one product card; the rest are written as a number.
+const PACKS_DRAWN = 40;
 
 type TArrivalDetailProps = {
   arrival: TArrival;
@@ -41,110 +46,41 @@ export function ArrivalDetail(props: TArrivalDetailProps) {
   const pieces = getArrivalPieces(arrival);
   const products = countWord(arrival.lines.length, "product");
   const day = getArrivalDay(arrival, today);
-  const tone = toneOf(arrival.supplier.name);
 
   return (
-    <div className={cn("flex min-w-0 flex-col gap-5", className)}>
-      <BaseButton variant="secondary" size="sm" className="w-fit lg:hidden" onClick={onBack}>
-        <ArrowLeft aria-hidden="true" />
-        Arrivals
-      </BaseButton>
-
-      <Panel className="flex flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:px-6">
-        <div className="flex min-w-0 flex-1 items-center gap-4">
-          <Avatar name={arrival.supplier.name} className={cn("size-16", tone.ground, tone.art)} />
-          <div className="flex min-w-0 flex-col">
-            <h2 className="text-display-lg break-words">{arrival.supplier.name}</h2>
+    <Panel className={cn("flex flex-col border-0 shadow-card", className)}>
+      <header className="flex flex-col gap-3 px-4 py-4 sm:px-6">
+        <BaseButton variant="secondary" size="sm" className="w-fit lg:hidden" onClick={onBack}>
+          <ArrowLeft aria-hidden="true" />
+          Arrivals
+        </BaseButton>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0">
+            <h2 className="text-display-lg font-semibold break-words">{arrival.supplier.name}</h2>
             <p className="text-body-sm text-muted">
-              {arrival.purchaseOrder.poNumber}, {products}, {formatCount(pieces)} pieces
+              {arrival.purchaseOrder.poNumber}, {products}, {countWord(pieces, "piece")}
               {day ? `, ${day.sentence}` : ""}
             </p>
           </div>
+          {/* Staff may not read supplier records, so only the owner and managers get the number. */}
+          <ShowIf condition={role !== "staff"}>
+            <CallSupplier supplierId={arrival.supplier.id} />
+          </ShowIf>
         </div>
-        {/* Staff may not read supplier records, so only the owner and managers get the number. */}
-        <ShowIf condition={role !== "staff"}>
-          <CallSupplier supplierId={arrival.supplier.id} />
-        </ShowIf>
-      </Panel>
+      </header>
 
+      <ArrivalBanner pieces={pieces} lines={arrival.lines} />
       <ArrivalFacts arrival={arrival} />
 
-      <Panel className="overflow-hidden">
-        <table className="hidden w-full text-body-sm md:table">
-          <thead>
-            <tr className="border-b border-hairline-soft text-left text-caption-sm text-muted">
-              <th className="px-6 py-3 font-medium">Product</th>
-              <th className="px-2 py-3 font-medium">Barcode</th>
-              <th className="px-2 py-3 text-right font-medium">Cartons</th>
-              <th className="px-2 py-3 text-right font-medium">Pieces</th>
-              <th className="px-6 py-3 font-medium">Shelf</th>
-            </tr>
-          </thead>
-          <tbody>
-            {arrival.lines.map((line) => {
-              const { cartons, loose } = getCartons(
-                line.quantityOutstanding,
-                line.product.cartonSize,
-              );
-              return (
-                <tr
-                  key={line.purchaseOrderItemId}
-                  className="border-b border-hairline-soft last:border-b-0"
-                >
-                  <td className="px-6 py-3">
-                    <span className="flex items-center gap-3">
-                      <ProductMark name={line.product.name} className="size-10" />
-                      {line.product.name}
-                    </span>
-                  </td>
-                  <td className="px-2 py-3 text-muted tabular-nums">
-                    {line.product.barcode ?? line.product.sku}
-                  </td>
-                  <td className="px-2 py-3 text-right tabular-nums">
-                    {formatCount(cartons)}
-                    {loose > 0 && cartons > 0 ? ` + ${loose}` : ""}
-                  </td>
-                  <td className="px-2 py-3 text-right font-semibold tabular-nums">
-                    {formatCount(line.quantityOutstanding)}
-                  </td>
-                  <td className="px-6 py-3">
-                    <span className="rounded-xs bg-surface-strong px-2 py-1 text-caption-sm font-semibold whitespace-nowrap">
-                      {line.suggestedShelf?.code ?? "No shelf yet"}
-                    </span>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-        <ul className="md:hidden">
-          {arrival.lines.map((line) => (
-            <li
-              key={line.purchaseOrderItemId}
-              className="flex items-center gap-3 border-b border-hairline-soft px-4 py-3 last:border-b-0"
-            >
-              <ProductMark name={line.product.name} />
-              <span className="flex min-w-0 flex-1 flex-col">
-                <span className="text-title-sm break-words">{line.product.name}</span>
-                <span className="text-body-sm text-muted">
-                  {line.suggestedShelf ? `Goes to ${line.suggestedShelf.code}` : "No shelf yet"}
-                </span>
-              </span>
-              <span className="text-title-md tabular-nums">
-                {formatCount(line.quantityOutstanding)}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </Panel>
+      <ul className={cn("grid gap-4 p-4 sm:px-6", arrival.lines.length > 1 && "md:grid-cols-2")}>
+        {arrival.lines.map((line) => (
+          <ProductCard key={line.purchaseOrderItemId} line={line} />
+        ))}
+      </ul>
 
       {/* On a phone the main button stays in reach at the bottom. */}
-      <Panel className="sticky bottom-3 z-10 flex flex-col gap-3 p-3 sm:flex-row md:static">
-        <BaseButton size="lg" onClick={onCount}>
-          Count this delivery
-        </BaseButton>
+      <div className="sticky bottom-3 z-10 flex justify-end gap-3 rounded-md bg-canvas p-3 max-md:border max-md:border-hairline-soft sm:px-6 md:static md:pt-0 md:pb-4">
         <BaseButton
-          size="lg"
           variant="secondary"
           className="hidden sm:inline-flex"
           onClick={() => setPrinting(true)}
@@ -152,14 +88,43 @@ export function ArrivalDetail(props: TArrivalDetailProps) {
           <Printer aria-hidden="true" />
           Print a count sheet
         </BaseButton>
-      </Panel>
+        <BaseButton className="max-sm:w-full" onClick={onCount}>
+          Count this delivery
+        </BaseButton>
+      </div>
 
       <ShowIf condition={isPrinting}>
         <PrintSheet onDone={stopPrinting}>
           <CountSheet arrival={arrival} companyName={activeCompany.name} />
         </PrintSheet>
       </ShowIf>
-    </div>
+    </Panel>
+  );
+}
+
+export function ArrivalDetailSkeleton(props: { className?: string }) {
+  const { className } = props;
+  return (
+    <Panel
+      aria-busy="true"
+      className={cn("flex flex-col gap-4 border-0 px-4 py-4 shadow-card sm:px-6", className)}
+    >
+      <div className="flex flex-col gap-2">
+        <Skeleton className="h-6 w-56" />
+        <Skeleton className="h-4 w-72 max-w-full" />
+      </div>
+      <Skeleton className="h-28 w-full" />
+      <div className="grid grid-cols-3 gap-4">
+        {[0, 1, 2].map((fact) => (
+          <Skeleton key={fact} className="h-12" />
+        ))}
+      </div>
+      <div className="grid gap-4 md:grid-cols-2">
+        <Skeleton className="h-56" />
+        <Skeleton className="h-56" />
+      </div>
+      <Skeleton className="h-12 w-52 self-end rounded-full" />
+    </Panel>
   );
 }
 
@@ -170,7 +135,7 @@ function CallSupplier(props: { supplierId: string }) {
   if (!phone) return null;
 
   return (
-    <BaseButton variant="secondary" asChild className="w-full sm:w-auto">
+    <BaseButton variant="secondary" size="sm" asChild className="w-full sm:w-auto">
       <a href={`tel:${phone}`}>
         <Phone aria-hidden="true" />
         {supplier.data?.contactPerson ?? "Call"}
@@ -189,6 +154,8 @@ function ArrivalFacts(props: { arrival: TArrival }) {
     cartons += split.cartons;
     loose += split.loose;
   }
+  const loosePieces = loose > 0 ? countWord(loose, "loose piece") : "No loose pieces";
+  const isPacked = arrival.lines.some((line) => line.product.cartonSize > 1);
   const tracked = arrival.lines.filter((line) => line.product.tracksBatch).length;
   const all = arrival.lines.length;
   let batchText = `Needed for ${tracked} of ${countWord(all, "product")}`;
@@ -199,11 +166,11 @@ function ArrivalFacts(props: { arrival: TArrival }) {
   const promised = arrival.promisedDeliveryDate?.slice(0, 10);
 
   return (
-    <div className="hidden gap-4 md:grid md:grid-cols-3">
+    <div className="hidden flex-wrap gap-x-4 gap-y-3 px-4 pt-4 sm:px-6 md:flex">
       <Fact
         icon={Package}
-        title={countWord(cartons, "carton")}
-        text={loose > 0 ? countWord(loose, "loose piece") : "No loose pieces"}
+        title={cartons > 0 ? countWord(cartons, "carton") : loosePieces}
+        text={cartons > 0 ? loosePieces : isPacked ? "No full carton" : "Not packed in cartons"}
       />
       <Fact icon={CalendarDays} title="Batch and expiry" text={batchText} />
       <Fact
@@ -222,12 +189,66 @@ function ArrivalFacts(props: { arrival: TArrival }) {
 function Fact(props: { icon: LucideIcon; title: string; text: string }) {
   const { icon: Icon, title, text } = props;
   return (
-    <Panel className="flex items-center gap-4 px-5 py-4">
-      <Icon className="size-6 shrink-0 text-muted" aria-hidden="true" />
+    <div className="flex min-w-52 flex-1 items-center gap-3">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-sm bg-primary-soft text-primary-text">
+        <Icon className="size-5" aria-hidden="true" />
+      </span>
       <span className="flex min-w-0 flex-col">
         <span className="text-title-sm">{title}</span>
         <span className="text-body-sm text-muted">{text}</span>
       </span>
-    </Panel>
+    </div>
+  );
+}
+
+// One product on the truck: the packs, then how many and where they go.
+function ProductCard(props: { line: TReceivingLine }) {
+  const { line } = props;
+  const { name, barcode, sku, cartonSize } = line.product;
+  const pieces = line.quantityOutstanding;
+  const { cartons, loose } = getCartons(pieces, cartonSize);
+  const tone = toneOf(name);
+  const figures = [
+    ...(cartonSize > 1
+      ? [
+          {
+            label: "Cartons",
+            value: `${formatCount(cartons)}${loose > 0 && cartons > 0 ? ` + ${loose}` : ""}`,
+          },
+        ]
+      : []),
+    { label: "Pieces", value: formatCount(pieces) },
+    { label: "Shelf", value: line.suggestedShelf?.code ?? "No shelf yet" },
+  ];
+
+  return (
+    <li className="flex min-w-0 flex-col justify-between gap-4 rounded-md p-4 shadow-card">
+      <div className="flex min-w-0 items-center gap-3">
+        <ProductMark name={name} className="size-11" artClassName="size-7" />
+        <div className="min-w-0">
+          <h3 className="text-title-sm break-words">{name}</h3>
+          <p className="text-caption-sm text-muted">{barcode ?? sku}</p>
+        </div>
+      </div>
+      <div
+        aria-hidden="true"
+        className="flex min-h-16 flex-wrap content-center items-center gap-1 border-b border-hairline-soft pb-2"
+      >
+        {Array.from({ length: Math.min(pieces, PACKS_DRAWN) }, (_, position) => (
+          <PackArt key={position} kind={packKindOf(name)} className={cn("size-6", tone.art)} />
+        ))}
+        <ShowIf condition={pieces > PACKS_DRAWN}>
+          <span className="text-caption-sm text-muted">+{formatCount(pieces - PACKS_DRAWN)}</span>
+        </ShowIf>
+      </div>
+      <dl className="flex gap-4">
+        {figures.map((figure) => (
+          <div key={figure.label} className="min-w-0 flex-1">
+            <dt className="text-caption-sm text-muted">{figure.label}</dt>
+            <dd className="text-fact break-words tabular-nums">{figure.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </li>
   );
 }

@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/formatDate";
 import type { TWarehouseMap } from "@/modules/company/warehouses/warehouses.types";
 import type { TPutawayTask } from "./putaway.types";
 
@@ -46,4 +47,22 @@ export function getShelfPlaces(map: TWarehouseMap): TShelfPlace[] {
       );
     }),
   );
+}
+
+// The shelf as it stands once the pieces are on it, before the map is read again.
+export function addPieces(place: TShelfPlace, quantity: number): TShelfPlace {
+  return {
+    ...place,
+    pieces: place.pieces + quantity,
+    rack: place.rack.map((shelf) =>
+      shelf.id === place.id ? { ...shelf, pieces: shelf.pieces + quantity } : shelf,
+    ),
+  };
+}
+
+export function getBatchLine(task: TPutawayTask) {
+  const { batch } = task;
+  if (!batch) return undefined;
+  const until = batch.expiryDate ? `, until ${formatDate(batch.expiryDate.slice(0, 10))}` : "";
+  return `Batch ${batch.batchNumber}${until}`;
 }

@@ -8,7 +8,7 @@ const dots: Record<TStepState, string> = {
   done: "bg-ink text-canvas",
   current: "bg-primary",
   failed: "bg-error text-canvas",
-  todo: "border-2 border-hairline bg-canvas",
+  todo: "border border-border-strong bg-canvas",
 };
 
 const bars: Record<TStepState, string> = {
