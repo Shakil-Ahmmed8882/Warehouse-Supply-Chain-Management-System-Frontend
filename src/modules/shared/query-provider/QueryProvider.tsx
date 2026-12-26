@@ -13,18 +13,27 @@ import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { sessionKey } from "@/configs/api_keys";
 import { isApiError } from "@/lib/apiError";
+import { leaveTo } from "@/modules/shared/session/leave-to";
+import {
+  onOtherSessionUser,
+  readSessionUser,
+  rememberSessionUser,
+} from "@/modules/shared/session/session-user";
+import type { TMe } from "@/types/session/me.types";
 
 const MAX_READ_RETRIES = 2;
 
-function goToLogin(client: TQueryClient) {
-  client.clear();
-  const login = new URL("/login", window.location.origin);
-  login.searchParams.set("next", window.location.pathname + window.location.search);
-  window.location.assign(login.href);
+function goToLogin() {
+  const search = new URLSearchParams({
+    next: window.location.pathname + window.location.search,
+  });
+  const user = readSessionUser();
+  if (user) search.set("for", user);
+  leaveTo(`/login?${search}`);
 }
 
 function makeQueryClient() {
-  // 401 (read or write) -> clear the cache and go to login, unless the query opted out.
+  // 401 (read or write) -> go to login with a fresh page, unless the query opted out.
   // 409 on a write -> show the backend message and refetch the record. A read never refetches on 409:
   // the refetch would fail the same way and loop. A refused write (403) is toasted; 404 and 422 are
   // shown by the screen or form.
@@ -33,7 +42,7 @@ function makeQueryClient() {
     options: { isMutation: boolean; meta?: Record<string, unknown> },
   ) => {
     if (!isApiError(error)) return;
-    if (error.kind === "unauthenticated" && !options.meta?.skipAuthRedirect) goToLogin(client);
+    if (error.kind === "unauthenticated" && !options.meta?.skipAuthRedirect) goToLogin();
     if (!options.isMutation) return;
     // A screen that shows the message beside its button sets `meta: { showsErrorInPlace: true }`.
     const isToasted = error.kind === "conflict" || error.kind === "forbidden";
@@ -43,6 +52,9 @@ function makeQueryClient() {
 
   const client: TQueryClient = new QueryClient({
     queryCache: new QueryCache({
+      onSuccess: (data, query) => {
+        if (query.queryKey[0] === sessionKey[0]) rememberSessionUser((data as TMe).user.id);
+      },
       onError: (error, query) => handleError(error, { isMutation: false, meta: query.meta }),
     }),
     mutationCache: new MutationCache({
@@ -70,6 +82,28 @@ function makeQueryClient() {
   return client;
 }
 
+// Another tab logged in as somebody else, and the browser has one login. This tab drops what it shows
+// of the previous person: a signed-in page moves to the new person's own page.
+function SessionUserGuard() {
+  const queryClient = useQueryClient();
+
+  useEffect(
+    () =>
+      onOtherSessionUser((userId) => {
+        const me = queryClient.getQueryData<TMe>(sessionKey);
+        if (!me || me.user.id === userId) return;
+        if (/^\/(workspace|platform|portal)(\/|$)/.test(window.location.pathname)) {
+          leaveTo("/login");
+        } else {
+          window.location.reload();
+        }
+      }),
+    [queryClient],
+  );
+
+  return null;
+}
+
 // Clears the cache when the active company changes. It reads the route, so it sits in its own
 // Suspense boundary and never holds back the page.
 // TEMPORARY: until login exists the company is read from the workspace route; replace it with the
@@ -95,8 +129,7 @@ type TQueryProviderProps = {
   children: ReactNode;
 };
 
-// One cache per browser tab. A logout must call `queryClient.clear()` too (the 401 handler above
-// already does).
+// One cache per browser tab. A logout and a 401 both leave through `leaveTo`, which drops it.
 export function QueryProvider(props: TQueryProviderProps) {
   const { children } = props;
   const [queryClient] = useState(makeQueryClient);
@@ -106,6 +139,7 @@ export function QueryProvider(props: TQueryProviderProps) {
       <Suspense fallback={null}>
         <TenantCacheGuard />
       </Suspense>
+      <SessionUserGuard />
       {children}
     </QueryClientProvider>
   );

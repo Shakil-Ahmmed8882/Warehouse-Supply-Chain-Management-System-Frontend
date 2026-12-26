@@ -4,19 +4,10 @@ import { Lock, Mail } from "lucide-react";
 import { TextField } from "@/components/form/FormField";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { Skeleton } from "@/components/ui/skeleton";
+import { formatDate } from "@/lib/formatDate";
 import { useLeaveAccount } from "../services/invitation.service.hooks";
 
 // The pieces both invitations share: the team one (2.7) and the supplier one (18.1).
-
-export function Notice(props: { title: string; message: string }) {
-  const { title, message } = props;
-  return (
-    <div className="flex flex-col gap-2">
-      <h1 className="text-3xl font-bold text-balance">{title}</h1>
-      <p className="text-body-md text-muted">{message}</p>
-    </div>
-  );
-}
 
 export function OtherAccount(props: { signedInEmail: string; invitedEmail: string }) {
   const { signedInEmail, invitedEmail } = props;
@@ -41,15 +32,15 @@ export function OtherAccount(props: { signedInEmail: string; invitedEmail: strin
 }
 
 // The invited address cannot be changed.
-export function LockedEmail(props: { email: string }) {
-  const { email } = props;
+export function LockedEmail(props: { email: string; expiresAt: string }) {
+  const { email, expiresAt } = props;
   return (
     <TextField
       label="Email"
       icon={Mail}
       type="email"
       autoComplete="username"
-      hint="The invitation is for this address only"
+      hint={`Only this address can accept. The invitation ends on ${formatDate(expiresAt)}.`}
       value={email}
       readOnly
       tabIndex={-1}
@@ -62,9 +53,9 @@ export function LockedEmail(props: { email: string }) {
 export function InvitationSkeleton() {
   return (
     <div className="flex flex-col gap-6" aria-busy="true" aria-label="Loading">
-      <Skeleton className="h-10 w-3/4" />
-      <Skeleton className="h-40 w-full" />
-      <Skeleton className="h-14 rounded-full" />
+      <Skeleton className="h-field rounded-full" />
+      <Skeleton className="h-field rounded-full" />
+      <Skeleton className="h-field rounded-full" />
       <Skeleton className="h-14 rounded-full" />
     </div>
   );

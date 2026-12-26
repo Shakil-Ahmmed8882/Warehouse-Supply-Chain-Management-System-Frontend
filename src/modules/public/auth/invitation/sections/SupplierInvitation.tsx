@@ -6,13 +6,16 @@ import { useState, type FormEvent } from "react";
 import { FormError } from "@/components/form/FormField";
 import { PasswordField } from "@/components/form/PasswordField";
 import { useDraft } from "@/components/form/useDraft";
-import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { SmoothResizeWrapper } from "@/components/reusable-components/layouts/wrapper/smooth-resize/SmoothResizeWrapper";
 import { isApiError } from "@/lib/apiError";
-import { getInitials } from "@/modules/company/workspace-shell/workspace-labels";
 import { useMe } from "@/modules/shared/session/services/session.service.hooks";
 import type { TInvitationLookup } from "@/types/session/invitation.types";
 import { authErrorMessage } from "../../auth-errors";
+import { AuthButton } from "../../components/AuthButton";
+import { AuthFrame } from "../../components/AuthFrame";
+import { AuthHeading } from "../../components/AuthHeading";
+import { RoadScene } from "../../components/RoadScene";
+import { TextButton } from "../../components/TextLink";
 import { clearPendingInvitation } from "../pending-invitation";
 import { useAcceptInvitation, useSignInAndAccept } from "../services/invitation.service.hooks";
 import { InvitationSkeleton, LockedEmail, OtherAccount } from "./InvitationParts";
@@ -23,7 +26,7 @@ type TStep = "login" | "new" | "confirm";
 // Screen 18.1: a supplier says yes to a company that wants to send orders here.
 export function SupplierInvitation(props: { token: string; invitation: TInvitationLookup }) {
   const { token, invitation } = props;
-  const { companyName, invitedEmail } = invitation;
+  const { companyName, invitedEmail, expiresAt } = invitation;
   const me = useMe({ skipAuthRedirect: true });
   const router = useRouter();
   const [step, setStep] = useState<TStep>("login");
@@ -36,8 +39,6 @@ export function SupplierInvitation(props: { token: string; invitation: TInvitati
   const accept = useAcceptInvitation();
   const isJoining = signInAndAccept.isPending || signInAndAccept.isSuccess;
 
-  if (me.isPending) return <InvitationSkeleton />;
-
   const signedInEmail = isJoining ? undefined : me.data?.user.email;
   const isInvitee = signedInEmail?.toLowerCase() === invitedEmail.toLowerCase();
   const title = !signedInEmail
@@ -47,49 +48,43 @@ export function SupplierInvitation(props: { token: string; invitation: TInvitati
     : "Say yes";
 
   return (
-    <>
-      <div className="flex items-center gap-4">
-        <span
-          aria-hidden="true"
-          className="flex size-14 shrink-0 items-center justify-center rounded-md bg-ink text-title-md text-canvas"
-        >
-          {getInitials(companyName)}
-        </span>
-        <p className="min-w-0">
-          <span className="block text-title-md font-semibold break-words">{companyName}</span>
-          <span className="text-body-sm text-muted">wants to send you orders here</span>
-        </p>
-      </div>
-      <h1 className="text-3xl font-bold text-balance">{title}</h1>
+    <AuthFrame
+      headline="Their orders, your answer."
+      line={`See what ${companyName} wants, promise a day, and follow what they owe you.`}
+      scene={<RoadScene kind="delivery" company={companyName} />}
+    >
+      <AuthHeading title={title} line={`${companyName} wants to send you orders here.`} />
       <SmoothResizeWrapper>
         <div className="-m-1 flex flex-col gap-4 p-1">
-          {signedInEmail ? (
+          {me.isPending ? (
+            <InvitationSkeleton />
+          ) : signedInEmail ? (
             isInvitee ? (
               <>
                 <p className="text-body-md text-muted">
                   You are logged in as <span className="wrap-anywhere">{signedInEmail}</span>.
                 </p>
                 <FormError message={accept.isError ? accept.error.message : ""} />
-                <BaseButton
-                  size="lg"
-                  className="w-full"
+                <AuthButton
                   isLoading={accept.isPending || accept.isSuccess}
                   onClick={() => accept.mutate(token, { onSuccess: openPortal })}
                 >
                   Accept
                   <ArrowRight aria-hidden="true" />
-                </BaseButton>
+                </AuthButton>
               </>
             ) : (
               <OtherAccount signedInEmail={signedInEmail} invitedEmail={invitedEmail} />
             )
           ) : step === "new" ? (
             <>
-              <LockedEmail email={invitedEmail} />
+              <LockedEmail email={invitedEmail} expiresAt={expiresAt} />
               <NewPersonForm
                 email={invitedEmail}
                 onDone={() => setStep("confirm")}
-                onBack={() => setStep("login")}
+                other={
+                  <TextButton onClick={() => setStep("login")}>I already have a login</TextButton>
+                }
               />
             </>
           ) : step === "confirm" ? (
@@ -97,6 +92,7 @@ export function SupplierInvitation(props: { token: string; invitation: TInvitati
           ) : (
             <LoginAndAccept
               email={invitedEmail}
+              expiresAt={expiresAt}
               isJoining={isJoining}
               onSubmit={(password, onError) =>
                 signInAndAccept.mutate({ email: invitedEmail, password }, { onError })
@@ -107,12 +103,13 @@ export function SupplierInvitation(props: { token: string; invitation: TInvitati
           )}
         </div>
       </SmoothResizeWrapper>
-    </>
+    </AuthFrame>
   );
 }
 
 type TLoginAndAcceptProps = {
   email: string;
+  expiresAt: string;
   isJoining: boolean;
   onSubmit: (password: string, onError: (error: unknown) => void) => void;
   onUnconfirmed: () => void;
@@ -120,7 +117,7 @@ type TLoginAndAcceptProps = {
 };
 
 function LoginAndAccept(props: TLoginAndAcceptProps) {
-  const { email, isJoining, onSubmit, onUnconfirmed, onCreate } = props;
+  const { email, expiresAt, isJoining, onSubmit, onUnconfirmed, onCreate } = props;
   const draft = useDraft({ password: "" });
   const { password } = draft.values;
 
@@ -138,9 +135,10 @@ function LoginAndAccept(props: TLoginAndAcceptProps) {
 
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-4">
-      <LockedEmail email={email} />
+      <LockedEmail email={email} expiresAt={expiresAt} />
       <PasswordField
         label="Password"
+        placeholder="Your password"
         autoComplete="current-password"
         autoFocus
         value={password}
@@ -148,14 +146,12 @@ function LoginAndAccept(props: TLoginAndAcceptProps) {
         onChange={(value) => draft.set("password", value)}
       />
       <FormError message={draft.formError} />
-      <BaseButton type="submit" size="lg" className="w-full" isLoading={isJoining}>
+      <AuthButton type="submit" isLoading={isJoining}>
         Log in and accept
-      </BaseButton>
-      <div className="flex flex-wrap items-center justify-center text-body-sm text-muted">
+      </AuthButton>
+      <div className="flex flex-wrap items-center justify-center gap-1 text-body-sm text-muted">
         No login yet?
-        <BaseButton variant="tertiary" size="sm" className="px-1.5 underline" onClick={onCreate}>
-          Create one
-        </BaseButton>
+        <TextButton onClick={onCreate}>Create one</TextButton>
       </div>
     </form>
   );

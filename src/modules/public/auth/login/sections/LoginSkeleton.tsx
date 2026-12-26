@@ -7,6 +7,7 @@ export function LoginSkeleton() {
       <Skeleton className="h-field rounded-full" />
       <Skeleton className="h-field rounded-full" />
       <Skeleton className="h-14 rounded-full" />
+      <Skeleton className="mt-9 h-14 rounded-full" />
     </div>
   );
 }

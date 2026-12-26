@@ -6,6 +6,9 @@ export function authErrorMessage(error: unknown): string {
   if (!isApiError(error)) return "Something went wrong. Please try again.";
   if (error.kind === "rate-limited") return "Too many tries. Wait a minute and try again.";
   if (error.code === "INVALID_EMAIL_OR_PASSWORD") return "Email or password is not right.";
+  if (error.code === "PROVIDER_NOT_FOUND") {
+    return "Google login is not set up here yet. Use your email and password.";
+  }
   if (error.code === "ORIGIN_DENIED") return "This address may not sign in. Contact support.";
   if (error.kind === "server") return "The server had a problem. Nothing was saved, try again.";
   return error.message;

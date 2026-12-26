@@ -4,8 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { getHomeRoute } from "@/modules/shared/session/home-route";
 import { useMe } from "@/modules/shared/session/services/session.service.hooks";
-import { StoryFrame } from "../../components/AuthFrames";
-import { CreateCompanySection, TrialStory } from "./CreateCompanySection";
+import { CreateCompanySection } from "./CreateCompanySection";
 import { SignUpFrame } from "./SignUpFrame";
 import { SignUpSection } from "./SignUpSection";
 
@@ -26,13 +25,7 @@ export function RegisterFlow() {
 
   if (shouldLeave || (isNewCompany && me.isPending)) return <SignUpFrame />;
 
-  if (me.data) {
-    return (
-      <StoryFrame story={<TrialStory />} phoneLine="30 days free">
-        <CreateCompanySection backHref={hasHome ? home : null} />
-      </StoryFrame>
-    );
-  }
+  if (me.data) return <CreateCompanySection backHref={hasHome ? home : null} />;
 
   return (
     <SignUpFrame>

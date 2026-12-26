@@ -2,28 +2,34 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
-import { getHomeRoute, safeNextPath } from "@/modules/shared/session/home-route";
 import { useMe } from "@/modules/shared/session/services/session.service.hooks";
-import { pendingInvitationPath } from "../../invitation/pending-invitation";
+import { rememberEmail } from "../../pending-email";
+import { getStartRoute } from "../start-route";
 import { LoginSection } from "./LoginSection";
 import { LoginSkeleton } from "./LoginSkeleton";
 
-// Waits for the session check, so a signed-in person never sees the form.
+// Waits for the session check, so a signed-in person never sees the form. It also opens the start
+// page after a login, whether with a password or with Google.
 export function LoginGate() {
   const router = useRouter();
   const search = useSearchParams();
   const me = useMe({ skipAuthRedirect: true });
-  const next = safeNextPath(search.get("next"));
-  const home = me.data
-    ? (next ?? pendingInvitationPath(me.data.user.email) ?? getHomeRoute(me.data))
-    : null;
+  const home = me.data ? getStartRoute(me.data, search) : null;
+  const email = me.data?.user.email;
 
   useEffect(() => {
-    if (home) router.replace(home);
-  }, [home, router]);
+    if (!home || !email) return;
+    // The next login form offers this address, not an older one.
+    rememberEmail(email);
+    router.replace(home);
+  }, [home, email, router]);
 
   if (me.isPending || home) return <LoginSkeleton />;
 
   const notice = search.has("reset") ? "Password changed. Log in with the new one." : null;
-  return <LoginSection notice={notice} />;
+  // Google adds its own code; the person only needs to know what to do.
+  const problem = search.has("error")
+    ? "Google login did not work. Try again, or use your email and password."
+    : null;
+  return <LoginSection notice={notice} problem={problem} />;
 }

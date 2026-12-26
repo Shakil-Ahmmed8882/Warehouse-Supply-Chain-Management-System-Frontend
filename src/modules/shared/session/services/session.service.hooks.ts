@@ -2,6 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { sessionKey } from "@/configs/api_keys";
+import { leaveTo } from "@/modules/shared/session/leave-to";
 import { getMe, signOut, switchCompany } from "@/modules/shared/session/services/session.service";
 
 // `skipAuthRedirect`: pages that must work signed out (the invitation page) read the session
@@ -39,12 +40,8 @@ export function useSwitchCompany() {
 }
 
 export function useSignOut() {
-  const queryClient = useQueryClient();
   return useMutation({
     mutationFn: signOut,
-    onSuccess: () => {
-      queryClient.clear();
-      window.location.assign(new URL("/login", window.location.origin).href);
-    },
+    onSuccess: () => leaveTo("/login"),
   });
 }

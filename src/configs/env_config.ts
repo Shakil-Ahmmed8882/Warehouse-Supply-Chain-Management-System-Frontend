@@ -20,4 +20,6 @@ function readMocksFlag() {
 
 export const env = {
   apiMocks: readMocksFlag(),
+  // Shows the demo logins on the login page. Keep it off wherever real companies sign in.
+  demoLogin: process.env.NEXT_PUBLIC_DEMO_LOGIN === "on",
 };

@@ -1,15 +1,17 @@
 "use client";
 
-import { ClipboardCheck, MapPin, Phone, ReceiptText, Truck, Warehouse } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { FieldRow, FormError, TextField } from "@/components/form/FormField";
 import { useDraft } from "@/components/form/useDraft";
-import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { isApiError } from "@/lib/apiError";
 import { useSignOut } from "@/modules/shared/session/services/session.service.hooks";
 import { authErrorMessage } from "../../auth-errors";
+import { AuthButton } from "../../components/AuthButton";
+import { AuthFrame } from "../../components/AuthFrame";
 import { AuthHeading } from "../../components/AuthHeading";
-import { TextLink } from "../../components/TextLink";
+import { RoadScene } from "../../components/RoadScene";
+import { TextButton, TextLink } from "../../components/TextLink";
 import { rememberCity } from "../new-company-city";
 import { useCreateCompany } from "../services/company.service.hooks";
 
@@ -63,15 +65,19 @@ export function CreateCompanySection(props: TCreateCompanySectionProps) {
   };
 
   return (
-    <>
+    <AuthFrame
+      headline="30 days to try everything"
+      line="After 30 days your records stay readable."
+      scene={<RoadScene kind="company" company={name.trim()} />}
+    >
       <AuthHeading
-        eyebrow="Step 1 of 3"
         title="Name your company"
-        line="The trial begins when you press the button."
+        line="Step 1 of 3. The trial begins when you press the button."
       />
       <form onSubmit={submit} noValidate className="flex flex-col gap-4">
         <TextField
           label="Company name"
+          placeholder="City Traders"
           autoComplete="organization"
           autoFocus
           maxLength={120}
@@ -81,6 +87,7 @@ export function CreateCompanySection(props: TCreateCompanySectionProps) {
         />
         <TextField
           label="Address"
+          placeholder="House 12, Road 5"
           isOptional
           icon={MapPin}
           autoComplete="street-address"
@@ -92,6 +99,7 @@ export function CreateCompanySection(props: TCreateCompanySectionProps) {
         <FieldRow>
           <TextField
             label="City"
+            placeholder="Dhaka"
             isOptional
             autoComplete="address-level2"
             maxLength={80}
@@ -101,6 +109,7 @@ export function CreateCompanySection(props: TCreateCompanySectionProps) {
           />
           <TextField
             label="Phone"
+            placeholder="01712 345678"
             isOptional
             type="tel"
             icon={Phone}
@@ -112,67 +121,19 @@ export function CreateCompanySection(props: TCreateCompanySectionProps) {
           />
         </FieldRow>
         <FormError message={draft.formError} />
-        <BaseButton
-          type="submit"
-          size="lg"
-          className="mt-2 w-full"
-          isLoading={create.isPending || isLeaving}
-        >
+        <AuthButton type="submit" className="mt-2" isLoading={create.isPending || isLeaving}>
           Create company and start trial
-        </BaseButton>
+        </AuthButton>
       </form>
       <p className="text-center text-body-sm text-muted">
         {backHref ? (
           <TextLink href={backHref}>Back to my workspace</TextLink>
         ) : (
-          <button
-            type="button"
-            onClick={() => signOut.mutate()}
-            className="cursor-pointer font-semibold underline underline-offset-4"
-          >
+          <TextButton isLoading={signOut.isPending} onClick={() => signOut.mutate()}>
             Log out
-          </button>
+          </TextButton>
         )}
       </p>
-    </>
-  );
-}
-
-const points = [
-  { icon: Warehouse, title: "Warehouses and shelves", line: "Codes made for you" },
-  {
-    icon: ClipboardCheck,
-    title: "Purchase orders and approval",
-    line: "With limits for each manager",
-  },
-  { icon: Truck, title: "Picking, packing and delivery", line: "On your team’s own phones" },
-  { icon: ReceiptText, title: "Invoices and shop dues", line: "Who owes what, and since when" },
-];
-
-// The dark half of screen 3.1.
-export function TrialStory() {
-  return (
-    <>
-      <div className="flex flex-col gap-6">
-        <p className="text-4xl font-bold text-balance">30 days to try everything</p>
-        <ul className="divide-y divide-ink-dot border-y border-ink-dot">
-          {points.map((point) => {
-            const Icon = point.icon;
-            return (
-              <li key={point.title} className="flex items-center gap-4 py-4">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-ink-dot">
-                  <Icon className="size-5" aria-hidden="true" />
-                </span>
-                <span className="flex flex-col">
-                  <span className="text-title-md">{point.title}</span>
-                  <span className="text-body-sm text-border-strong">{point.line}</span>
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-      <p className="text-body-sm text-border-strong">After 30 days your records stay readable.</p>
-    </>
+    </AuthFrame>
   );
 }

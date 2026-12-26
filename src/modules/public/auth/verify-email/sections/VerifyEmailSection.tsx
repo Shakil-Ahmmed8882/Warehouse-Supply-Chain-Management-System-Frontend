@@ -1,17 +1,21 @@
 "use client";
 
-import { CircleCheck, Link2Off, Mail, MailCheck } from "lucide-react";
+import { Mail, MailCheck } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { FormError, TextField } from "@/components/form/FormField";
 import { useDraft } from "@/components/form/useDraft";
-import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { SmoothResizeWrapper } from "@/components/reusable-components/layouts/wrapper/smooth-resize/SmoothResizeWrapper";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Link } from "@/components/navigation/Link";
-import { Button } from "@/components/ui/button";
 import { isApiError } from "@/lib/apiError";
 import { authErrorMessage } from "../../auth-errors";
+import { AuthButton } from "../../components/AuthButton";
+import { AuthFrame } from "../../components/AuthFrame";
+import { AuthHeading } from "../../components/AuthHeading";
+import { DemoMail } from "../../components/DemoMail";
+import { RoadScene } from "../../components/RoadScene";
+import { TextButton, TextLink } from "../../components/TextLink";
 import { readEmail, rememberEmail } from "../../pending-email";
 import { useSendVerificationEmail } from "../../services/auth.service.hooks";
 import { useCountdown } from "../../useCountdown";
@@ -28,33 +32,54 @@ export function VerifyEmailSection() {
 
   if (search.has("error")) {
     return (
-      <Card
-        icon={Link2Off}
-        title="This link no longer works"
-        line="It was used already or is too old. Ask for a new one."
+      <AuthFrame
+        headline="Ask for a new one. It takes a minute."
+        scene={<RoadScene kind="broken" />}
       >
-        <SendForm startEmail={email ?? ""} />
-      </Card>
+        <AuthHeading title="This link was used or is too old" />
+        <SendForm key={email} startEmail={email ?? ""} />
+        <ConfirmedAlready />
+      </AuthFrame>
     );
   }
   if (search.has("verified")) {
     return (
-      <Card icon={CircleCheck} title="Your email is confirmed" line="You can log in now.">
-        <Button asChild size="lg" className="w-full">
+      <AuthFrame
+        headline="Every order and every shelf, one login."
+        scene={<RoadScene kind="arrive" />}
+      >
+        <AuthHeading title="Your email is confirmed" line="You can log in now." />
+        <AuthButton asChild>
           <Link href="/login">Log in</Link>
-        </Button>
-      </Card>
+        </AuthButton>
+      </AuthFrame>
     );
   }
   if (email === null) return <VerifySkeleton />;
-  if (email === "") {
-    return (
-      <Card icon={Mail} title="Confirm it is you" line="Type your email and we send the link.">
-        <SendForm startEmail="" />
-      </Card>
-    );
-  }
-  return <Waiting email={email} />;
+  return (
+    <AuthFrame headline="Confirm it is you" scene={<RoadScene kind="gate" />}>
+      {email === "" ? (
+        <>
+          <AuthHeading
+            title="Get the link again"
+            line="Type your email. We send a link to confirm it."
+          />
+          <SendForm startEmail="" />
+        </>
+      ) : (
+        <Waiting email={email} />
+      )}
+      <ConfirmedAlready />
+    </AuthFrame>
+  );
+}
+
+function ConfirmedAlready() {
+  return (
+    <p className="text-center text-body-sm text-muted">
+      Confirmed already? <TextLink href="/login">Log in</TextLink>
+    </p>
+  );
 }
 
 function Waiting(props: { email: string }) {
@@ -76,48 +101,50 @@ function Waiting(props: { email: string }) {
   };
 
   return (
-    <Card icon={Mail} title="Confirm it is you" line="Open the link we sent to">
-      <div className="mx-auto flex max-w-full items-center gap-3 rounded-full border border-hairline py-2 pr-2 pl-5">
-        <span className="min-w-0 truncate text-body-md font-semibold">{email}</span>
-        <BaseButton
-          variant="soft"
-          size="sm"
+    <>
+      <AuthHeading
+        title="Open the link we sent"
+        line={
+          <>
+            It went to <strong className="font-semibold wrap-anywhere text-ink">{email}</strong>.
+          </>
+        }
+      />
+      <SmoothResizeWrapper>
+        <div className="flex flex-col gap-4">
+          <DemoMail email={email} />
+          <AuthButton asChild>
+            <a href={inboxOf(email)} target="_blank" rel="noreferrer">
+              Open my email
+            </a>
+          </AuthButton>
+          <div className="flex items-center justify-center gap-1 pt-1 text-body-sm text-muted">
+            Nothing yet?
+            {wait.left > 0 ? (
+              <span className="tabular-nums">
+                Send again in {Math.floor(wait.left / 60)}:{String(wait.left % 60).padStart(2, "0")}
+              </span>
+            ) : (
+              <TextButton isLoading={send.isPending} onClick={sendAgain}>
+                Send again
+              </TextButton>
+            )}
+          </div>
+          <FormError message={message} />
+        </div>
+      </SmoothResizeWrapper>
+      <div className="-mt-4 flex items-center justify-center gap-1 text-body-sm text-muted">
+        Wrong address?
+        <TextButton
           onClick={() => {
             rememberEmail("");
             router.push("/register-company");
           }}
         >
           Change
-        </BaseButton>
+        </TextButton>
       </div>
-      <Button asChild size="lg" className="w-full">
-        <a href={inboxOf(email)} target="_blank" rel="noreferrer">
-          Open my email
-        </a>
-      </Button>
-      <SmoothResizeWrapper>
-        <div className="flex flex-col gap-3 border-t border-hairline-soft pt-4">
-          <div className="flex items-center justify-between gap-3 text-body-sm text-muted">
-            <span>Nothing yet?</span>
-            {wait.left > 0 ? (
-              <span className="tabular-nums">
-                Send again in {Math.floor(wait.left / 60)}:{String(wait.left % 60).padStart(2, "0")}
-              </span>
-            ) : (
-              <BaseButton
-                variant="tertiary"
-                size="sm"
-                isLoading={send.isPending}
-                onClick={sendAgain}
-              >
-                Send again
-              </BaseButton>
-            )}
-          </div>
-          <FormError message={message} />
-        </div>
-      </SmoothResizeWrapper>
-    </Card>
+    </>
   );
 }
 
@@ -142,65 +169,48 @@ function SendForm(props: { startEmail: string }) {
 
   if (send.isSuccess) {
     return (
-      <p
-        role="status"
-        className="flex items-start gap-3 rounded-md bg-success-soft px-4 py-3 text-body-sm text-success"
-      >
-        <MailCheck className="size-5 shrink-0" aria-hidden="true" />
-        If {email.trim()} has an account that waits to be confirmed, the link is on its way.
-      </p>
+      <div className="flex flex-col gap-4">
+        <p
+          role="status"
+          className="flex items-start gap-3 rounded-md bg-success-soft px-4 py-3 text-body-sm text-success"
+        >
+          <MailCheck className="size-5 shrink-0" aria-hidden="true" />
+          If {email.trim()} has an account that waits to be confirmed, the link is on its way.
+        </p>
+        <DemoMail email={email.trim()} />
+      </div>
     );
   }
 
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col gap-4 text-left">
+    <form onSubmit={submit} noValidate className="flex flex-col gap-4">
       <TextField
         label="Email"
+        placeholder="you@company.com"
         type="email"
         icon={Mail}
         autoComplete="email"
+        autoCapitalize="none"
+        spellCheck={false}
         value={email}
         error={draft.errors.email}
         onChange={(value) => draft.set("email", value)}
       />
       <FormError message={draft.formError} />
-      <BaseButton type="submit" size="lg" className="w-full" isLoading={send.isPending}>
+      <AuthButton type="submit" isLoading={send.isPending}>
         Send the link
-      </BaseButton>
+      </AuthButton>
     </form>
-  );
-}
-
-type TCardProps = {
-  icon: typeof Mail;
-  title: string;
-  line: string;
-  children: ReactNode;
-};
-
-function Card(props: TCardProps) {
-  const { icon: Icon, title, line, children } = props;
-
-  return (
-    <div className="flex flex-col gap-5 text-center">
-      <span className="mx-auto flex size-20 items-center justify-center rounded-full bg-picture-pink text-primary">
-        <Icon className="size-8" aria-hidden="true" />
-      </span>
-      <div className="flex flex-col gap-2">
-        <h1 className="text-3xl font-bold text-balance">{title}</h1>
-        <p className="text-body-md text-muted">{line}</p>
-      </div>
-      {children}
-    </div>
   );
 }
 
 export function VerifySkeleton() {
   return (
-    <div className="flex flex-col items-center gap-5" aria-busy="true" aria-label="Loading">
-      <Skeleton className="size-20 rounded-full" />
-      <Skeleton className="h-8 w-2/3" />
-      <Skeleton className="h-14 w-full rounded-full" />
-    </div>
+    <AuthFrame headline="Confirm it is you">
+      <div className="flex flex-col gap-5" aria-busy="true" aria-label="Loading">
+        <Skeleton className="h-20 w-full" />
+        <Skeleton className="h-14 w-full rounded-full" />
+      </div>
+    </AuthFrame>
   );
 }

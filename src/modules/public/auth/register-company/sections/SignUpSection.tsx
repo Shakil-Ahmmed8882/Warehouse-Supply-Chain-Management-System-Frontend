@@ -6,13 +6,12 @@ import type { FormEvent } from "react";
 import { z } from "zod";
 import { FormError, TextField } from "@/components/form/FormField";
 import { PasswordField } from "@/components/form/PasswordField";
-import { Rules } from "@/components/form/Rules";
 import { useDraft } from "@/components/form/useDraft";
-import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
-import { isOwnDetail, signUpSchema } from "@/schemas/auth/sign-up.create.schema";
-import { passwordMinLength } from "@/schemas/auth/password.schema";
+import { signUpSchema } from "@/schemas/auth/sign-up.create.schema";
 import { authErrorMessage } from "../../auth-errors";
+import { AuthButton } from "../../components/AuthButton";
 import { AuthHeading } from "../../components/AuthHeading";
+import { GoogleButton } from "../../components/GoogleButton";
 import { TextLink } from "../../components/TextLink";
 import { rememberEmail } from "../../pending-email";
 import { useSignUp } from "../../services/auth.service.hooks";
@@ -23,13 +22,6 @@ export function SignUpSection() {
   const signUp = useSignUp();
   const draft = useDraft({ name: "", email: "", password: "" });
   const { name, email, password } = draft.values;
-  const rules = [
-    { label: "12 characters or more", isMet: password.length >= passwordMinLength },
-    {
-      label: "Not your name or email",
-      isMet: password !== "" && !isOwnDetail(password, name, email),
-    },
-  ];
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -56,6 +48,7 @@ export function SignUpSection() {
       <form onSubmit={submit} noValidate className="flex flex-col gap-4">
         <TextField
           label="Your name"
+          placeholder="Rahim Uddin"
           icon={User}
           autoComplete="name"
           autoFocus
@@ -66,6 +59,7 @@ export function SignUpSection() {
         />
         <TextField
           label="Email"
+          placeholder="you@company.com"
           type="email"
           icon={Mail}
           autoComplete="email"
@@ -78,18 +72,19 @@ export function SignUpSection() {
         />
         <PasswordField
           label="Password"
+          placeholder="12 characters or more"
           autoComplete="new-password"
           maxLength={128}
           value={password}
           error={draft.errors.password}
           onChange={(value) => draft.set("password", value)}
         />
-        <Rules rules={rules} />
         <FormError message={draft.formError} />
-        <BaseButton type="submit" size="lg" className="w-full" isLoading={signUp.isPending}>
+        <AuthButton type="submit" isLoading={signUp.isPending}>
           Create my account
-        </BaseButton>
+        </AuthButton>
       </form>
+      <GoogleButton disabled={signUp.isPending} />
       <p className="text-center text-body-sm text-muted">
         Already have an account? <TextLink href="/login">Log in</TextLink>
       </p>

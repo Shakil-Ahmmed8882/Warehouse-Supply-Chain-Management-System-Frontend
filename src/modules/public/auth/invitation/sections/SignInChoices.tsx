@@ -1,71 +1,62 @@
 "use client";
 
 import { User } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { z } from "zod";
 import { FormError, TextField } from "@/components/form/FormField";
 import { PasswordField } from "@/components/form/PasswordField";
-import { Rules } from "@/components/form/Rules";
 import { useDraft } from "@/components/form/useDraft";
-import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { isApiError } from "@/lib/apiError";
-import { passwordMinLength } from "@/schemas/auth/password.schema";
-import { isOwnDetail, signUpSchema } from "@/schemas/auth/sign-up.create.schema";
+import { signUpSchema } from "@/schemas/auth/sign-up.create.schema";
 import { authErrorMessage } from "../../auth-errors";
+import { AuthButton } from "../../components/AuthButton";
+import { DemoMail } from "../../components/DemoMail";
+import { TextButton } from "../../components/TextLink";
 import { rememberEmail } from "../../pending-email";
 import { useSendVerificationEmail, useSignIn, useSignUp } from "../../services/auth.service.hooks";
+import { LockedEmail } from "./InvitationParts";
 
-type TStep = "choose" | "new" | "confirm" | "login";
+type TStep = "new" | "confirm" | "login";
 
-// A person who is not signed in: ask first, then show the fields for their answer. The email is the
-// invited one and cannot be changed.
-export function SignInChoices(props: { email: string }) {
-  const { email } = props;
-  const [step, setStep] = useState<TStep>("choose");
+// A person who is not signed in. Most invited people are new, so the new account comes first. The
+// email is the invited one and cannot be changed.
+export function SignInChoices(props: { email: string; expiresAt: string }) {
+  const { email, expiresAt } = props;
+  const [step, setStep] = useState<TStep>("new");
 
-  if (step === "new") {
-    return (
-      <NewPersonForm
-        email={email}
-        onDone={() => setStep("confirm")}
-        onBack={() => setStep("choose")}
-      />
-    );
-  }
   if (step === "confirm") return <ConfirmEmail email={email} onDone={() => setStep("login")} />;
-  if (step === "login") {
-    return (
-      <LoginForm
-        email={email}
-        onUnconfirmed={() => setStep("confirm")}
-        onBack={() => setStep("choose")}
-      />
-    );
-  }
   return (
     <>
-      <BaseButton size="lg" className="w-full" onClick={() => setStep("new")}>
-        I am new here
-      </BaseButton>
-      <BaseButton size="lg" variant="secondary" className="w-full" onClick={() => setStep("login")}>
-        I already have a login
-      </BaseButton>
+      <LockedEmail email={email} expiresAt={expiresAt} />
+      {step === "new" ? (
+        <NewPersonForm
+          email={email}
+          onDone={() => setStep("confirm")}
+          other={<TextButton onClick={() => setStep("login")}>I already have a login</TextButton>}
+        />
+      ) : (
+        <LoginForm
+          email={email}
+          onUnconfirmed={() => setStep("confirm")}
+          other={<TextButton onClick={() => setStep("new")}>I am new here</TextButton>}
+        />
+      )}
     </>
   );
 }
 
-export function NewPersonForm(props: { email: string; onDone: () => void; onBack: () => void }) {
-  const { email, onDone, onBack } = props;
+type TNewPersonFormProps = {
+  email: string;
+  onDone: () => void;
+  // The way to the other form.
+  other: ReactNode;
+};
+
+export function NewPersonForm(props: TNewPersonFormProps) {
+  const { email, onDone, other } = props;
   const signUp = useSignUp();
   const draft = useDraft({ name: "", password: "" });
   const { name, password } = draft.values;
-  const rules = [
-    { label: "12 characters or more", isMet: password.length >= passwordMinLength },
-    {
-      label: "Not your name or email",
-      isMet: password !== "" && !isOwnDetail(password, name, email),
-    },
-  ];
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -90,6 +81,7 @@ export function NewPersonForm(props: { email: string; onDone: () => void; onBack
     <form onSubmit={submit} noValidate className="flex flex-col gap-4">
       <TextField
         label="Your name"
+        placeholder="Rahim Uddin"
         icon={User}
         autoComplete="name"
         autoFocus
@@ -100,20 +92,18 @@ export function NewPersonForm(props: { email: string; onDone: () => void; onBack
       />
       <PasswordField
         label="Password"
+        placeholder="12 characters or more"
         autoComplete="new-password"
         maxLength={128}
         value={password}
         error={draft.errors.password}
         onChange={(value) => draft.set("password", value)}
       />
-      <Rules rules={rules} />
       <FormError message={draft.formError} />
-      <BaseButton type="submit" size="lg" className="w-full" isLoading={signUp.isPending}>
+      <AuthButton type="submit" isLoading={signUp.isPending}>
         Create my account
-      </BaseButton>
-      <BaseButton variant="tertiary" size="sm" className="w-fit self-center" onClick={onBack}>
-        Back
-      </BaseButton>
+      </AuthButton>
+      {other}
     </form>
   );
 }
@@ -124,30 +114,26 @@ export function ConfirmEmail(props: { email: string; onDone: () => void }) {
 
   return (
     <>
-      <p role="status" className="rounded-md bg-surface-soft px-4 py-3 text-body-sm">
+      <p role="status" className="text-body-md">
         Confirm your email: open the link we sent to{" "}
         <strong className="wrap-anywhere">{email}</strong>, then come back here.
       </p>
-      <BaseButton size="lg" className="w-full" onClick={onDone}>
-        I have confirmed, log in
-      </BaseButton>
-      <BaseButton
-        variant="tertiary"
-        size="sm"
-        className="w-fit self-center"
+      <DemoMail email={email} />
+      <AuthButton onClick={onDone}>I have confirmed, log in</AuthButton>
+      <TextButton
         isLoading={send.isPending}
         disabled={send.isSuccess}
         onClick={() => send.mutate(email)}
       >
         {send.isSuccess ? "Link sent again" : "Send the link again"}
-      </BaseButton>
+      </TextButton>
       <FormError message={send.isError ? authErrorMessage(send.error) : ""} />
     </>
   );
 }
 
-function LoginForm(props: { email: string; onUnconfirmed: () => void; onBack: () => void }) {
-  const { email, onUnconfirmed, onBack } = props;
+function LoginForm(props: { email: string; onUnconfirmed: () => void; other: ReactNode }) {
+  const { email, onUnconfirmed, other } = props;
   const signIn = useSignIn();
   const draft = useDraft({ password: "" });
   const { password } = draft.values;
@@ -173,6 +159,7 @@ function LoginForm(props: { email: string; onUnconfirmed: () => void; onBack: ()
     <form onSubmit={submit} noValidate className="flex flex-col gap-4">
       <PasswordField
         label="Password"
+        placeholder="Your password"
         autoComplete="current-password"
         autoFocus
         value={password}
@@ -180,17 +167,10 @@ function LoginForm(props: { email: string; onUnconfirmed: () => void; onBack: ()
         onChange={(value) => draft.set("password", value)}
       />
       <FormError message={draft.formError} />
-      <BaseButton
-        type="submit"
-        size="lg"
-        className="w-full"
-        isLoading={signIn.isPending || signIn.isSuccess}
-      >
+      <AuthButton type="submit" isLoading={signIn.isPending || signIn.isSuccess}>
         Log in
-      </BaseButton>
-      <BaseButton variant="tertiary" size="sm" className="w-fit self-center" onClick={onBack}>
-        Back
-      </BaseButton>
+      </AuthButton>
+      {other}
     </form>
   );
 }

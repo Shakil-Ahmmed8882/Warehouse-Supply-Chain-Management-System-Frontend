@@ -1,15 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
-import { PictureFrame, YardFrame } from "../components/AuthFrames";
-import { InvitationNote } from "./sections/InvitationNote";
 import { savePendingInvitation } from "./pending-invitation";
 import { InvitationSection } from "./sections/InvitationSection";
 import { SupplierInvitation } from "./sections/SupplierInvitation";
+import { TeamInvitation } from "./sections/TeamInvitation";
 import { useInvitationLookup } from "./services/invitation.service.hooks";
 import { useInvitationToken } from "./useInvitationToken";
 
-// One link for two people: a team member (2.7) and a supplier (18.1) get their own page shape.
+// One link for two people: a team member (2.7) and a supplier (18.1) get their own page.
 export function InvitationHomeLayout() {
   const { token } = useInvitationToken();
   const lookup = useInvitationLookup(token);
@@ -21,19 +20,9 @@ export function InvitationHomeLayout() {
     if (token && invitedEmail) savePendingInvitation(token, invitedEmail);
   }, [token, invitedEmail]);
 
-  if (token && invitation?.kind === "SUPPLIER") {
-    return (
-      <YardFrame
-        headline="Their orders, your answer."
-        line={`See what ${invitation.companyName} wants, promise a day, and follow what they owe you.`}
-      >
-        <SupplierInvitation token={token} invitation={invitation} />
-      </YardFrame>
-    );
+  if (!token || !invitation) return <InvitationSection />;
+  if (invitation.kind === "SUPPLIER") {
+    return <SupplierInvitation token={token} invitation={invitation} />;
   }
-  return (
-    <PictureFrame note={<InvitationNote />}>
-      <InvitationSection />
-    </PictureFrame>
-  );
+  return <TeamInvitation token={token} invitation={invitation} />;
 }

@@ -1,19 +1,19 @@
 "use client";
 
-import { Link2Off } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
-import type { FormEvent } from "react";
+import type { FormEvent, ReactNode } from "react";
 import { FormError } from "@/components/form/FormField";
 import { PasswordField } from "@/components/form/PasswordField";
-import { Rules } from "@/components/form/Rules";
 import { useDraft } from "@/components/form/useDraft";
 import { Link } from "@/components/navigation/Link";
-import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
-import { Button } from "@/components/ui/button";
 import { isApiError } from "@/lib/apiError";
 import { passwordMinLength } from "@/schemas/auth/password.schema";
 import { authErrorMessage } from "../../auth-errors";
+import { AuthButton } from "../../components/AuthButton";
+import { AuthFrame } from "../../components/AuthFrame";
 import { AuthHeading } from "../../components/AuthHeading";
+import { RoadScene } from "../../components/RoadScene";
+import { TextLink } from "../../components/TextLink";
 import { useResetPassword } from "../../services/auth.service.hooks";
 
 const DIFFERENT = "The two passwords are different";
@@ -36,10 +36,6 @@ export function ResetPasswordSection() {
 
   // Shown as soon as the second typing goes another way than the first.
   const differs = again !== "" && !password.startsWith(again);
-  const rules = [
-    { label: "12 characters or more", isMet: password.length >= passwordMinLength },
-    { label: "Typed the same twice", isMet: password !== "" && password === again },
-  ];
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -61,11 +57,12 @@ export function ResetPasswordSection() {
   };
 
   return (
-    <>
+    <ResetFrame scene={<RoadScene kind="unlocked" />}>
       <AuthHeading title="Choose a new password" />
       <form onSubmit={submit} noValidate className="flex flex-col gap-4">
         <PasswordField
           label="New password"
+          placeholder="12 characters or more"
           autoComplete="new-password"
           autoFocus
           maxLength={128}
@@ -73,9 +70,9 @@ export function ResetPasswordSection() {
           error={draft.errors.password}
           onChange={(value) => draft.set("password", value)}
         />
-        <Rules rules={rules} />
         <PasswordField
           label="Type it again"
+          placeholder="The same password"
           autoComplete="new-password"
           maxLength={128}
           value={again}
@@ -83,29 +80,38 @@ export function ResetPasswordSection() {
           onChange={(value) => draft.set("again", value)}
         />
         <FormError message={draft.formError} />
-        <BaseButton
-          type="submit"
-          size="lg"
-          className="mt-2 w-full"
-          isLoading={reset.isPending || reset.isSuccess}
-        >
+        <AuthButton type="submit" className="mt-2" isLoading={reset.isPending || reset.isSuccess}>
           Save and log in
-        </BaseButton>
+        </AuthButton>
       </form>
-    </>
+    </ResetFrame>
+  );
+}
+
+export function ResetFrame(props: { scene?: ReactNode; children: ReactNode }) {
+  const { scene, children } = props;
+  return (
+    <AuthFrame
+      headline="Shared computer?"
+      line="Do not let the browser remember your password. Turn off “Keep me logged in” too."
+      scene={scene}
+    >
+      {children}
+    </AuthFrame>
   );
 }
 
 function DeadLink(props: { title: string }) {
+  const { title } = props;
   return (
-    <>
-      <span className="flex size-14 items-center justify-center rounded-full bg-picture-pink text-primary">
-        <Link2Off className="size-6" aria-hidden="true" />
-      </span>
-      <AuthHeading title={props.title} line="Ask for a new one. It takes a minute." />
-      <Button asChild size="lg" className="w-full">
+    <AuthFrame headline="Ask for a new one. It takes a minute." scene={<RoadScene kind="broken" />}>
+      <AuthHeading title={title} />
+      <AuthButton asChild>
         <Link href="/forgot-password">Get a new link</Link>
-      </Button>
-    </>
+      </AuthButton>
+      <p className="text-center text-body-sm">
+        <TextLink href="/login">Back to log in</TextLink>
+      </p>
+    </AuthFrame>
   );
 }

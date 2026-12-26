@@ -8,6 +8,7 @@ import {
   sendVerificationEmail,
   signIn,
   signUp,
+  startGoogleSignIn,
 } from "./auth.service";
 
 // Every form shows its own message, and a 401 here means wrong details, not an ended session.
@@ -26,6 +27,14 @@ export function useSignIn() {
       await signIn(input);
       return reloadMe(queryClient);
     },
+  });
+}
+
+export function useGoogleSignIn() {
+  return useMutation({
+    mutationFn: startGoogleSignIn,
+    onSuccess: (url) => window.location.assign(url),
+    meta,
   });
 }
 
