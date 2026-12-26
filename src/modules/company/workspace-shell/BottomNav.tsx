@@ -18,7 +18,7 @@ type TBottomNavProps = {
   activeSegment: string | null;
 };
 
-// The bottom bar of a phone, with "More" for everything else (UI-26).
+// The bottom bar of a phone or tablet, with "More" for everything else (UI-26).
 export function BottomNav(props: TBottomNavProps) {
   const { base, items, areas, activeSegment } = props;
   const [isMoreOpen, setMoreOpen] = useState(false);
@@ -28,7 +28,7 @@ export function BottomNav(props: TBottomNavProps) {
     <>
       <nav
         aria-label="Main"
-        className="safe-bottom fixed inset-x-0 bottom-0 z-40 flex border-t border-hairline bg-canvas md:hidden print:hidden"
+        className="safe-bottom fixed inset-x-0 bottom-0 z-40 flex border-t border-hairline bg-canvas lg:hidden print:hidden"
       >
         {items.map((item) => {
           const Icon = item.icon;
@@ -49,7 +49,11 @@ export function BottomNav(props: TBottomNavProps) {
         <button
           type="button"
           onClick={() => setMoreOpen(true)}
-          className={cn(tabStyles, "cursor-pointer", !isInItems && activeSegment && "text-primary-text")}
+          className={cn(
+            tabStyles,
+            "cursor-pointer",
+            !isInItems && activeSegment && "text-primary-text",
+          )}
         >
           <Ellipsis className="size-5" aria-hidden="true" />
           More

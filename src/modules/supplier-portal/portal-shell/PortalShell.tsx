@@ -17,7 +17,7 @@ export function PortalShell(props: TPortalShellProps) {
   return (
     <PortalCompanyProvider>
       <div className="flex min-h-svh bg-surface-soft print:block print:bg-canvas">
-        <aside className="sticky top-0 hidden h-svh w-68 shrink-0 flex-col gap-4 overflow-y-auto border-r border-hairline bg-canvas px-4 py-5 lg:flex print:hidden">
+        <aside className="sticky top-0 hidden h-svh w-68 shrink-0 flex-col gap-4 overflow-y-auto border-r border-hairline-soft bg-canvas px-4 py-5 lg:flex print:hidden">
           <span className="px-2">
             <Logo />
           </span>
@@ -31,7 +31,7 @@ export function PortalShell(props: TPortalShellProps) {
           </div>
         </aside>
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-hairline bg-canvas px-4 sm:px-8 lg:hidden print:hidden">
+          <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-hairline-soft bg-canvas px-4 sm:px-8 lg:hidden print:hidden">
             <PortalCompanyMenu isCompact />
             <PortalUserMenu isCompact />
           </header>

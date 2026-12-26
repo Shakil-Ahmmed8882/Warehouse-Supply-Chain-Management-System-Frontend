@@ -1,42 +1,17 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 import { PageBody, Panel } from "@/components/Panel";
 import { PageHeader } from "@/components/PageHeader";
 import { BaseImage } from "@/components/reusable-components/images/BaseImage";
-import { Skeleton } from "@/components/ui/skeleton";
-import { getStartSegment } from "@/modules/company/workspace-shell/workspace-nav";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { SetupChecklist } from "./sections/SetupChecklist";
 import { useSetupProgress } from "./services/setup-progress.service.hooks";
 
-// Screen 3.3, at /dashboard while the owner's setup is not finished. Everyone else, and the owner
-// afterwards, moves on to their start page until the dashboards are built.
+// Screen 3.3, at /dashboard while the owner's setup is not finished.
 export function SetupChecklistHomeLayout() {
-  const router = useRouter();
-  const { activeCompany, role, userName } = useWorkspaceSession();
-  const progress = useSetupProgress({ isFresh: true });
+  const { activeCompany, userName } = useWorkspaceSession();
+  const progress = useSetupProgress();
   const base = `/workspace/${activeCompany.slug}`;
-
-  const moveTo =
-    role !== "owner"
-      ? `${base}/${getStartSegment(role)}`
-      : progress.isFinished
-        ? `${base}/purchase-orders`
-        : null;
-
-  useEffect(() => {
-    if (moveTo) router.replace(moveTo);
-  }, [moveTo, router]);
-
-  if (moveTo) {
-    return (
-      <PageBody>
-        <Skeleton className="h-28 rounded-md" />
-      </PageBody>
-    );
-  }
 
   return (
     <PageBody>

@@ -3,6 +3,7 @@ import {
   ClipboardList,
   FileText,
   House,
+  LayoutDashboard,
   LayoutList,
   type LucideIcon,
   Package,
@@ -43,7 +44,7 @@ const workspaceAreas: TNavArea[] = [
     key: "home",
     label: "Home",
     icon: House,
-    pages: [{ label: "Get started", segment: "dashboard", icon: LayoutList, roles: ["owner"] }],
+    pages: [{ label: "Dashboard", segment: "dashboard", icon: LayoutDashboard, roles: MANAGEMENT }],
   },
   {
     key: "buying",
@@ -90,10 +91,20 @@ const workspaceAreas: TNavArea[] = [
   },
 ];
 
-// The areas and pages a role may open. "Get started" leaves the menu once the setup is finished.
+// The same page while the owner still has setup steps to do.
+const setupPage: TNavPage = {
+  label: "Get started",
+  segment: "dashboard",
+  icon: LayoutList,
+  roles: ["owner"],
+};
+
+// The areas and pages a role may open.
 export function getAreas(role: TWorkspaceRole, options: { showSetup: boolean }): TNavArea[] {
   return workspaceAreas
-    .filter((area) => area.key !== "home" || options.showSetup)
+    .map((area) =>
+      area.key === "home" && options.showSetup ? { ...area, pages: [setupPage] } : area,
+    )
     .map((area) => ({ ...area, pages: area.pages.filter((page) => page.roles.includes(role)) }))
     .filter((area) => area.pages.length > 0);
 }
@@ -146,9 +157,7 @@ export function getPhoneItems(role: TWorkspaceRole, areas: TNavArea[]): TPhoneIt
     }));
 }
 
-// Where each role lands until the dashboards are built. The owner's page moves on by itself once
-// the setup is finished.
+// Where each role lands. Staff start with their work, because their dashboard is not built yet.
 export function getStartSegment(role: TWorkspaceRole) {
-  if (role === "owner") return "dashboard";
-  return role === "manager" ? "purchase-orders" : "receiving";
+  return role === "staff" ? "receiving" : "dashboard";
 }

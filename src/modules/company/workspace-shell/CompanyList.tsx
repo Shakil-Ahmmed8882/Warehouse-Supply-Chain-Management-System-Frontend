@@ -39,7 +39,7 @@ export function CompanyList() {
   return (
     <div className="flex flex-col gap-1">
       {me.memberships.length >= SEARCH_FROM ? (
-        <label className="mb-1 flex h-12 items-center gap-2 rounded-full border border-hairline px-4 focus-within:border-ink">
+        <label className="mb-1 flex h-12 items-center gap-2 rounded-full border border-hairline px-4 focus-within:border-primary">
           <Search className="size-4 text-muted" aria-hidden="true" />
           <input
             aria-label="Find a company"
@@ -81,7 +81,9 @@ export function CompanyList() {
                   </span>
                 </span>
                 {isPaused ? <StatusPill tone="neutral">Paused</StatusPill> : null}
-                {isBusy ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : null}
+                {isBusy ? (
+                  <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
+                ) : null}
                 {isCurrent ? <Check className="size-4 shrink-0" aria-hidden="true" /> : null}
               </button>
             </li>

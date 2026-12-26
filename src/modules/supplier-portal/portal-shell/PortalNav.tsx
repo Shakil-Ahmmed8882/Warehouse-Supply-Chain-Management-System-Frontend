@@ -2,8 +2,8 @@
 
 import { usePathname } from "next/navigation";
 import { Link } from "@/components/navigation/Link";
-import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { cn } from "@/lib/cn";
+import { WaitingBadge } from "@/modules/company/workspace-shell/SidebarLink";
 import { usePortalDashboard } from "../services/portal.service.hooks";
 import { portalNavItems } from "./portal-nav";
 
@@ -33,16 +33,14 @@ export function PortalSideNav() {
             aria-current={item.isActive ? "page" : undefined}
             className={cn(
               "flex min-h-11 items-center gap-3 rounded-sm px-3 text-body-sm font-medium",
-              item.isActive ? "bg-ink text-canvas" : "text-ink hover:bg-surface-soft",
+              item.isActive
+                ? "bg-primary font-semibold text-on-primary"
+                : "text-ink hover:bg-surface-soft",
             )}
           >
             <Icon className="size-4.5 shrink-0" aria-hidden="true" />
-            {item.label}
-            <ShowIf condition={item.count > 0}>
-              <span className="ml-auto rounded-full bg-surface-strong px-2 text-micro font-semibold text-ink tabular-nums">
-                {item.count}
-              </span>
-            </ShowIf>
+            <span className="flex-1">{item.label}</span>
+            <WaitingBadge count={item.count} isInverted={item.isActive} />
           </Link>
         );
       })}
@@ -56,7 +54,7 @@ export function PortalBottomNav() {
   return (
     <nav
       aria-label="Supplier portal"
-      className="safe-bottom fixed inset-x-0 bottom-0 z-40 flex border-t border-hairline bg-canvas lg:hidden print:hidden"
+      className="safe-bottom fixed inset-x-0 bottom-0 z-40 flex border-t border-hairline-soft bg-canvas lg:hidden print:hidden"
     >
       {items.map((item) => {
         const Icon = item.icon;

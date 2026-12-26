@@ -34,7 +34,7 @@ export function PortalCompanyMenu(props: { isCompact?: boolean }) {
           "flex min-w-0 cursor-pointer items-center gap-3 text-left",
           isCompact
             ? "rounded-full"
-            : "w-full rounded-md border border-hairline p-3 hover:border-ink",
+            : "w-full rounded-md border border-hairline p-3 hover:bg-surface-soft",
         )}
       >
         <CompanyMark name={company.name} />
