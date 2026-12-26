@@ -1,0 +1,159 @@
+{
+  "success": true,
+  "statusCode": 200,
+  "code": "OK",
+  "message": "Dashboard board loaded",
+  "requestId": "00000000-0000-4000-8000-000000000064",
+  "data": {
+    "days": 30,
+    "stockByProduct": [
+      {
+        "product": {
+          "id": "00000000-0000-4000-8000-000000000201",
+          "name": "Miniket rice 5 kg",
+          "category": "Grocery"
+        },
+        "onHand": 148,
+        "value": "50320.00",
+        "isLow": false
+      },
+      {
+        "product": {
+          "id": "00000000-0000-4000-8000-000000000203",
+          "name": "Mango juice 250 ml",
+          "category": "Drinks"
+        },
+        "onHand": 354,
+        "value": "6372.00",
+        "isLow": false
+      },
+      {
+        "product": {
+          "id": "00000000-0000-4000-8000-000000000202",
+          "name": "Dish soap 500 ml",
+          "category": "Household"
+        },
+        "onHand": 0,
+        "value": "0.00",
+        "isLow": true
+      }
+    ],
+    "lowProducts": [
+      {
+        "id": "00000000-0000-4000-8000-000000000202",
+        "name": "Dish soap 500 ml",
+        "category": "Household",
+        "onHand": 0
+      }
+    ],
+    "nextExpiryDate": "2027-01-20",
+    "pendingAmount": "2340.00",
+    "ordersBySupplier": {
+      "total": "175000.00",
+      "waiting": "84000.00",
+      "items": [
+        {
+          "supplier": {
+            "id": "00000000-0000-4000-8000-000000000301",
+            "name": "Golden Grain Mills"
+          },
+          "total": "91000.00",
+          "waiting": "0.00",
+          "products": [
+            {
+              "name": "Miniket rice 5 kg",
+              "category": "Grocery"
+            }
+          ]
+        },
+        {
+          "supplier": {
+            "id": "00000000-0000-4000-8000-000000000302",
+            "name": "Meghna Home Care"
+          },
+          "total": "84000.00",
+          "waiting": "84000.00",
+          "products": [
+            {
+              "name": "Dish soap 500 ml",
+              "category": "Household"
+            }
+          ]
+        }
+      ]
+    },
+    "ordersByShop": {
+      "total": "8060.00",
+      "waiting": "2340.00",
+      "items": [
+        {
+          "shop": {
+            "id": "00000000-0000-4000-8000-000000000303",
+            "name": "Rupali Traders"
+          },
+          "total": "8060.00",
+          "waiting": "2340.00"
+        }
+      ]
+    },
+    "openShopOrders": {
+      "total": 1,
+      "items": [
+        {
+          "id": "00000000-0000-4000-8000-000000000401",
+          "soNumber": "SO-9",
+          "status": "PENDING",
+          "totalAmount": "2340.00",
+          "shop": {
+            "id": "00000000-0000-4000-8000-000000000303",
+            "name": "Rupali Traders",
+            "area": "Banani"
+          },
+          "pieces": 6,
+          "lineCount": 1,
+          "products": [
+            {
+              "name": "Miniket rice 5 kg",
+              "category": "Grocery"
+            }
+          ]
+        }
+      ]
+    },
+    "waiting": {
+      "total": 2,
+      "counts": {
+        "approvals": 1,
+        "confirmations": 1,
+        "arrivals": 0,
+        "unanswered": 0
+      },
+      "items": [
+        {
+          "kind": "APPROVE_PURCHASE",
+          "id": "00000000-0000-4000-8000-000000000501",
+          "number": "PO-4",
+          "party": "Meghna Home Care",
+          "totalAmount": "84000.00",
+          "dueDate": null,
+          "product": {
+            "name": "Dish soap 500 ml",
+            "category": "Household"
+          }
+        },
+        {
+          "kind": "CONFIRM_SALE",
+          "id": "00000000-0000-4000-8000-000000000401",
+          "number": "SO-9",
+          "party": "Rupali Traders",
+          "totalAmount": "2340.00",
+          "dueDate": null,
+          "product": {
+            "name": "Miniket rice 5 kg",
+            "category": "Grocery"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -14,6 +14,8 @@
       "salesOrdersPending": 4,
       "outForDelivery": 3,
       "lateArrivals": 2,
+      "lowStock": 3,
+
       "countsToApprove": 1,
       "batchesExpiringSoon": 10,
       "batchesExpired": 3

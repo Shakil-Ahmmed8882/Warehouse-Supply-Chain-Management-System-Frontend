@@ -15,6 +15,7 @@ export const managementDashboardSchema = z.object({
     salesOrdersPending: z.number(),
     outForDelivery: z.number(),
     lateArrivals: z.number(),
+    lowStock: z.number(),
     countsToApprove: z.number(),
     batchesExpiringSoon: z.number(),
     batchesExpired: z.number(),
@@ -37,6 +38,82 @@ export const managementDashboardSchema = z.object({
 });
 export type TManagementDashboard = z.infer<typeof managementDashboardSchema>;
 
+const productNameSchema = z.object({ name: z.string(), category: z.string().nullable() });
+const partySchema = z.object({ id: z.string(), name: z.string() });
+
+// `GET /dashboard/board` for the owner and the manager: what the panels under the figures draw. The
+// lists are short; every total covers all rows.
+export const dashboardBoardSchema = z.object({
+  // How many days back the orders per supplier and per shop go.
+  days: z.number(),
+  stockByProduct: z.array(
+    z.object({
+      product: productNameSchema.extend({ id: z.string() }),
+      onHand: z.number(),
+      value: moneySchema,
+      isLow: z.boolean(),
+    }),
+  ),
+  lowProducts: z.array(productNameSchema.extend({ id: z.string(), onHand: z.number() })),
+  nextExpiryDate: z.string().nullable(),
+  pendingAmount: moneySchema,
+  // `waiting` is the part nobody has approved or confirmed yet.
+  ordersBySupplier: z.object({
+    total: moneySchema,
+    waiting: moneySchema,
+    items: z.array(
+      z.object({
+        supplier: partySchema,
+        total: moneySchema,
+        waiting: moneySchema,
+        products: z.array(productNameSchema),
+      }),
+    ),
+  }),
+  ordersByShop: z.object({
+    total: moneySchema,
+    waiting: moneySchema,
+    items: z.array(z.object({ shop: partySchema, total: moneySchema, waiting: moneySchema })),
+  }),
+  openShopOrders: z.object({
+    total: z.number(),
+    items: z.array(
+      z.object({
+        id: z.string(),
+        soNumber: z.string(),
+        status: z.enum(["PENDING", "CONFIRMED", "PICKING", "PACKED", "OUT_FOR_DELIVERY"]),
+        shop: partySchema.extend({ area: z.string().nullable() }),
+        totalAmount: moneySchema,
+        pieces: z.number(),
+        lineCount: z.number(),
+        products: z.array(productNameSchema),
+      }),
+    ),
+  }),
+  waiting: z.object({
+    total: z.number(),
+    // How many of each kind, over all rows.
+    counts: z.object({
+      approvals: z.number(),
+      confirmations: z.number(),
+      arrivals: z.number(),
+      unanswered: z.number(),
+    }),
+    items: z.array(
+      z.object({
+        kind: z.enum(["APPROVE_PURCHASE", "CONFIRM_SALE", "RECEIVE_GOODS", "SUPPLIER_ANSWER"]),
+        id: z.string(),
+        number: z.string(),
+        party: z.string(),
+        totalAmount: moneySchema,
+        dueDate: z.string().nullable(),
+        product: productNameSchema.nullable(),
+      }),
+    ),
+  }),
+});
+export type TDashboardBoard = z.infer<typeof dashboardBoardSchema>;
+
 // `GET /dashboard` for staff: the open work in their warehouses and their own open orders.
 export const staffDashboardSchema = z.object({
   dataAsOf: z.string(),
@@ -49,58 +126,3 @@ export const staffDashboardSchema = z.object({
   openOrders: z.array(salesOrderRowSchema),
 });
 export type TStaffDashboard = z.infer<typeof staffDashboardSchema>;
-
-// The shapes the dashboard sections draw. `dashboard-view.ts` builds them from the payloads.
-export type TDashboardStat = {
-  id: string;
-  label: string;
-  // Already formatted, for example "BDT 5,775,375.00" or "16".
-  value: string;
-  hint: string;
-  // Page under /workspace/[companySlug]/ where the user solves the problem.
-  segment: string;
-  isProblem: boolean;
-};
-
-export type TDashboardSuggestion = {
-  id: string;
-  label: string;
-  title: string;
-  detail: string;
-  actionLabel: string;
-  segment: string;
-};
-
-export type TStockFlowDay = {
-  // Short label such as "6 Dec"; only some days show it under the chart.
-  label: string;
-  received: number;
-  shipped: number;
-};
-
-export type TApprovalItem = {
-  id: string;
-  kind: string;
-  title: string;
-  segment: string;
-};
-
-export type TSpaceRow = {
-  id: string;
-  name: string;
-  // The right-hand figure, for example "78%".
-  value: string;
-  // 0 to 100, the width of the bar.
-  share: number;
-  detail: string;
-};
-
-export type TMovementRow = {
-  id: string;
-  time: string;
-  type: string;
-  product: string;
-  shelf: string;
-  change: number;
-  by: string;
-};
