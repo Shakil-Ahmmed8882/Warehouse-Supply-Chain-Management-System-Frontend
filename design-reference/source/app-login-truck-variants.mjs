@@ -1,0 +1,56 @@
+// Login page, round 2: the locked truck logo has a part to play in every layout. One page only; the pick
+// is repeated on the other signed-out screens. Fields, words and links are the ones in LoginSection.tsx.
+import { accent as P, base, fonts, icon } from './app-kit.mjs';
+import { box, building, eyeOff, google, lock, shop } from './app-icons.mjs';
+import { kits, short } from './app-logo-painted-truck-variants.mjs';
+const K = '#222222', W = '#ffffff', DEEP = '#e00b41', SOFT = '#ffe3e9';
+const H = 'Every order and every shelf, one login.';
+const L = 'Pick up where you left off, on any computer or phone.';
+const c = { white: kits.beside.white, pink: kits.beside.pink, black: kits.beside.black };
+
+export const brand = (on, bg, w = 76, t = 32) => `<span class="br" style="gap:${t * 0.36}px">${short(w, bg, c[on])}<b style="font-size:${t}px;color:${c[on].t}">StockFlow</b></span>`;
+export const truck = (w, bg, on) => short(w, bg, c[on]);
+const title = '<div class="hd"><h2>Welcome back</h2><p>Log in to your warehouse.</p></div>';
+const email = `<label class="fd"><b>Email</b><span class="in on">${icon('mail')}<i>owner@example.com</i></span></label>`;
+const pass = `<label class="fd"><b>Password</b><span class="in">${lock(20)}<i class="dt">••••••••••••</i><u>${eyeOff(21)}</u></span></label>`;
+const keep = `<div class="kp"><span><em>${icon('check', 13)}</em>Keep me logged in</span><a>Forgot password?</a></div>`;
+const go = '<span class="go">Log in</span>';
+const trial = '<p class="ft">New to StockFlow? <a>Start free trial</a></p>';
+export const withGoogle = `<p class="or">or</p><span class="gg">${google(22)}Continue with Google</span>`;
+const form = (top = '', other = '') => `<div class="fm">${top}${title}${email}${pass}${keep}${go}${other}${trial}</div>`;
+const words = (style = '') => `<div class="wd" style="${style}"><h1>${H}</h1><p>${L}</p></div>`;
+const wheel = (x, y, r, bg) => `<circle cx="${x}" cy="${y}" r="${r * 1.24}" fill="${bg}"/><circle cx="${x}" cy="${y}" r="${r}" fill="${K}"/><circle cx="${x}" cy="${y}" r="${r * 0.42}" fill="${bg}"/>`;
+export const dash = (y, col = W) => `<i class="ds" style="top:${y}px;background:repeating-linear-gradient(90deg,${col} 0 64px,transparent 64px 128px)"></i>`;
+const can = (x, y, w, h, bg, rib, inner = '') => `<div class="cn" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${bg}"><i style="background:repeating-linear-gradient(90deg,${rib} 0 5px,transparent 5px 30px)"></i>${inner}</div>`;
+
+export default {
+  section: 'app-login-truck',
+  title: 'StockFlow login: eight variations with your truck logo',
+  note: 'One page only. Same fields and words in all; the layout and the job of the truck change. Labels, tall pill fields, half-screen picture and some icons are borrowed from your housekeeping project.',
+  frame: { width: 1440, height: 900 }, cols: 2, accent: P, fonts, wait: 9000,
+  base: `${base}body{background:#fff;color:${K};position:relative}.br{display:inline-flex;align-items:center}.br b{font-weight:700;letter-spacing:-.035em;line-height:1}
+.fm{width:100%;display:flex;flex-direction:column;gap:18px}.hd{margin-bottom:6px}.hd h2{font-size:36px;line-height:1.1;letter-spacing:-.025em}.hd p{font-size:17px;color:#565656;margin-top:8px}.fm>.br{margin-bottom:14px}
+.fd{display:flex;flex-direction:column;gap:8px;font-size:15px;flex:1}.fd b{font-weight:600}.in{height:56px;border:1px solid #c1c1c1;border-radius:99px;background:#fff;color:#6a6a6a;display:flex;align-items:center;gap:12px;padding:0 20px;font-size:16px}.in.on{border:2px solid ${K};padding:0 19px}.in i{font-style:normal;font-weight:500;color:${K};flex:1}.in .dt{letter-spacing:.12em}.in u{color:#c01240;text-decoration:none}
+.kp{display:flex;justify-content:space-between;align-items:center;font-size:15px}.kp span{display:flex;align-items:center;gap:10px}.kp em{width:20px;height:20px;border-radius:6px;background:${K};color:#fff;display:grid;place-items:center}.kp a,.ft a{font-weight:600;text-decoration:underline;text-underline-offset:4px;color:${K}}
+.go{height:58px;border-radius:99px;background:${P};color:#fff;font-size:19px;font-weight:700;display:grid;place-items:center;margin-top:4px}.ft{text-align:center;font-size:15px;color:#565656}.or{text-align:center;font-size:15px;color:#6a6a6a;margin:-6px 0}.gg{height:58px;border:1px solid #c1c1c1;border-radius:99px;background:#fff;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:12px}
+.wd{position:absolute;color:#fff}.wd h1{font-size:68px;line-height:1;letter-spacing:-.035em;text-wrap:balance}.wd p{font-size:24px;font-weight:500;line-height:1.35;margin-top:20px;text-wrap:balance}.ab{position:absolute}.pn{position:absolute;background:#fff;display:flex;align-items:center}.ds{position:absolute;left:0;right:0;height:5px}
+.cn{position:absolute;border-radius:10px;overflow:hidden}.cn>i{position:absolute;inset:22px}`,
+  variants: [
+    { name: 'Arriving at the door: the truck pulls up to the form', css: `body{background:${P}}.rd{position:absolute;left:0;right:0;bottom:0;height:76px;background:${K}}.pn{right:0;top:0;bottom:0;width:620px;border-radius:48px 0 0 48px;padding:0 92px}`,
+      html: `<b class="ab" style="left:64px;top:52px;color:#fff;font-size:34px;letter-spacing:-.035em">StockFlow</b>${words('left:64px;top:140px;width:680px')}<div class="ab" style="left:40px;top:${824 - 0.89 * 440}px">${truck(680, P, 'pink')}</div><div class="rd"></div>${dash(862)}<div class="pn">${form('', withGoogle)}</div>` },
+    { name: 'The form is the trailer', css: `body{background:${P}}.rd{position:absolute;left:0;right:0;bottom:0;height:42px;background:${K}}.tr{left:508px;top:56px;width:560px;height:704px;border-radius:30px;padding:0 60px 46px}`,
+      html: `<svg class="ab" style="left:0;top:0" width="1440" height="900"><path d="M1086 444H1204A62 62 0 0 1 1255 471L1337 590A66 66 0 0 1 1350 628V730A35 35 0 0 1 1315 765H1086z" fill="${K}"/><path d="M1138 497H1198L1262 594H1138z" fill="${P}"/></svg><div class="pn tr">${form(brand('white', W, 70, 30))}</div><svg class="ab" style="left:0;top:0" width="1440" height="900">${wheel(612, 798, 60, P)}${wheel(760, 798, 60, P)}${wheel(1220, 798, 60, P)}</svg><div class="rd"></div><div class="wd" style="left:64px;top:72px;width:390px"><h1 style="font-size:58px">${H}</h1><p>${L}</p></div>` },
+    { name: 'Container yard: one container is open', css: `body{background:${K}}.pn{right:118px;top:62px;width:560px;height:776px;padding:0 64px;border-radius:12px}.lf{position:absolute;top:62px;height:776px;width:84px;background:${DEEP};border-radius:10px}.lf i{position:absolute;top:44px;bottom:44px;width:8px;border-radius:9px;background:#ff8fa6}.nm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-right:56px}`,
+      html: `${can(-120, 8, 470, 288, P, DEEP)}${can(360, 8, 560, 288, SOFT, '#ffc9d4')}${can(930, 8, 560, 288, P, DEEP)}${can(8, 306, 720, 288, P, P, `<div class="nm">${brand('pink', P, 168, 72)}</div>`)}${can(738, 306, 720, 288, SOFT, '#ffc9d4')}${can(-200, 604, 470, 288, SOFT, '#ffc9d4')}${can(280, 604, 560, 288, P, DEEP)}${can(850, 604, 640, 288, P, DEEP)}<div class="lf" style="right:684px"><i style="left:22px"></i><i style="right:22px"></i></div><div class="lf" style="right:28px"><i style="left:22px"></i><i style="right:22px"></i></div><div class="pn">${form()}</div>` },
+    { name: 'Half picture: your warehouse at work', css: `.pw{position:absolute;right:0;top:0;width:800px;height:900px;background:${SOFT};border-radius:48px 0 0 48px;overflow:hidden}.pc{width:100%;height:100%;object-fit:cover;object-position:100% 50%;mix-blend-mode:multiply}.pn{left:0;top:0;bottom:0;width:640px;padding:0 100px}`,
+      html: `<div class="pw"><img class="pc" src="../../public/website/warehouse.jpg"></div><div class="pn">${form(brand('white', W, 88, 38))}</div>` },
+    { name: 'The logo is the page: pink half, black half, S between', css: `body{background:#fff}.pn{right:88px;top:0;bottom:0;width:440px;background:none;color:#fff}.pn .hd p,.pn .ft{color:#c1c1c1}.pn .kp a,.pn .ft a{color:#fff}.pn .kp em{background:#fff;color:${K}}.pn .in,.pn .in.on{border-color:#fff}.pn .in.on{box-shadow:0 0 0 3px ${P}}`,
+      html: `<svg class="ab" style="left:0;top:0" width="1440" height="900" viewBox="0 0 1440 900"><rect width="1440" height="900" fill="${K}"/><path id="s" d="M842-40V170C842 390 760 450 646 450S450 510 450 730V940H-40V-40z" fill="${P}"/><path d="M842-40V170C842 390 760 450 646 450S450 510 450 730V940" fill="none" stroke="#fff" stroke-width="46"/></svg><div class="ab" style="left:64px;top:52px">${brand('pink', P, 92, 40)}</div>${words('left:64px;top:170px;width:660px')}<div class="pn">${form()}</div>` },
+    { name: 'Quiet road: only the form, one truck passing', css: `.c{position:absolute;left:50%;top:76px;width:420px;transform:translateX(-50%)}.c .br{align-self:center}.c .hd{text-align:center}.rd{position:absolute;left:0;right:0;bottom:0;height:74px;background:${K}}`,
+      html: `<div class="c">${form(brand('white', W, 112, 48))}</div><div class="ab" style="left:150px;top:${828 - 0.89 * 129}px">${truck(200, W, 'white')}</div><div class="rd"></div>${dash(860)}` },
+    { name: 'One delivery: supplier, warehouse, shop', css: `body{background:${P}}.pn{left:0;right:0;bottom:0;top:436px;border-radius:48px 48px 0 0;padding:0 88px;display:grid;grid-template-columns:1fr 660px;gap:80px;align-items:center}.ln{position:absolute;left:0;right:0;top:304px;height:16px;background:#fff}.sp{position:absolute;top:262px;display:flex;flex-direction:column;align-items:center;width:200px;color:#fff;font-size:20px;font-weight:700;transform:translateX(-50%)}.sp span{width:100px;height:100px;border-radius:30px;background:#fff;color:${K};display:grid;place-items:center;order:2}.sp b{order:1;position:absolute;bottom:112px;white-space:nowrap}.pn .wd2 h2{font-size:52px;line-height:1.02;letter-spacing:-.035em;text-wrap:balance}.pn .wd2 p{font-size:18px;color:#565656;margin:14px 0 18px}.pn .ft{text-align:left}.tw{display:flex;gap:16px}`,
+      html: `<div class="ab" style="left:64px;top:48px">${brand('pink', P, 92, 40)}</div><div class="ln"></div>${[[164, box(48), 'Fresh Foods'], [820, building(46), 'Dhaka warehouse'], [1276, shop(50), 'Karim Store']].map(([x, i, t]) => `<div class="sp" style="left:${x}px"><span>${i}</span><b>${t}</b></div>`).join('')}<div class="ab" style="left:386px;top:${306 - 0.89 * 168}px">${truck(260, P, 'pink')}</div><div class="pn"><div class="wd2"><h2>Welcome back</h2><p>Log in to your warehouse.</p>${trial}</div><div class="fm"><div class="tw">${email}${pass}</div>${keep}${go}</div></div>` },
+    { name: 'Headlights: the light of the truck shows the form', css: `body{background:${K}}.bm{position:absolute;inset:0;background:#fff;clip-path:polygon(500px 632px,836px 0,1440px 0,1440px 900px,744px 900px,500px 690px)}.pn{right:92px;top:0;bottom:0;width:440px}.rl{position:absolute;left:0;width:640px;top:770px;height:4px;background:#5a5a5a}`,
+      html: `<div class="bm"></div><div class="ab" style="left:64px;top:52px">${brand('black', K, 92, 40)}</div>${words('left:64px;top:170px;width:560px')}<div class="ab" style="left:64px;top:${770 - 0.89 * 285}px">${truck(440, K, 'black')}</div><div class="rl"></div><div class="pn">${form()}</div>` },
+  ],
+};
