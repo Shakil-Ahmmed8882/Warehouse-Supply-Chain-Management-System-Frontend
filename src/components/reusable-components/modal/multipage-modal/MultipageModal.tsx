@@ -105,7 +105,8 @@ function Root(props: TMultipageModalProps) {
                   className={cn(
                     "fixed inset-x-4 inset-y-0 z-50 m-auto flex h-fit max-h-11/12 flex-col outline-none",
                     pageSizes[activePage.props.size ?? "md"],
-                    fullScreenOnPhone && "max-sm:inset-0 max-sm:h-dvh max-sm:max-h-none max-sm:max-w-none",
+                    fullScreenOnPhone &&
+                      "max-sm:inset-0 max-sm:h-dvh max-sm:max-h-none max-sm:max-w-none",
                   )}
                   variants={backdropVariants}
                   initial="hidden"
@@ -184,6 +185,7 @@ const pageSizes = {
   sm: "max-w-md",
   md: "max-w-xl",
   lg: "max-w-3xl",
+  xl: "max-w-5xl",
 } satisfies Record<NonNullable<TMultipageModalPageProps["size"]>, string>;
 
 // Looks through fragments and providers too, but never inside a Page.

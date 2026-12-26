@@ -17,7 +17,7 @@ export function QuantityStepper(props: TQuantityStepperProps) {
     "flex w-16 shrink-0 cursor-pointer items-center justify-center hover:bg-surface-soft disabled:cursor-not-allowed disabled:text-muted-soft";
 
   return (
-    <div className="flex h-16 overflow-hidden rounded-sm border border-border-strong bg-canvas focus-within:border-ink focus-within:ring-1 focus-within:ring-ink">
+    <div className="flex h-16 overflow-hidden rounded-sm border border-border-strong bg-canvas focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
       <button
         type="button"
         aria-label="One less"

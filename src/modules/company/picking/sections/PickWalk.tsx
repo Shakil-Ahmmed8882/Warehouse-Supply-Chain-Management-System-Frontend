@@ -2,6 +2,7 @@
 
 import { ScanBarcode, TriangleAlert, WifiOff } from "lucide-react";
 import { useRef, useState, useSyncExternalStore } from "react";
+import { ProductTile } from "@/components/art/ProductTile";
 import { FormError } from "@/components/form/FormField";
 import { Panel } from "@/components/Panel";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
@@ -12,7 +13,6 @@ import { packKindOf, toneOf } from "@/lib/packArt";
 import { useWarehouseMap } from "@/modules/company/warehouses/services/warehouses.service.hooks";
 import { matchesCode, type TPickStop } from "../picking-progress";
 import { usePick, useStartPicking } from "../services/picking.service.hooks";
-import { ProductTile } from "./ProductTile";
 import { QuantityStepper } from "./QuantityStepper";
 import { RackView } from "./RackView";
 import { ScanField } from "./ScanField";

@@ -59,3 +59,11 @@ export function formatMoney(value: string): string {
   const paisa = fraction === "00" ? "" : `.${fraction}`;
   return `${negative ? "-" : ""}BDT ${grouped}${paisa}`;
 }
+
+// Rounded to whole taka and without "BDT", for charts and large figures.
+export function formatWholeMoney(value: string): string {
+  const paisa = toPaisa(value);
+  const half = paisa < BigInt(0) ? BigInt(-50) : BigInt(50);
+  const whole = (paisa + half) / BigInt(100);
+  return whole.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}

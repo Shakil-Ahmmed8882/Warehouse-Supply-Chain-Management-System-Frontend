@@ -1,6 +1,6 @@
+import { ProductTile } from "@/components/art/ProductTile";
 import { Panel } from "@/components/Panel";
 import type { TPickStop } from "../picking-progress";
-import { ProductTile } from "./ProductTile";
 
 type TStopListProps = { title: string; stops: TPickStop[]; onChoose: (stop: TPickStop) => void };
 

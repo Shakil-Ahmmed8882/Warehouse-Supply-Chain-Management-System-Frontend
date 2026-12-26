@@ -75,7 +75,7 @@ export function TextField(props: TTextFieldProps) {
           <div
             className={cn(
               fieldStyles,
-              "flex h-field cursor-text items-center gap-2.5 focus-within:border-ink focus-within:ring-1 focus-within:ring-ink",
+              "flex h-field cursor-text items-center gap-2.5 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary",
               field["aria-invalid"] && "border-error ring-1 ring-error",
               end && "pr-2",
             )}
@@ -86,7 +86,7 @@ export function TextField(props: TTextFieldProps) {
               {...field}
               {...rest}
               onChange={(event) => onChange(event.target.value)}
-              className="h-full min-w-0 flex-1 bg-transparent tabular-nums outline-none focus-visible:outline-none"
+              className="h-full min-w-0 flex-1 bg-transparent tabular-nums outline-none placeholder:text-muted focus-visible:outline-none"
             />
             {unitAfter ? <span className="text-body-sm text-muted">{unitAfter}</span> : null}
             {end}
@@ -111,7 +111,10 @@ export function FormError(props: { message: string }) {
   return (
     <SmoothResizeWrapper>
       {message ? (
-        <p role="alert" className="rounded-sm bg-error-soft px-4 py-3 text-body-sm text-error-strong">
+        <p
+          role="alert"
+          className="rounded-sm bg-error-soft px-4 py-3 text-body-sm text-error-strong"
+        >
           {message}
         </p>
       ) : null}

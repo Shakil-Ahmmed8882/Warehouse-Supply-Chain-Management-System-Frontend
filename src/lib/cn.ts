@@ -4,6 +4,9 @@ import { extendTailwindMerge } from "tailwind-merge";
 // Keep in sync with the --text-* tokens in src/app/globals.css. Without this, tailwind-merge
 // treats `text-display-md` as a color and drops it when a text color class follows.
 const fontSizeTokens = [
+  "board",
+  "figure",
+  "fact",
   "display-xl",
   "display-lg",
   "display-md",
@@ -18,14 +21,15 @@ const fontSizeTokens = [
   "micro-label",
   "badge",
   "label",
+  "auth",
 ];
 
 const twMerge = extendTailwindMerge({
   extend: {
     // Named --spacing-* and --radius-* tokens, so `h-12` can still replace `h-field`.
     theme: {
-      spacing: ["field", "field-x"],
-      radius: ["field", "textarea"],
+      spacing: ["field", "field-x", "auth-panel"],
+      radius: ["field", "textarea", "panel"],
     },
     classGroups: {
       "font-size": [{ text: fontSizeTokens }],

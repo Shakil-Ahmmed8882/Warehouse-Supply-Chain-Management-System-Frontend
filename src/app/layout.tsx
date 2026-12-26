@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Figtree } from "next/font/google";
+import { Roboto } from "next/font/google";
 import { Toaster } from "@/components/Toaster";
 import "./globals.css";
 
-const figtree = Figtree({
-  variable: "--font-figtree",
+// A plain, standard font; titles are semibold, never heavier than bold.
+const roboto = Roboto({
+  variable: "--font-roboto",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${figtree.variable} h-full antialiased`}>
+    <html lang="en" className={`${roboto.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         {children}
         <Toaster />

@@ -11,7 +11,7 @@ const buttonVariants = cva(
         primary:
           "rounded-full bg-primary text-on-primary hover:bg-primary-hover active:bg-primary-active disabled:bg-primary-disabled disabled:text-on-primary-disabled",
         secondary:
-          "rounded-full border border-border-strong bg-canvas text-ink hover:border-ink hover:bg-surface-soft disabled:border-hairline disabled:text-muted-soft disabled:hover:bg-canvas",
+          "rounded-full border border-border-strong bg-canvas text-ink hover:bg-surface-soft disabled:border-hairline disabled:text-muted-soft disabled:hover:bg-canvas",
         soft: "rounded-full bg-surface-strong text-ink hover:bg-hairline-soft active:bg-hairline disabled:bg-surface-soft disabled:text-muted-soft",
         ghost:
           "rounded-full text-ink hover:bg-surface-strong active:bg-hairline-soft disabled:text-muted-soft disabled:hover:bg-transparent",

@@ -70,3 +70,15 @@ const timeFormat = new Intl.DateTimeFormat("en-GB", {
 export function formatClock(isoDateTime: string) {
   return timeFormat.format(new Date(isoDateTime));
 }
+
+const hourFormat = new Intl.DateTimeFormat("en-GB", {
+  hour: "numeric",
+  hourCycle: "h23",
+  timeZone: "Asia/Dhaka",
+});
+
+export function greetingInDhaka() {
+  const hour = Number(hourFormat.format(new Date()));
+  if (hour < 12) return "Good morning";
+  return hour < 17 ? "Good afternoon" : "Good evening";
+}

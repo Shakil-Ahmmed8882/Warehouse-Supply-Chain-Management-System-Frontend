@@ -35,7 +35,7 @@ export type TMultipageModalPageProps = {
   id: string;
   // Always needed: it is the visible header and the name screen readers announce.
   title: string;
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | "xl";
   // One muted line under the title.
   description?: string;
   // For pages that show their own headline and Close button, such as success. The title stays for

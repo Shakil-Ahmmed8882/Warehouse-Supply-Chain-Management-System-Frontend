@@ -44,7 +44,7 @@ export function SearchField(props: TSearchFieldProps) {
   return (
     <div
       className={cn(
-        "flex h-12 items-center gap-3 rounded-full border border-hairline bg-canvas px-4 focus-within:border-ink focus-within:ring-1 focus-within:ring-ink",
+        "flex h-12 items-center gap-3 rounded-full border border-hairline bg-canvas px-4 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary",
         className,
       )}
     >
