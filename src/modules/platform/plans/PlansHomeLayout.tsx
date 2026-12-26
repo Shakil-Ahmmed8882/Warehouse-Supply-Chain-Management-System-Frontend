@@ -1,8 +1,12 @@
 "use client";
 
+import { Clock } from "lucide-react";
+import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
 import { PageHeader } from "@/components/PageHeader";
+import { Panel } from "@/components/Panel";
 import { Skeleton } from "@/components/ui/skeleton";
+import { isMissingRoute } from "@/lib/apiError";
 import { PlansSection } from "./sections/PlansSection";
 import { usePlatformPlans, usePlatformSettings } from "./services/plans.service.hooks";
 
@@ -19,7 +23,15 @@ export function PlansHomeLayout() {
         title="Plans"
         description="The prices and limits every company sees on the landing page and in its settings."
       />
-      {error ? (
+      {isMissingRoute(error) ? (
+        <Panel>
+          <EmptyState
+            icon={Clock}
+            title="Plans are not available yet"
+            description="Prices and limits will show here once the server supports them."
+          />
+        </Panel>
+      ) : error ? (
         <ErrorState
           message={error.message}
           onRetry={() => {

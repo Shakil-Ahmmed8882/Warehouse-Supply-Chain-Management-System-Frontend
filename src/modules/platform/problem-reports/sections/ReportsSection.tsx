@@ -1,11 +1,12 @@
 "use client";
 
-import { SearchX } from "lucide-react";
+import { Clock, SearchX } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
 import { InfiniteScrollFooter } from "@/components/InfiniteScrollFooter";
 import { Link } from "@/components/navigation/Link";
+import { Panel } from "@/components/Panel";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
@@ -18,6 +19,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { isMissingRoute } from "@/lib/apiError";
 import { formatDate } from "@/lib/formatDate";
 import { clearUrlParams, setUrlParam } from "@/lib/urlFilters";
 import { reportStatusLabels, reportStatusVariants } from "../report-status";
@@ -36,6 +38,18 @@ export function ReportsSection() {
 
   const reports = reportsQuery.data?.pages.flatMap((page) => page.data) ?? [];
   const total = reportsQuery.data?.pages.at(-1)?.meta?.total ?? reports.length;
+
+  if (isMissingRoute(reportsQuery.error)) {
+    return (
+      <Panel>
+        <EmptyState
+          icon={Clock}
+          title="Problem reports are not available yet"
+          description="Reports from companies will show here once the server supports them."
+        />
+      </Panel>
+    );
+  }
 
   return (
     <div className="flex min-w-0 flex-col gap-4">

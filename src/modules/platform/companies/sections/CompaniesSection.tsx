@@ -3,49 +3,44 @@
 import { Search, SearchX } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { toast } from "sonner";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
 import { InfiniteScrollFooter } from "@/components/InfiniteScrollFooter";
-import { Button } from "@/components/ui/button";
+import { Panel } from "@/components/Panel";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
+import { CustomSuspense } from "@/components/reusable-components/layouts/wrapper/CustomSuspense";
+import { NoResultFoundWrapper } from "@/components/reusable-components/placeholder/NoResultFoundWrapper";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
-import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { formatMoney } from "@/lib/money";
 import { clearUrlParams, setUrlParam } from "@/lib/urlFilters";
 import type { TPlatformPlan } from "../../plans/plans.types";
-import { CompanyStatusBadge } from "../CompanyStatusBadge";
-import { describeSubscription, getPlanName } from "../company-labels";
 import { companyStatuses, type TCompany, type TCompanyFilters } from "../companies.types";
 import { useCompanies, useCompanyCommand } from "../services/companies.service.hooks";
+import { CompanyCards, CompanyCardsSkeleton } from "./CompanyCards";
 import { StatusChangeDialog } from "./StatusChangeDialog";
 
 type TCompaniesSectionProps = {
-  plans: TPlatformPlan[];
+  // Undefined while the plans are not known: the prices are left out.
+  plans?: TPlatformPlan[];
 };
+
+// The two plans the backend always has, for the filter while there is no plans route.
+const defaultPlanOptions = [
+  { code: "STARTER", name: "Starter" },
+  { code: "BUSINESS", name: "Business" },
+];
+
+// Suspended companies have their own list, so suspending one takes it off the first screen.
+const defaultStatus = "ACTIVE";
 
 function toFilters(searchParams: URLSearchParams): TCompanyFilters {
   const status = searchParams.get("status");
   return {
     q: searchParams.get("q") ?? "",
-    status: companyStatuses.find((item) => item === status) ?? "all",
+    status: status === "all" ? "all" : (companyStatuses.find((s) => s === status) ?? defaultStatus),
     plan: searchParams.get("plan") ?? "all",
   };
 }
-
-const monthFormat = new Intl.DateTimeFormat("en-GB", {
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC",
-});
 
 export function CompaniesSection(props: TCompaniesSectionProps) {
   const { plans } = props;
@@ -53,26 +48,10 @@ export function CompaniesSection(props: TCompaniesSectionProps) {
   const filters = toFilters(searchParams);
   const companiesQuery = useCompanies(filters);
   const command = useCompanyCommand();
-  const [pending, setPending] = useState<TCompany | null>(null);
+  const [asked, setAsked] = useState<TCompany | null>(null);
 
   const companies = companiesQuery.data?.pages.flatMap((page) => page.data) ?? [];
   const total = companiesQuery.data?.pages.at(-1)?.meta?.total ?? companies.length;
-
-  const confirmChange = (company: TCompany) => {
-    const isSuspended = company.status === "SUSPENDED";
-    command.mutate(
-      { id: company.id, command: isSuspended ? "reactivate" : "suspend" },
-      {
-        onSuccess: () => {
-          setPending(null);
-          toast.success(isSuspended ? "Company is active again" : "Company suspended", {
-            description: company.name,
-          });
-        },
-        onError: (error) => toast.error(error.message),
-      },
-    );
-  };
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
@@ -95,11 +74,11 @@ export function CompaniesSection(props: TCompaniesSectionProps) {
           <Select
             aria-label="Filter by status"
             value={filters.status}
-            onChange={(event) => setUrlParam("status", event.target.value, "all")}
+            onChange={(event) => setUrlParam("status", event.target.value, defaultStatus)}
           >
-            <option value="all">All statuses</option>
             <option value="ACTIVE">Active</option>
             <option value="SUSPENDED">Suspended</option>
+            <option value="all">All statuses</option>
           </Select>
         </div>
         <div className="sm:w-48">
@@ -110,8 +89,8 @@ export function CompaniesSection(props: TCompaniesSectionProps) {
           >
             <option value="all">All plans</option>
             <option value="TRIAL">Free trial</option>
-            {plans.map((plan) => (
-              <option key={plan.id} value={plan.code}>
+            {(plans ?? defaultPlanOptions).map((plan) => (
+              <option key={plan.code} value={plan.code}>
                 {plan.name}
               </option>
             ))}
@@ -119,115 +98,50 @@ export function CompaniesSection(props: TCompaniesSectionProps) {
         </div>
       </div>
 
-      <div className="rounded-md border border-hairline bg-canvas">
-        {companiesQuery.isPending ? (
-          <Skeleton className="h-96 w-full" />
-        ) : companiesQuery.isError ? (
-          <ErrorState
-            message={companiesQuery.error.message}
-            onRetry={() => companiesQuery.refetch()}
-          />
-        ) : companies.length === 0 ? (
-          <EmptyState
-            icon={SearchX}
-            title="No companies match your filters"
-            action={
-              <Button variant="secondary" size="sm" onClick={clearUrlParams}>
-                Clear filters
-              </Button>
-            }
-          />
-        ) : (
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Company</TableHead>
-                <TableHead>Plan</TableHead>
-                <TableHead className="text-right">Warehouses</TableHead>
-                <TableHead className="text-right">Users</TableHead>
-                <TableHead className="text-right">Monthly</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>
-                  <span className="sr-only">Actions</span>
-                </TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {companies.map((company) => (
-                <CompanyRow
-                  key={company.id}
-                  company={company}
-                  price={plans.find((plan) => plan.code === company.plan?.code)?.monthlyPrice}
-                  onChangeStatus={setPending}
+      {companiesQuery.isError ? (
+        <Panel>
+          <ErrorState error={companiesQuery.error} onRetry={() => companiesQuery.refetch()} />
+        </Panel>
+      ) : (
+        <CustomSuspense isLoading={companiesQuery.isPending} fallback={<CompanyCardsSkeleton />}>
+          <NoResultFoundWrapper
+            data={companies}
+            fallback={
+              <Panel>
+                <EmptyState
+                  icon={SearchX}
+                  title="No companies match your filters"
+                  action={
+                    <BaseButton variant="secondary" size="sm" onClick={clearUrlParams}>
+                      Clear filters
+                    </BaseButton>
+                  }
                 />
-              ))}
-            </TableBody>
-          </Table>
-        )}
-        <InfiniteScrollFooter
-          shown={companies.length}
-          total={total}
-          onLoadMore={() => {
-            if (!companiesQuery.isFetchingNextPage) void companiesQuery.fetchNextPage();
-          }}
-        />
-      </div>
-
+              </Panel>
+            }
+          >
+            <CompanyCards companies={companies} plans={plans} onChangeStatus={setAsked} />
+          </NoResultFoundWrapper>
+        </CustomSuspense>
+      )}
+      <InfiniteScrollFooter
+        shown={companies.length}
+        total={total}
+        onLoadMore={() => {
+          if (!companiesQuery.isFetchingNextPage) void companiesQuery.fetchNextPage();
+        }}
+      />
       <StatusChangeDialog
-        company={pending}
-        isSaving={command.isPending}
-        onCancel={() => setPending(null)}
-        onConfirm={confirmChange}
+        company={asked}
+        onCancel={() => setAsked(null)}
+        onConfirm={(company) => {
+          setAsked(null);
+          command.mutate({
+            company,
+            command: company.status === "SUSPENDED" ? "reactivate" : "suspend",
+          });
+        }}
       />
     </div>
-  );
-}
-
-type TCompanyRowProps = {
-  company: TCompany;
-  // Monthly price of the plan, or undefined on a trial.
-  price?: string;
-  onChangeStatus: (company: TCompany) => void;
-};
-
-function CompanyRow(props: TCompanyRowProps) {
-  const { company, price, onChangeStatus } = props;
-  const isSuspended = company.status === "SUSPENDED";
-  const note = describeSubscription(company);
-
-  return (
-    <TableRow>
-      <TableCell>
-        <div className="flex flex-col">
-          <span className="text-title-sm">{company.name}</span>
-          <span className="text-body-sm text-muted">
-            {company.owner.email} · since {monthFormat.format(new Date(company.createdAt))}
-          </span>
-        </div>
-      </TableCell>
-      <TableCell>
-        <div className="flex flex-col">
-          <span>{getPlanName(company)}</span>
-          {note && <span className="text-body-sm text-muted">{note}</span>}
-        </div>
-      </TableCell>
-      <TableCell className="text-right tabular-nums whitespace-nowrap">
-        {company.warehousesUsed} / {company.warehousesLimit}
-      </TableCell>
-      <TableCell className="text-right tabular-nums whitespace-nowrap">
-        {company.usersUsed} / {company.usersLimit}
-      </TableCell>
-      <TableCell className="text-right tabular-nums whitespace-nowrap">
-        {formatMoney(price ?? "0")}
-      </TableCell>
-      <TableCell>
-        <CompanyStatusBadge status={company.status} />
-      </TableCell>
-      <TableCell className="text-right">
-        <Button variant="secondary" size="sm" onClick={() => onChangeStatus(company)}>
-          {isSuspended ? "Activate" : "Suspend"}
-        </Button>
-      </TableCell>
-    </TableRow>
   );
 }

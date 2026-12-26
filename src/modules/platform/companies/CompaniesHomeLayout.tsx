@@ -3,6 +3,7 @@
 import { Suspense } from "react";
 import { ErrorState } from "@/components/ErrorState";
 import { PageHeader } from "@/components/PageHeader";
+import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePlatformDashboard } from "../dashboard/services/platform-dashboard.service.hooks";
 import { usePlatformPlans } from "../plans/services/plans.service.hooks";
@@ -17,7 +18,8 @@ export function CompaniesHomeLayout() {
   const plansQuery = usePlatformPlans();
   const healthQuery = useHealth();
 
-  const error = dashboardQuery.error ?? plansQuery.error;
+  // The backend has no plans or health route yet. The list never waits for them: the prices and the
+  // health card appear when their data is there.
   const dashboard = dashboardQuery.data;
   const plans = plansQuery.data;
 
@@ -27,15 +29,12 @@ export function CompaniesHomeLayout() {
         title="Companies"
         description="Every company on StockFlow. You manage plans and limits; you never see or change their stock or orders."
       />
-      {error ? (
+      {dashboardQuery.isError ? (
         <ErrorState
-          message={error.message}
-          onRetry={() => {
-            void dashboardQuery.refetch();
-            void plansQuery.refetch();
-          }}
+          message={dashboardQuery.error.message}
+          onRetry={() => dashboardQuery.refetch()}
         />
-      ) : !dashboard || !plans ? (
+      ) : !dashboard ? (
         <CompaniesSkeleton />
       ) : (
         <>
@@ -46,7 +45,9 @@ export function CompaniesHomeLayout() {
             </Suspense>
             <div className="flex flex-col gap-6">
               <PlanBreakdownCard plansInUse={dashboard.plansInUse} plans={plans} />
-              <SystemHealthCard checks={healthQuery.data} />
+              <ShowIf condition={healthQuery.data !== undefined}>
+                <SystemHealthCard checks={healthQuery.data} />
+              </ShowIf>
             </div>
           </div>
         </>

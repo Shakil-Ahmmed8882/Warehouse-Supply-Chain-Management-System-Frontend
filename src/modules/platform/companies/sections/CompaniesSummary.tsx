@@ -1,4 +1,6 @@
+import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { StatCard } from "@/components/StatCard";
+import { cn } from "@/lib/cn";
 import { formatCount } from "@/lib/formatNumber";
 import { addMoney, formatMoney, multiplyMoney } from "@/lib/money";
 import type { TPlatformDashboard } from "../../dashboard/platform-dashboard.types";
@@ -6,20 +8,29 @@ import type { TPlatformPlan } from "../../plans/plans.types";
 
 type TCompaniesSummaryProps = {
   dashboard: TPlatformDashboard;
-  plans: TPlatformPlan[];
+  // Undefined when the backend has no plans route: the plan value is left out.
+  plans?: TPlatformPlan[];
 };
 
 export function CompaniesSummary(props: TCompaniesSummaryProps) {
   const { dashboard, plans } = props;
   const { companies, plansInUse, openProblemReports } = dashboard;
-  const price = (code: string) => plans.find((plan) => plan.code === code)?.monthlyPrice ?? "0";
+  const hasReports = openProblemReports !== undefined;
+  const hasPlans = plans !== undefined;
+  const price = (code: string) => plans?.find((plan) => plan.code === code)?.monthlyPrice ?? "0";
   const planValue = addMoney(
     multiplyMoney(price("STARTER"), plansInUse.starter),
     multiplyMoney(price("BUSINESS"), plansInUse.business),
   );
 
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <ul
+      className={cn(
+        "grid gap-4 sm:grid-cols-2",
+        hasPlans && "xl:grid-cols-3",
+        hasPlans && hasReports && "xl:grid-cols-4",
+      )}
+    >
       <li>
         <StatCard
           label="Active companies"
@@ -27,13 +38,15 @@ export function CompaniesSummary(props: TCompaniesSummaryProps) {
           hint={`${companies.total} in total`}
         />
       </li>
-      <li>
-        <StatCard
-          label="Plan value a month"
-          value={formatMoney(planValue)}
-          hint="Test mode, nothing charged"
-        />
-      </li>
+      <ShowIf condition={hasPlans}>
+        <li>
+          <StatCard
+            label="Plan value a month"
+            value={formatMoney(planValue)}
+            hint="Test mode, nothing charged"
+          />
+        </li>
+      </ShowIf>
       <li>
         <StatCard
           label="Companies on trial"
@@ -41,14 +54,16 @@ export function CompaniesSummary(props: TCompaniesSummaryProps) {
           hint="No plan chosen yet"
         />
       </li>
-      <li>
-        <StatCard
-          label="Open problem reports"
-          value={formatCount(openProblemReports)}
-          hint="Waiting for an answer"
-          isProblem={openProblemReports > 0}
-        />
-      </li>
+      <ShowIf condition={hasReports}>
+        <li>
+          <StatCard
+            label="Open problem reports"
+            value={formatCount(openProblemReports ?? 0)}
+            hint="Waiting for an answer"
+            isProblem={(openProblemReports ?? 0) > 0}
+          />
+        </li>
+      </ShowIf>
     </ul>
   );
 }

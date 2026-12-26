@@ -1,4 +1,6 @@
+import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { StatCard } from "@/components/StatCard";
+import { cn } from "@/lib/cn";
 import type { TPlatformDashboard } from "../platform-dashboard.types";
 
 type TPlatformStatCardsProps = {
@@ -8,10 +10,12 @@ type TPlatformStatCardsProps = {
 export function PlatformStatCards(props: TPlatformStatCardsProps) {
   const { data } = props;
   const { companies, plansInUse, openProblemReports, health } = data;
-  const issues = health.filter((check) => check.status !== "OPERATIONAL").length;
+  const hasReports = openProblemReports !== undefined;
+  const hasHealth = health !== undefined;
+  const issues = health?.filter((check) => check.status !== "OPERATIONAL").length ?? 0;
 
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <ul className={cn("grid gap-4 sm:grid-cols-2", (hasReports || hasHealth) && "xl:grid-cols-4")}>
       <li>
         <StatCard
           label="Companies"
@@ -28,22 +32,26 @@ export function PlatformStatCards(props: TPlatformStatCardsProps) {
           href="/platform/plans"
         />
       </li>
-      <li>
-        <StatCard
-          label="Open problem reports"
-          value={String(openProblemReports)}
-          hint="Waiting for an answer"
-          isProblem={openProblemReports > 0}
-        />
-      </li>
-      <li>
-        <StatCard
-          label="System health"
-          value={issues === 0 ? "All good" : `${issues} issue`}
-          hint={issues === 0 ? "Every service is running" : "A service needs attention"}
-          isProblem={issues > 0}
-        />
-      </li>
+      <ShowIf condition={hasReports}>
+        <li>
+          <StatCard
+            label="Open problem reports"
+            value={String(openProblemReports)}
+            hint="Waiting for an answer"
+            isProblem={(openProblemReports ?? 0) > 0}
+          />
+        </li>
+      </ShowIf>
+      <ShowIf condition={hasHealth}>
+        <li>
+          <StatCard
+            label="System health"
+            value={issues === 0 ? "All good" : `${issues} issue`}
+            hint={issues === 0 ? "Every service is running" : "A service needs attention"}
+            isProblem={issues > 0}
+          />
+        </li>
+      </ShowIf>
     </ul>
   );
 }

@@ -5,7 +5,8 @@ import type { TPlatformPlan } from "../../plans/plans.types";
 
 type TPlanBreakdownCardProps = {
   plansInUse: TPlatformDashboard["plansInUse"];
-  plans: TPlatformPlan[];
+  // Undefined when the backend has no plans route: the prices are left out.
+  plans?: TPlatformPlan[];
 };
 
 const rows = [
@@ -35,7 +36,7 @@ export function PlanBreakdownCard(props: TPlanBreakdownCardProps) {
         </div>
         <ul className="flex flex-col gap-2">
           {rows.map((row) => {
-            const price = plans.find((plan) => plan.code === row.code)?.monthlyPrice;
+            const price = plans?.find((plan) => plan.code === row.code)?.monthlyPrice;
             return (
               <li key={row.key} className="flex items-center justify-between gap-2 text-body-sm">
                 <span className="flex items-center gap-2">

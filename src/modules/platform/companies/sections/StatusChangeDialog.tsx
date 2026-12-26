@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import {
   Dialog,
   DialogContent,
@@ -13,11 +13,10 @@ type TStatusChangeDialogProps = {
   company: TCompany | null;
   onCancel: () => void;
   onConfirm: (company: TCompany) => void;
-  isSaving: boolean;
 };
 
 export function StatusChangeDialog(props: TStatusChangeDialogProps) {
-  const { company, onCancel, onConfirm, isSaving } = props;
+  const { company, onCancel, onConfirm } = props;
   const isSuspended = company?.status === "SUSPENDED";
 
   return (
@@ -36,12 +35,12 @@ export function StatusChangeDialog(props: TStatusChangeDialogProps) {
               </DialogDescription>
             </DialogHeader>
             <DialogFooter>
-              <Button variant="secondary" onClick={onCancel}>
+              <BaseButton variant="secondary" onClick={onCancel}>
                 Cancel
-              </Button>
-              <Button onClick={() => onConfirm(company)} disabled={isSaving}>
+              </BaseButton>
+              <BaseButton onClick={() => onConfirm(company)}>
                 {isSuspended ? "Activate" : "Suspend"}
-              </Button>
+              </BaseButton>
             </DialogFooter>
           </>
         )}
