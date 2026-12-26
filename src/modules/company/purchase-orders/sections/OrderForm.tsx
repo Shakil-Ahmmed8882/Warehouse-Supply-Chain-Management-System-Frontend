@@ -319,7 +319,7 @@ export function OrderForm(props: TOrderFormProps) {
           </Panel>
         </div>
         {/* On a phone and a tablet the order is a bar at the bottom. */}
-        <Panel className="sticky bottom-16 z-10 flex items-center justify-between gap-3 px-4 py-3 shadow-float md:bottom-0 lg:hidden">
+        <Panel className="sticky bottom-16 z-10 flex items-center justify-between gap-3 px-4 py-3 shadow-float lg:hidden">
           <div className="min-w-0">
             <p className="text-title-md tabular-nums">{formatMoney(total)}</p>
             <p className="truncate text-caption-sm text-muted">

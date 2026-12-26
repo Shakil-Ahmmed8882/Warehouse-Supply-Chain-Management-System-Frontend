@@ -88,7 +88,7 @@ function Stat(props: TStatProps) {
   );
 
   return href ? (
-    <Link href={href} className={cn(card, "hover:border-ink")}>
+    <Link href={href} className={cn(card, "hover:bg-surface-soft")}>
       {body}
     </Link>
   ) : (

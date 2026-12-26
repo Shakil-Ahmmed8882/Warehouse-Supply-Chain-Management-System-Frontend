@@ -141,7 +141,7 @@ export function ShopLedgerView(props: TShopLedgerViewProps) {
       <ShowIf condition={canRecord && isPositive(account.due)}>
         <Panel
           data-print="skip"
-          className="sticky bottom-16 z-10 flex p-3 shadow-float *:flex-1 md:bottom-0 lg:hidden"
+          className="sticky bottom-16 z-10 flex p-3 shadow-float *:flex-1 lg:hidden"
         >
           {recordButton}
         </Panel>

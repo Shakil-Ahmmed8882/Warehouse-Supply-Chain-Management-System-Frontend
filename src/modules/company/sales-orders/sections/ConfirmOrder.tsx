@@ -189,7 +189,7 @@ export function ConfirmOrder(props: TConfirmOrderProps) {
         </Panel>
       </ShowIf>
 
-      <Panel className="sticky bottom-16 z-10 flex flex-col gap-3 px-4 py-4 shadow-float sm:px-6 md:bottom-0">
+      <Panel className="sticky bottom-16 z-10 flex flex-col gap-3 px-4 py-4 shadow-float sm:px-6 lg:bottom-0">
         <FormError message={error} />
         <div className="flex flex-col gap-3 md:flex-row md:items-center">
           <div className="flex min-w-0 flex-1 items-center gap-3">

@@ -190,7 +190,7 @@ function Quantity(props: TLineActions & { line: TReadLine }) {
 
   return (
     <div className="flex flex-col items-center gap-2">
-      <div className="flex h-12 w-full items-center overflow-hidden rounded-full border border-border-strong focus-within:border-ink">
+      <div className="flex h-12 w-full items-center overflow-hidden rounded-full border border-border-strong focus-within:border-primary">
         <button
           type="button"
           aria-label={`One ${isCartons ? "carton" : "piece"} less of ${name}`}

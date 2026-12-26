@@ -186,9 +186,7 @@ export function DecisionView(props: TDecisionViewProps) {
         </div>
       </div>
       <ShowIf condition={canDecide}>
-        <Panel className="sticky bottom-16 z-10 p-3 shadow-float md:bottom-0 lg:hidden">
-          {button}
-        </Panel>
+        <Panel className="sticky bottom-16 z-10 p-3 shadow-float lg:hidden">{button}</Panel>
       </ShowIf>
     </>
   );

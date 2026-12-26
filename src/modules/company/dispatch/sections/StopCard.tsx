@@ -27,7 +27,7 @@ export function StopCard(props: TStopCardProps) {
   const isMine = person?.id === memberId;
 
   return (
-    <Panel className="sticky bottom-16 z-10 flex flex-col gap-3 p-4 shadow-float md:bottom-0 md:flex-row md:items-center lg:bottom-4 lg:flex-col lg:items-stretch">
+    <Panel className="sticky bottom-16 z-10 flex flex-col gap-3 p-4 shadow-float md:flex-row md:items-center lg:bottom-4 lg:flex-col lg:items-stretch">
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <StopNumber stop={stop} number={number} />
         <div className="flex min-w-0 flex-1 flex-col">
