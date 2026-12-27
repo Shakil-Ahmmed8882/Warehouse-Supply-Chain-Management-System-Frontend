@@ -33,17 +33,17 @@ States: locked, building, built (to verify), done, blocked.
 
 | # | Screen | Option | Copy the shape of | State |
 |---|---|---|---|---|
-| 2.6 | Choose a workspace | 4. A menu, not a page | the company name in the sidebar (Logo/Sidebar as built) | locked |
-| 3.2 | Set up the first warehouse | 3. Pick a size | 42-credit-terms | locked |
-| 3.3 | Trial started and setup checklist | 1. Five-step checklist | 21-po-follow | locked |
-| 3.4 | Opening stock and dues | 4. Three lists, three totals | 39-shops-list | locked |
-| 4.1 | Team members | 3. List and profile | 44-inventory | locked |
-| 4.2 | Invite a team member | 1. One dialog | 37-payment (window) | locked |
-| 4.3 | Invitation link and resend | 1. Success dialog with the link | 37-payment (result page) | locked |
-| 4.4 | Member access and roles | 1. Side panel on the team list | 40-shop-new (drawer) | locked |
-| 5.1 | Company settings | 1. Label left, fields right | 40-shop-new (fields) | locked |
-| 5.2 | Plan and trial | 4. The 30 days as a calendar | 42-credit-terms (calendar) | locked |
-| 5.3 | Help and report a problem | 3. Panel on the page you are on | 40-shop-new (drawer) | locked |
+| 2.6 | Choose a workspace | 4. A menu, not a page | the company name in the sidebar (Logo/Sidebar as built) | built (not seen) |
+| 3.2 | Set up the first warehouse | 3. Pick a size | 42-credit-terms | built (not seen) |
+| 3.3 | Trial started and setup checklist | 1. Five-step checklist | 21-po-follow | built (not seen) |
+| 3.4 | Opening stock and dues | 4. Three lists, three totals | 39-shops-list | built (not seen) |
+| 4.1 | Team members | 3. List and profile | 44-inventory | built (not seen) |
+| 4.2 | Invite a team member | 1. One dialog | 37-payment (window) | built (not seen) |
+| 4.3 | Invitation link and resend | 1. Success dialog with the link | 37-payment (result page) | built (not seen) |
+| 4.4 | Member access and roles | 1. Side panel on the team list | 40-shop-new (drawer) | built (not seen) |
+| 5.1 | Company settings | 1. Label left, fields right | 40-shop-new (fields) | built (not seen) |
+| 5.2 | Plan and trial | 4. The 30 days as a calendar | 42-credit-terms (calendar) | built (not seen) |
+| 5.3 | Help and report a problem | 3. Panel on the page you are on | 40-shop-new (drawer) | built (not seen) |
 
 ## G. Home and reports
 

@@ -21,12 +21,14 @@ type THelpSectionProps = {
   userName: string;
   companyName: string;
   isOwner: boolean;
+  fromPage?: string;
 };
 
 // Short answers come first, then the report form: PRD "Help and support".
 export function HelpSection(props: THelpSectionProps) {
   const { answers, initialReports, userName, companyName, isOwner } = props;
-  const page = toReportPage(useSearchParams().get("from"));
+  const from = useSearchParams().get("from");
+  const page = toReportPage(props.fromPage ?? from);
   const [search, setSearch] = useState("");
   const [isReporting, setIsReporting] = useState(false);
   const [reports, setReports] = useState(initialReports);
@@ -50,7 +52,7 @@ export function HelpSection(props: THelpSectionProps) {
     };
     setReports((current) => [report, ...current]);
     setIsReporting(false);
-    toast.success(`${number} sent. The answer comes here and by email.`);
+    toast.success(`${number} saved locally for this demo. No report was sent.`);
   };
 
   const addReply = (report: TProblemReport, text: string) => {
@@ -67,14 +69,16 @@ export function HelpSection(props: THelpSectionProps) {
           : item,
       ),
     );
-    toast.success(isReopened ? `${report.number} is open again.` : "Reply sent.");
+    toast.success(
+      isReopened ? `${report.number} is open again in the demo.` : "Reply saved locally.",
+    );
   };
 
   return (
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Help"
-        description="Find a short answer first. If it does not help, tell us about the problem."
+        description="Find a short answer first. Reports are a local demo; no message is sent."
         actions={<Button onClick={() => setIsReporting(true)}>Report a problem</Button>}
       />
 

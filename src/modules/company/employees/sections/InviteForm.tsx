@@ -1,5 +1,6 @@
 "use client";
 
+import { Avatar } from "@/components/Avatar";
 import { Mail, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { ChoiceCard } from "@/components/form/ChoiceCard";
@@ -108,6 +109,13 @@ export function InviteForm(props: TInviteFormProps) {
   return (
     <form onSubmit={submit} noValidate>
       <MultipageModal.Body>
+        <div className="flex items-center gap-3 rounded-md bg-primary-soft p-4">
+          <Avatar name={values.name || "New member"} className="size-12" />
+          <div>
+            <p className="text-title-sm">{values.name || "New member"}</p>
+            <p className="text-body-sm text-muted">{values.email || "Invite to your team"}</p>
+          </div>
+        </div>
         <FormError message={form.formError} />
         <FieldRow>
           <TextField

@@ -135,3 +135,21 @@ Group D production build passed (73 routes, NEXT_PUBLIC_API_MOCKS=on). GitHub pu
 | 8.4 Invite supplier | built | InviteSupplierModal; illustrated compact shared multipage question and link result, actual returned invitation and existing owner permission | No browser/screenshot; no invitation was sent. |
 
 Group E TypeScript, changed-file ESLint, design rules and production build (73 routes, mock API) passed. No browser/screenshots; changes have not been seen working. GitHub push remains unavailable.
+
+## F. Company and team
+
+| Screen | State | Files / checks | What remains |
+|---|---|---|---|
+| 2.6 Choose a workspace | built | CompanyList, WorkspaceShell; existing company popover with soft selection, mobile company popover and live switch | No browser/screenshot; no switch performed. |
+| 3.2 First warehouse | built | FirstWarehouseSection, SizeCards; size preview, soft selection, actual configured rack/shelf totals and existing form | No browser/screenshot; setup mutations not exercised. |
+| 3.3 Trial started and checklist | built | SetupChecklist, SetupChecklistHomeLayout; five real setup steps and progress artwork | No browser/screenshot. Setup progress reads existing services, not invented completion. |
+| 3.4 Opening stock and dues | built | OpeningBalancesSection, ConfirmOpeningDialog; three lists and three actual draft totals, question and demo result | No browser/screenshot. Existing local-only demo explicitly labelled; backend opening-balance write is unavailable and out of scope. |
+| 4.1 Team members | built | MemberList, MemberProfile, EmployeesHomeLayout; soft selected list, profile and existing permission scope | No browser/screenshot; no backend reads tested. |
+| 4.2 Invite a team member | built | InviteForm, TeamModal; single form, name preview and existing role/warehouse controls | No browser/screenshot; no invitations sent. |
+| 4.3 Invitation link and resend | built | InviteLink; shared modal result, existing returned link, resend spinner and retry | No browser/screenshot; no invitation resent. |
+| 4.4 Member access and roles | built | MemberAccessDrawer; owner-only drawer from profile, actual role, warehouse and permissions | No browser/screenshot. **Role/access changes blocked:** existing service has no update endpoint; drawer is read-only, no new backend work authorized. |
+| 5.1 Company settings | built | CompanyDetailsSection, TextField; company preview, labels left/fields right, old validation and mutations | No browser/screenshot; settings not saved. |
+| 5.2 Plan and trial | built | PlanStatusCard, SubscriptionSection, ChangePlanDialog; pink status banner, 30-day calendar ending on actual trial expiry, shared test-mode plan question/result | No browser/screenshot; no subscription change. Actual trial start date unavailable, calendar is a labelled 30-day window rather than asserted duration. |
+| 5.3 Help and report a problem | built | HelpDrawer, HelpSection, ReportProblemDialog, WorkspaceShell; help drawer on current page, search, report form and history | No browser/screenshot. Existing local demo explicitly labelled; no reports, emails or screenshots sent to support. Actual report service is unavailable. |
+
+Group F TypeScript, changed-file ESLint, design-rule check and mock-flag production build passed. Final company menu link addition separately passed TypeScript, ESLint and rules. No browser or screenshots. Push is still blocked.

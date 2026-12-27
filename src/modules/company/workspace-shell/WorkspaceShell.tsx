@@ -2,9 +2,13 @@
 
 import { useParams, usePathname } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
+import { HelpDrawer } from "@/modules/company/help/sections/HelpDrawer";
 import { useSetupProgress } from "@/modules/company/onboarding/services/setup-progress.service.hooks";
 import { BottomNav } from "./BottomNav";
 import { Greeting, NewOrderButton } from "./DashboardBar";
+import { ChevronsUpDown } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { CompanyList } from "./CompanyList";
 import { Sidebar } from "./Sidebar";
 import { WarehouseSelect } from "./WarehouseSelect";
 import { WarehouseScopeProvider } from "./warehouse-scope";
@@ -37,6 +41,9 @@ export function WorkspaceShell(props: TWorkspaceShellProps) {
             <div className="ml-auto flex items-center gap-3">
               <WarehouseSelect />
               <Suspense fallback={null}>
+                <HelpDrawer />
+              </Suspense>
+              <Suspense fallback={null}>
                 <NewOrderButton />
               </Suspense>
             </div>
@@ -51,7 +58,17 @@ export function WorkspaceShell(props: TWorkspaceShellProps) {
 // On a small screen the company is named in the top bar; on a computer the sidebar does it.
 function CompanyName() {
   const { activeCompany } = useWorkspaceSession();
-  return <p className="min-w-0 truncate text-title-md lg:hidden">{activeCompany.name}</p>;
+  return (
+    <Popover>
+      <PopoverTrigger className="flex min-w-0 items-center gap-2 text-title-md lg:hidden">
+        <span className="truncate">{activeCompany.name}</span>
+        <ChevronsUpDown className="size-4 shrink-0 text-muted" aria-hidden="true" />
+      </PopoverTrigger>
+      <PopoverContent align="start" className="max-w-[calc(100vw-2rem)]">
+        <CompanyList />
+      </PopoverContent>
+    </Popover>
+  );
 }
 
 function Navigation() {

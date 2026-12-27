@@ -20,8 +20,8 @@ export function SizeCards(props: TSizeCardsProps) {
           <label
             key={size.key}
             className={cn(
-              "flex cursor-pointer flex-col gap-4 rounded-md border bg-canvas p-3 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink sm:p-5",
-              isChosen ? "border-ink ring-1 ring-ink" : "border-hairline hover:border-border-strong",
+              "flex cursor-pointer flex-col gap-4 rounded-md border bg-canvas p-3 transition-colors has-focus-visible:outline-1 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary sm:p-5",
+              isChosen ? "border-hairline bg-primary-soft" : "border-hairline hover:border-primary",
               disabled && "cursor-not-allowed opacity-60",
             )}
           >
@@ -39,7 +39,7 @@ export function SizeCards(props: TSizeCardsProps) {
                       key={shelf}
                       className={cn(
                         "h-3.5 w-5 rounded-xs sm:w-7",
-                        isChosen ? "bg-primary" : "bg-border-strong",
+                        isChosen ? "bg-primary" : "bg-surface-strong",
                       )}
                     />
                   ))}
@@ -57,7 +57,7 @@ export function SizeCards(props: TSizeCardsProps) {
                 value={size.key}
                 checked={isChosen}
                 onChange={() => onChange(size.key)}
-                className="size-5 shrink-0 accent-ink focus-visible:outline-none"
+                className="size-5 shrink-0 accent-primary focus-visible:outline-none"
               />
             </span>
             <span className="text-body-sm font-semibold">{size.holds}</span>

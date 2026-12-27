@@ -37,7 +37,7 @@ export function ReportProblemDialog(props: TReportProblemDialogProps) {
         <DialogHeader>
           <DialogTitle>Report a problem</DialogTitle>
           <DialogDescription>
-            We answer here and by email. Support sees only this report, not your stock or orders.
+            Demo only. No report or screenshot is sent to support.
           </DialogDescription>
         </DialogHeader>
         <ReportForm
@@ -100,19 +100,19 @@ function ReportForm(props: TReportFormProps) {
           id="report-screenshot"
           type="file"
           accept={screenshotAccept}
-          className="w-full text-body-sm file:mr-3 file:h-10 file:rounded-sm file:border file:border-ink file:bg-canvas file:px-4 file:text-caption"
+          className="w-full text-body-sm file:mr-3 file:h-10 file:rounded-sm file:border file:border-hairline file:bg-canvas file:px-4 file:text-caption"
           aria-invalid={errors.screenshot ? true : undefined}
           aria-describedby={errors.screenshot ? "report-screenshot-error" : undefined}
           onChange={handleFile}
         />
         <FieldError id="report-screenshot-error">{errors.screenshot}</FieldError>
       </div>
-      <p className="text-caption-sm text-muted">Sent with the report: {sentWith}.</p>
+      <p className="text-caption-sm text-muted">Local report details: {sentWith}.</p>
       <DialogFooter>
         <Button variant="secondary" onClick={onCancel}>
           Cancel
         </Button>
-        <Button type="submit">Send report</Button>
+        <Button type="submit">Save demo report</Button>
       </DialogFooter>
     </form>
   );
