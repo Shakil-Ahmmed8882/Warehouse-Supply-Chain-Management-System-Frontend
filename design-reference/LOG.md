@@ -98,7 +98,7 @@ Numbers are from `docs/planning/spec-planning/index.md`.
 | Sign in and start: 2.1-2.5, 2.7, 3.1, 18.1 | 8 | 8 | | | |
 | Sidebar 1.1, owner dashboard 17.1 | 2 | 2 | | | |
 | Receive and put on a shelf: 11.1-11.6, 18.5 | 7 | | 7 | | |
-| A. Purchase order and supplier answer: 10.1-10.6, 18.2-18.4 | 9 | | 6 | 3 | |
+| A. Purchase order and supplier answer: 10.1-10.6, 18.2-18.4 | 9 | | 9 | | |
 | B. Sell and deliver: 13.1-13.5, 15.1-15.9 | 14 | | | 14 | |
 | C. Shops and money: 9.1-9.4, 14.1-14.4, 18.6 | 9 | | | 9 | |
 | D. Stock: 12.1-12.6, 16.1-16.3 | 9 | | | 9 | |
@@ -107,7 +107,7 @@ Numbers are from `docs/planning/spec-planning/index.md`.
 | G. Home and reports: 17.2-17.8 | 7 | | | | 7 |
 | H. Platform admin: 19.1-19.8 | 8 | | | | 8 |
 | Shared pieces: table 1.2, form 1.3, empty and error states 1.4 | 3 | | 3 | | |
-| **Total** | **99** | **10** | **16** | **35** | **38** |
+| **Total** | **99** | **10** | **19** | **32** | **38** |
 
 "Left" means not redesigned in the new look; many already work in the app with the older look.
 
