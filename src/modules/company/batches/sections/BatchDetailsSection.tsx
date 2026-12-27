@@ -10,13 +10,16 @@ import { BaseButton } from "@/components/reusable-components/buttons/BaseButton"
 import { cn } from "@/lib/cn";
 import { formatDate, formatMoment } from "@/lib/formatDate";
 import { formatCount } from "@/lib/formatNumber";
-import { movementLabels } from "@/modules/company/inventory/inventory-calc";
+import { joinMoves, movementLabels, shelfPlace } from "@/modules/company/inventory/inventory-calc";
 import { ShelfArt } from "@/modules/company/inventory/sections/StockOverview";
 import { PrintSheetStyle } from "@/modules/company/invoices/sections/PrintSheetStyle";
 import { BatchStatusBadge } from "../BatchStatusBadge";
 import type { TBatchJourney, TBatch } from "../batches.types";
 import { BatchBlockModal } from "./BatchBlockModal";
 import { RecallCard } from "./RecallCard";
+
+const countOf = (count: number, word: string) =>
+  `${formatCount(count)} ${count === 1 ? word : `${word}s`}`;
 
 export function BatchDetailsSection({ journey, base }: { journey: TBatchJourney; base: string }) {
   const { batch, locations, recipients, movements, statusHistory } = journey;
@@ -35,15 +38,16 @@ export function BatchDetailsSection({ journey, base }: { journey: TBatchJourney;
   for (const l of locations)
     byWarehouse.set(l.warehouse.name, [...(byWarehouse.get(l.warehouse.name) ?? []), l]);
   const history = [
-    ...movements.map((m) => ({
+    // A move between shelves is written twice; one line tells it.
+    ...joinMoves(movements).map(({ movement: m }) => ({
       id: m.id,
       date: m.createdAt,
-      text: `${m.createdBy?.name ?? ""} ${movementLabels[m.movementType].toLowerCase()} ${Math.abs(m.quantityDelta)} pieces ${m.referenceNumber ?? m.shelf.code}`.trim(),
+      text: `${m.createdBy?.name ?? ""} ${movementLabels[m.movementType].toLowerCase()} ${countOf(Math.abs(m.quantityDelta), "piece")} ${m.referenceNumber ?? `${m.quantityDelta > 0 ? "into" : "out of"} ${shelfPlace(m.shelf)}`}`.trim(),
     })),
     ...statusHistory.map((c) => ({
       id: c.id,
       date: c.createdAt,
-      text: `${c.changedBy?.name ?? ""} changed status to ${c.toStatus.toLowerCase()}${c.reason ? `: ${c.reason}` : ""}${c.releasedReservationCount ? `, ${c.releasedReservationCount} reservations moved` : ""}`.trim(),
+      text: `${c.changedBy?.name ?? ""} changed status to ${c.toStatus.toLowerCase()}${c.reason ? `: ${c.reason}` : ""}${c.releasedReservationCount ? `, ${countOf(c.releasedReservationCount, "reservation")} moved` : ""}`.trim(),
     })),
   ].sort((a, b) => a.date.localeCompare(b.date));
   return (
@@ -104,7 +108,10 @@ export function BatchDetailsSection({ journey, base }: { journey: TBatchJourney;
             <TruckMark first="fill-primary" second="fill-ink" wheel="stroke-ink" className="w-24" />
             <p className="font-semibold">{batch.supplier?.name ?? "Opening stock"}</p>
             <p className="text-display-sm">
-              {returned} <span className="text-caption-sm text-muted">pieces returned</span>
+              {returned}{" "}
+              <span className="text-caption-sm text-muted">
+                {returned === 1 ? "piece" : "pieces"} returned
+              </span>
             </p>
           </div>
           {[...byWarehouse].map(([warehouse, rows]) => (
@@ -125,7 +132,9 @@ export function BatchDetailsSection({ journey, base }: { journey: TBatchJourney;
                 <p className="font-semibold">{warehouse}</p>
                 <p className="text-display-sm">
                   {formatCount(rows.reduce((sum, l) => sum + l.onHand, 0))}{" "}
-                  <span className="text-caption-sm text-muted">pieces</span>
+                  <span className="text-caption-sm text-muted">
+                    {rows.reduce((sum, l) => sum + l.onHand, 0) === 1 ? "piece" : "pieces"}
+                  </span>
                 </p>
               </div>
             </div>
@@ -141,7 +150,10 @@ export function BatchDetailsSection({ journey, base }: { journey: TBatchJourney;
               <ShopArt awning="text-primary" className="w-24" />
               <p className="font-semibold">{item.shop.name}</p>
               <p className="text-display-sm">
-                {item.quantityKept} <span className="text-caption-sm text-muted">pieces</span>
+                {item.quantityKept}{" "}
+                <span className="text-caption-sm text-muted">
+                  {item.quantityKept === 1 ? "piece" : "pieces"}
+                </span>
               </p>
               <p className="text-caption-sm text-muted">
                 Kept of {item.quantitySent} on {item.salesOrder.soNumber}

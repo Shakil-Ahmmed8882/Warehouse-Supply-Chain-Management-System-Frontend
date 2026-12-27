@@ -45,7 +45,7 @@ export function TransferSuggestion({
               </span>
             </p>
           </div>
-          <div className="flex items-end gap-3">
+          <div className="flex max-w-full min-w-0 flex-wrap items-end gap-3">
             <TruckMark first="fill-canvas" second="fill-ink" wheel="stroke-ink" className="w-32" />
             <ShelfArt
               name={suggestion.product.name}

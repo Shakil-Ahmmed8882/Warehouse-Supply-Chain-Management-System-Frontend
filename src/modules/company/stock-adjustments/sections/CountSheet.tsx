@@ -218,7 +218,7 @@ export function CountSheet(props: TCountSheetProps) {
                       onChange={(event) => setDraft(line.id, { counted: event.target.value })}
                     />
                   ) : (
-                    <span className="tabular-nums">{line.countedQty ?? "—"}</span>
+                    <span className="tabular-nums">{line.countedQty ?? "Not counted"}</span>
                   )}
                 </TableCell>
                 {!blind && (
@@ -278,7 +278,7 @@ export function CountSheet(props: TCountSheetProps) {
                       )}
                     </span>
                   ) : (
-                    "—"
+                    "None"
                   )}
                 </TableCell>
               </TableRow>

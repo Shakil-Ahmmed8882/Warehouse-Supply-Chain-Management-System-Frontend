@@ -55,7 +55,10 @@ export function ReturnsSection({ companySlug }: { companySlug: string }) {
   }
   const returns = returnsQuery.data?.pages.flatMap((page) => page.data) ?? [];
   const rows = quarantineQuery.data ?? [];
-  const waiting = returns.filter(isInQuarantine);
+  // Oldest first: that one is decided first.
+  const waiting = returns
+    .filter(isInQuarantine)
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt));
   const decided = returns.filter((item) => !isInQuarantine(item));
   const other = rows.filter((row) => !returns.some((item) => item.id === row.sourceId));
   return (
@@ -81,7 +84,7 @@ export function ReturnsSection({ companySlug }: { companySlug: string }) {
             />
           ) : (
             <div className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-3">
-              {waiting.map((item) => (
+              {waiting.map((item, index) => (
                 <article
                   key={item.id}
                   className="flex min-h-48 flex-col gap-2 rounded-lg p-4 shadow-card"
@@ -110,7 +113,7 @@ export function ReturnsSection({ companySlug }: { companySlug: string }) {
                     ))}
                   <BaseButton
                     size="sm"
-                    variant="secondary"
+                    variant={index === 0 ? "primary" : "secondary"}
                     className="mt-auto self-end"
                     onClick={() => setSelected(item)}
                   >
@@ -125,7 +128,7 @@ export function ReturnsSection({ companySlug }: { companySlug: string }) {
                 >
                   <h3 className="text-title-sm">{row.sourceNumber}</h3>
                   <p className="text-body-sm text-muted">
-                    {row.sourceType}, {row.warehouse.name}
+                    {sourceLabel(row.sourceType)}, {row.warehouse.name}
                   </p>
                   <div className="flex items-center gap-2">
                     <ProductTile name={row.product.name} className="size-9" />
@@ -217,4 +220,10 @@ export function ReturnsSection({ companySlug }: { companySlug: string }) {
       )}
     </div>
   );
+}
+
+// Where quarantine stock came from, as words: "TRANSFER" reads "Transfer".
+function sourceLabel(type: string) {
+  const words = type.replaceAll("_", " ").toLowerCase();
+  return words.charAt(0).toUpperCase() + words.slice(1);
 }

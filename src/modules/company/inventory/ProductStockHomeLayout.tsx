@@ -12,13 +12,14 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Select } from "@/components/ui/select";
 import { StatusPill } from "@/components/status/StatusPill";
 import { isApiError } from "@/lib/apiError";
+import { cn } from "@/lib/cn";
 import { formatDate, formatMoment, todayInDhaka } from "@/lib/formatDate";
 import { formatCount } from "@/lib/formatNumber";
 import { setUrlParam } from "@/lib/urlFilters";
-import { daysUntil, movementLabels } from "./inventory-calc";
+import { daysUntil, movementDot, movementTitle, shelfPlace } from "./inventory-calc";
 import type { TStockLocation } from "./inventory.types";
 import { useInventoryProduct, useStockMovements } from "./services/inventory.service.hooks";
-import { ShelfArt, shelfName, StockBanner, StockFigures } from "./sections/StockOverview";
+import { ShelfArt, shelfName, StockBanner } from "./sections/StockOverview";
 
 type TProps = { params: Promise<{ companySlug: string; productId: string }> };
 export function ProductStockHomeLayout(props: TProps) {
@@ -99,8 +100,7 @@ function ProductStockContent({ params }: TProps) {
         }
       />
       <Panel className="overflow-hidden">
-        <StockBanner name={product.name} warehouses={warehouses} />
-        <StockFigures warehouses={warehouses} />
+        <StockBanner name={product.name} warehouses={warehouses} showsFigures />
       </Panel>
       <div className="grid items-stretch gap-4 lg:grid-cols-3">
         <Panel className="flex flex-col gap-3 p-5 lg:col-span-2">
@@ -161,13 +161,11 @@ function ProductStockContent({ params }: TProps) {
             <ul className="divide-y divide-hairline-soft">
               {recent.map((m) => (
                 <li key={m.id} className="flex gap-3 py-3 text-body-sm">
-                  <span className="mt-1 size-2 shrink-0 rounded-full bg-pack-blue" />
+                  <span className={cn("mt-1 size-2 shrink-0 rounded-full", movementDot(m))} />
                   <div className="flex-1">
-                    <p className="font-semibold">
-                      {movementLabels[m.movementType]} {m.referenceNumber ?? ""}
-                    </p>
+                    <p className="font-semibold">{movementTitle(m)}</p>
                     <p className="text-caption-sm text-muted">
-                      {m.shelf.code}
+                      {m.quantityDelta > 0 ? "into" : "from"} {shelfPlace(m.shelf)}
                       {m.batch ? `, batch ${m.batch.batchNumber}` : ""}
                     </p>
                     <p className="text-caption-sm text-muted">

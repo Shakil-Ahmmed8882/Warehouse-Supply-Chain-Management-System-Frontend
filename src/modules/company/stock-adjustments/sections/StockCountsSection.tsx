@@ -78,10 +78,7 @@ export function StockCountsSection(props: TStockCountsSectionProps) {
       />
 
       {selected ? (
-        <div className="grid items-start gap-4 xl:grid-cols-4">
-          <div className="xl:col-span-3">
-            <CountPanel key={selected.id} countId={selected.id} canManage={canManage} />
-          </div>
+        <CountPanel key={selected.id} countId={selected.id} canManage={canManage}>
           <Panel className="flex flex-col gap-3 p-4">
             <h2 className="text-title-md">Being counted now</h2>
             {counts
@@ -121,7 +118,7 @@ export function StockCountsSection(props: TStockCountsSectionProps) {
               The counter does not see the expected number.
             </p>
           </Panel>
-        </div>
+        </CountPanel>
       ) : (
         <div className="rounded-md border border-hairline bg-canvas">
           <EmptyState
@@ -137,17 +134,15 @@ export function StockCountsSection(props: TStockCountsSectionProps) {
       )}
 
       {counts.length > 0 && (
-        <section className="flex min-w-0 flex-col gap-3" aria-labelledby="all-counts-heading">
-          <h2 id="all-counts-heading" className="text-title-md">
+        <Panel aria-labelledby="all-counts-heading">
+          <h2 id="all-counts-heading" className="px-4 pt-4 pb-2 text-title-md">
             All counts
           </h2>
-          <div className="rounded-md border border-hairline bg-canvas">
-            <StockCountsTable
-              counts={counts}
-              selectedId={selected?.id ?? ""}
-              onSelect={setSelectedId}
-            />
-          </div>
+          <StockCountsTable
+            counts={counts}
+            selectedId={selected?.id ?? ""}
+            onSelect={setSelectedId}
+          />
           <InfiniteScrollFooter
             shown={counts.length}
             total={total}
@@ -155,7 +150,7 @@ export function StockCountsSection(props: TStockCountsSectionProps) {
               if (!countsQuery.isFetchingNextPage) void countsQuery.fetchNextPage();
             }}
           />
-        </section>
+        </Panel>
       )}
 
       <StartCountDialog open={isStartOpen} onClose={() => setIsStartOpen(false)} />

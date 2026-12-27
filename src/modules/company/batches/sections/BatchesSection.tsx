@@ -15,12 +15,14 @@ import { Select } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ProductTile } from "@/components/art/ProductTile";
 import { Panel } from "@/components/Panel";
+import { Drawer } from "@/components/reusable-components/overlays/drawer/Drawer";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { cn } from "@/lib/cn";
 import { ShelfArt } from "@/modules/company/inventory/sections/StockOverview";
 import { BatchBlockModal } from "./BatchBlockModal";
 import type { TBatch } from "../batches.types";
 import { isApiError } from "@/lib/apiError";
-import { formatDate } from "@/lib/formatDate";
+import { formatDate, formatDayMonth } from "@/lib/formatDate";
 import { formatCount } from "@/lib/formatNumber";
 import { clearUrlParams, setUrlParam } from "@/lib/urlFilters";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
@@ -51,6 +53,8 @@ export function BatchesSection(props: TBatchesSectionProps) {
 
   const [selectedId, setSelectedId] = useState<string>();
   const [block, setBlock] = useState<TBatch>();
+  const [drawer, setDrawer] = useState<TBatch>();
+  const wide = useMediaQuery("(min-width: 1024px)");
 
   // Batches and recalls are for the owner and the manager (PRD roles table).
   if (role === "staff") return <AccessDenied backHref={`${base}/dashboard`} />;
@@ -62,6 +66,8 @@ export function BatchesSection(props: TBatchesSectionProps) {
   const expired = batches.filter((b) => b.isExpired);
   const soon = batches.filter((b) => b.isExpiringSoon && !b.isExpired);
   const total = batchesQuery.data?.pages[0]?.meta?.total ?? 0;
+  const countOf = (count: number) =>
+    `${count} ${count === 1 ? "batch" : "batches"}${batchesQuery.hasNextPage ? " shown" : ""}`;
 
   return (
     <div className="flex flex-col gap-6">
@@ -73,14 +79,14 @@ export function BatchesSection(props: TBatchesSectionProps) {
           <p className="text-display-lg">
             {formatCount(expired.reduce((sum, b) => sum + b.stock.onHand, 0))} pieces
           </p>
-          <p className="text-caption-sm">{expired.length} batches shown</p>
+          <p className="text-caption-sm">{countOf(expired.length)}. They cannot be sold.</p>
         </Panel>
         <Panel className="p-5">
           <p className="font-semibold">Expiring soon</p>
           <p className="text-display-lg">
             {formatCount(soon.reduce((sum, b) => sum + b.stock.onHand, 0))} pieces
           </p>
-          <p className="text-caption-sm text-muted">{soon.length} batches shown</p>
+          <p className="text-caption-sm text-muted">{countOf(soon.length)}. Sell these first.</p>
         </Panel>
         <Panel className="p-5">
           <p className="font-semibold">Matching batches</p>
@@ -98,7 +104,7 @@ export function BatchesSection(props: TBatchesSectionProps) {
               <Input
                 type="search"
                 aria-label="Search batches"
-                placeholder="Search by batch number, product or SKU"
+                placeholder="Batch, product or SKU"
                 defaultValue={query}
                 className="pl-10"
                 onChange={(event) => setUrlParam("q", event.target.value)}
@@ -161,10 +167,13 @@ export function BatchesSection(props: TBatchesSectionProps) {
                       <button
                         type="button"
                         aria-pressed={selected?.id === batch.id}
-                        onClick={() => setSelectedId(batch.id)}
+                        onClick={() => {
+                          setSelectedId(batch.id);
+                          if (!wide) setDrawer(batch);
+                        }}
                         className={cn(
                           "flex w-full items-center gap-3 rounded-md p-3 text-left hover:bg-surface-soft",
-                          selected?.id === batch.id && "bg-primary-soft",
+                          selected?.id === batch.id && "lg:bg-primary-soft",
                         )}
                       >
                         <ProductTile name={batch.product.name} className="size-11" />
@@ -176,8 +185,13 @@ export function BatchesSection(props: TBatchesSectionProps) {
                           <p className="text-caption-sm text-muted">
                             {batch.expiryDate ? formatDate(batch.expiryDate) : "No expiry"}
                           </p>
+                          <span className="mt-1 inline-block sm:hidden">
+                            <BatchStatusBadge batch={batch} />
+                          </span>
                         </div>
-                        <BatchStatusBadge batch={batch} />
+                        <span className="max-sm:hidden">
+                          <BatchStatusBadge batch={batch} />
+                        </span>
                         <div className="text-right">
                           <p className="font-semibold">{formatCount(batch.stock.onHand)}</p>
                           <p className="text-caption-sm text-muted">pieces</p>
@@ -201,65 +215,97 @@ export function BatchesSection(props: TBatchesSectionProps) {
           </div>
         </Panel>
         {selected ? (
-          <Panel className="flex min-w-0 flex-col overflow-hidden">
-            <div className="bg-primary p-5 text-on-primary">
-              <p className="font-semibold">
-                {selected.expiryDate
-                  ? `Expires ${formatDate(selected.expiryDate)}`
-                  : "No expiry date"}
-              </p>
-              <p className="text-display-xl">{formatCount(selected.stock.onHand)} pieces</p>
-              <div className="mt-5">
-                <ShelfArt
-                  name={selected.product.name}
-                  label={selected.batchNumber}
-                  count={selected.stock.onHand}
-                />
-              </div>
-            </div>
-            <div className="flex flex-col gap-4 p-5">
-              <div className="flex items-center gap-3">
-                <ProductTile name={selected.product.name} className="size-12" />
-                <div>
-                  <p className="font-semibold">{selected.product.name}</p>
-                  <p className="text-caption-sm text-muted">{selected.batchNumber}</p>
-                </div>
-              </div>
-              <div className="grid grid-cols-3 gap-2 text-body-sm">
-                {[
-                  { label: "Free to sell", value: selected.stock.available },
-                  { label: "Reserved", value: selected.stock.reserved },
-                  { label: "Quarantine", value: selected.stock.quarantined },
-                ].map((figure) => (
-                  <div key={figure.label}>
-                    <p className="text-muted">{figure.label}</p>
-                    <p className="text-title-md">{figure.value}</p>
-                  </div>
-                ))}
-              </div>
-              <div className="flex justify-between gap-2 border-t border-hairline-soft pt-3">
-                <span className="text-muted">Supplier</span>
-                <strong>{selected.supplier?.name ?? "Opening stock"}</strong>
-              </div>
-              <div className="flex justify-between gap-2">
-                <span className="text-muted">Status</span>
-                <BatchStatusBadge batch={selected} />
-              </div>
-            </div>
-            <div className="mt-auto flex flex-wrap justify-end gap-2 p-5">
-              <Button variant="secondary" size="sm" onClick={() => setBlock(selected)}>
-                {selected.status === "BLOCKED" ? "Allow it again" : "Block batch"}
-              </Button>
-              <Button asChild size="sm">
-                <Link href={`${base}/batches/${selected.id}`}>Open batch</Link>
-              </Button>
-            </div>
+          <Panel className="flex min-w-0 flex-col overflow-hidden max-lg:hidden lg:sticky lg:top-24 lg:self-start">
+            <BatchSummary batch={selected} base={base} onBlock={setBlock} />
           </Panel>
         ) : null}
       </div>
+      <Drawer
+        open={Boolean(drawer) && !wide}
+        onOpenChange={(open) => !open && setDrawer(undefined)}
+        initialPageId="batch"
+      >
+        <Drawer.Page id="batch" title={drawer?.product.name ?? "Batch"}>
+          {drawer ? (
+            <BatchSummary
+              batch={drawer}
+              base={base}
+              onBlock={(batch) => {
+                setDrawer(undefined);
+                setBlock(batch);
+              }}
+            />
+          ) : null}
+        </Drawer.Page>
+      </Drawer>
       {block ? (
         <BatchBlockModal batch={block} base={base} onClose={() => setBlock(undefined)} />
       ) : null}
     </div>
   );
+}
+
+// The chosen batch: beside the list on a wide screen, in a drawer on a smaller one.
+function BatchSummary(props: { batch: TBatch; base: string; onBlock: (batch: TBatch) => void }) {
+  const { batch, base, onBlock } = props;
+
+  return (
+    <>
+      <div className="bg-primary p-5 text-on-primary">
+        <p className="font-semibold">{expiryHeading(batch)}</p>
+        <p className="text-display-xl">{formatCount(batch.stock.onHand)} pieces</p>
+        <div className="mt-5">
+          <ShelfArt
+            name={batch.product.name}
+            label={batch.batchNumber}
+            count={batch.stock.onHand}
+          />
+        </div>
+      </div>
+      <div className="flex flex-col gap-4 p-5">
+        <div className="flex items-center gap-3">
+          <ProductTile name={batch.product.name} className="size-12" />
+          <div>
+            <p className="font-semibold">{batch.product.name}</p>
+            <p className="text-caption-sm text-muted">{batch.batchNumber}</p>
+          </div>
+        </div>
+        <div className="grid grid-cols-3 gap-2 text-body-sm">
+          {[
+            { label: "Free to sell", value: batch.stock.available },
+            { label: "Reserved", value: batch.stock.reserved },
+            { label: "Quarantine", value: batch.stock.quarantined },
+          ].map((figure) => (
+            <div key={figure.label}>
+              <p className="text-muted">{figure.label}</p>
+              <p className="text-title-md">{figure.value}</p>
+            </div>
+          ))}
+        </div>
+        <div className="flex justify-between gap-2 border-t border-hairline-soft pt-3">
+          <span className="text-muted">Supplier</span>
+          <strong>{batch.supplier?.name ?? "Opening stock"}</strong>
+        </div>
+        <div className="flex justify-between gap-2">
+          <span className="text-muted">Status</span>
+          <BatchStatusBadge batch={batch} />
+        </div>
+      </div>
+      <div className="mt-auto flex flex-wrap justify-end gap-2 p-5">
+        <Button variant="secondary" size="sm" onClick={() => onBlock(batch)}>
+          {batch.status === "BLOCKED" ? "Allow it again" : "Block batch"}
+        </Button>
+        <Button asChild size="sm">
+          <Link href={`${base}/batches/${batch.id}`}>Open batch</Link>
+        </Button>
+      </div>
+    </>
+  );
+}
+
+function expiryHeading(batch: TBatch) {
+  if (!batch.expiryDate) return "No expiry date";
+  return batch.isExpired
+    ? `Expired ${formatDayMonth(batch.expiryDate)}`
+    : `Expires ${formatDate(batch.expiryDate)}`;
 }

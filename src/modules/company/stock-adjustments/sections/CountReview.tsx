@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+import { PackArt } from "@/components/art/PackArt";
 import { ProductTile } from "@/components/art/ProductTile";
 import { FormError } from "@/components/form/FormField";
 import { Panel } from "@/components/Panel";
@@ -13,7 +14,8 @@ import {
 import { StatusPill } from "@/components/status/StatusPill";
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/formatDate";
-import { ShelfArt } from "@/modules/company/inventory/sections/StockOverview";
+import { packKindOf, toneOf } from "@/lib/packArt";
+import { countOf } from "@/modules/company/picking/picking-progress";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { useApproveCountLine, useRecountCountLine } from "../services/stock-counts.service.hooks";
 import { getDifferenceLabel, getScopeLabel, reasonLabels } from "../stock-count-status";
@@ -24,13 +26,19 @@ import {
   type TStockCount,
 } from "../stock-counts.types";
 
+// Shelves drawn in the banner at most.
+const MOST_SHELVES = 5;
+
 export type TReviewRequest = { count: TStockCount; line: TCountLine; kind: "approve" | "recount" };
 export function CountReview({
   count,
   onRequest,
+  children,
 }: {
   count: TStockCount;
   onRequest: (request: TReviewRequest) => void;
+  // The third column: the counts being done now.
+  children: ReactNode;
 }) {
   const { role, membership } = useWorkspaceSession();
   const pending = count.items.filter((l) => l.lineStatus === "PENDING_APPROVAL");
@@ -59,24 +67,18 @@ export function CountReview({
               <p className="font-semibold">Needs your decision</p>
               <p className="text-display-xl">
                 {pending.length}{" "}
-                <span className="text-body-sm">differences in {count.items.length} lines</span>
+                <span className="text-body-sm">
+                  {pending.length === 1 ? "difference" : "differences"} in{" "}
+                  {countOf(count.items.length, "line")}
+                </span>
               </p>
             </div>
-            <div className="w-48">
-              {pending.slice(0, 2).map((l) => (
-                <ShelfArt
-                  key={l.id}
-                  name={l.product.name}
-                  count={Math.max(0, l.countedQty ?? 0)}
-                  label={l.shelf.code}
-                />
-              ))}
-            </div>
+            <CountedShelves lines={count.items} />
           </div>
           <div className="road h-4" />
         </div>
       </Panel>
-      <div className="grid items-stretch gap-4 lg:grid-cols-2">
+      <div className="grid items-stretch gap-4 lg:grid-cols-2 xl:grid-cols-3">
         <Panel className="flex flex-col gap-4 p-4">
           {pending.length ? (
             pending.map((line) => {
@@ -139,7 +141,45 @@ export function CountReview({
             ))}
           </div>
         </Panel>
+        {children}
       </div>
+    </div>
+  );
+}
+// The shelves that were counted, drawn: a row of packs each, the one that differs in pink.
+function CountedShelves({ lines }: { lines: TCountLine[] }) {
+  const differs = new Set(
+    lines.filter((l) => l.lineStatus === "PENDING_APPROVAL").map((l) => l.shelf.code),
+  );
+  // A whole warehouse has many shelves: the ones that differ are drawn first.
+  const shelves = [...new Set(lines.map((l) => l.shelf.code))]
+    .sort((a, b) => Number(differs.has(b)) - Number(differs.has(a)) || a.localeCompare(b))
+    .slice(0, MOST_SHELVES)
+    .sort((a, b) => b.localeCompare(a));
+  return (
+    <div className="flex w-full max-w-72 flex-col gap-1 rounded-md bg-canvas px-3 py-2 text-ink">
+      {shelves.map((code) => (
+        <div
+          key={code}
+          className={cn(
+            "flex items-end gap-2 border-b border-hairline-soft px-1 py-0.5",
+            differs.has(code) && "bg-primary-soft",
+          )}
+        >
+          <div className="flex min-w-0 flex-1 flex-wrap gap-1">
+            {lines
+              .filter((l) => l.shelf.code === code)
+              .map((l) => (
+                <PackArt
+                  key={l.id}
+                  kind={packKindOf(l.product.name)}
+                  className={cn("size-5", toneOf(l.product.name).art)}
+                />
+              ))}
+          </div>
+          <span className="text-caption-sm font-semibold">{code}</span>
+        </div>
+      ))}
     </div>
   );
 }

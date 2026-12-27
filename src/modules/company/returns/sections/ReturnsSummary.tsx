@@ -13,7 +13,7 @@ export function ReturnsSummary({ rows }: { rows: TQuarantineRow[] }) {
             {total} <span className="text-title-sm">pieces wait for a decision</span>
           </p>
         </div>
-        <div className="rounded-md bg-canvas p-3 text-ink">
+        <div className="min-w-0 rounded-md bg-canvas p-3 text-ink">
           {warehouses.length === 0 && (
             <p className="text-body-sm text-muted">No pieces in quarantine</p>
           )}
@@ -22,13 +22,13 @@ export function ReturnsSummary({ rows }: { rows: TQuarantineRow[] }) {
               key={name}
               className="flex items-end justify-between gap-3 border-b border-hairline-soft py-1"
             >
-              <div className="flex flex-wrap gap-1">
+              <div className="flex min-w-0 flex-wrap gap-1">
                 {rows
                   .filter((row) => row.warehouse.name === name)
                   .map((row) => (
                     <div
                       key={row.id}
-                      className="flex items-center gap-1"
+                      className="flex flex-wrap items-center gap-1"
                       title={`${row.product.name}: ${row.quantity} pieces`}
                     >
                       {Array.from({ length: Math.min(12, row.quantity) }, (_, i) => (
@@ -40,7 +40,7 @@ export function ReturnsSummary({ rows }: { rows: TQuarantineRow[] }) {
                     </div>
                   ))}
               </div>
-              <span className="text-caption">{name}</span>
+              <span className="shrink-0 text-caption">{name}</span>
             </div>
           ))}
         </div>

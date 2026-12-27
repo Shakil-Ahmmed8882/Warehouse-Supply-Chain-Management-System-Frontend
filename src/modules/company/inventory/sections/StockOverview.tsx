@@ -1,17 +1,19 @@
 import { PackArt } from "@/components/art/PackArt";
 import { ProductTile } from "@/components/art/ProductTile";
 import { AccessDenied } from "@/components/AccessDenied";
+import { DataTable, type TColumn } from "@/components/data-table/DataTable";
 import { ErrorState } from "@/components/ErrorState";
 import { Link } from "@/components/navigation/Link";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
+import { StatusPill } from "@/components/status/StatusPill";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/cn";
 import { isApiError } from "@/lib/apiError";
-import { formatDate, formatMoment } from "@/lib/formatDate";
+import { formatDate, formatDayMonth, formatMoment } from "@/lib/formatDate";
 import { formatCount } from "@/lib/formatNumber";
 import { packKindOf, toneOf } from "@/lib/packArt";
 import { useProduct } from "@/modules/company/products/services/products.service.hooks";
-import { movementLabels } from "../inventory-calc";
+import { movementTitle } from "../inventory-calc";
 import type { TInventoryProduct, TInventoryRow, TStockLocation } from "../inventory.types";
 import { useInventoryProduct, useStockMovements } from "../services/inventory.service.hooks";
 
@@ -64,7 +66,9 @@ export function ShelfArt({
         )}
       >
         <span className="font-semibold">{label}</span>
-        <span>{formatCount(count)} pieces</span>
+        <span>
+          {formatCount(count)} {count === 1 ? "piece" : "pieces"}
+        </span>
       </div>
     </div>
   );
@@ -73,10 +77,13 @@ export function StockBanner({
   name,
   warehouses,
   compact = false,
+  showsFigures = false,
 }: {
   name: string;
   warehouses: TWarehouseStock[];
   compact?: boolean;
+  // Held, waiting and quarantine beside the big number, on the product's own page (12.2).
+  showsFigures?: boolean;
 }) {
   const f = stockFigures(warehouses);
   const locations = warehouses.flatMap((w) => w.locations);
@@ -91,6 +98,22 @@ export function StockBanner({
             <span className="text-body-sm">of {formatCount(f.onHand)} pieces</span>
           </p>
         </div>
+        {showsFigures ? (
+          <dl className="flex flex-wrap gap-x-8 gap-y-3 sm:ml-auto">
+            {[
+              ["Held for orders", f.reserved],
+              ["Waiting for a shelf", f.waiting],
+              ["Quarantine", f.quarantined],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <dt className="text-caption-sm">{label}</dt>
+                <dd className="text-display-md">
+                  {typeof value === "number" ? formatCount(value) : "Not available"}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
         <div className={cn("grid min-w-0 grid-cols-1 gap-2", !compact && "sm:grid-cols-2")}>
           {shown.map((l) => (
             <ShelfArt
@@ -214,7 +237,7 @@ export function StockOverview({
       {!compact ? (
         <div className="flex items-center gap-3 p-5">
           <ProductTile name={row.product.name} className="size-12" />
-          <div>
+          <div className="min-w-0 flex-1">
             <h2 className="text-display-sm">{row.product.name}</h2>
             <p className="text-body-sm text-muted">
               {[
@@ -226,39 +249,27 @@ export function StockOverview({
                 .join(", ")}
             </p>
           </div>
+          <div className="flex flex-wrap justify-end gap-2">
+            {row.available <= 0 ? <StatusPill tone="waiting">None left</StatusPill> : null}
+            {row.isLow && row.available > 0 ? <StatusPill tone="waiting">Low</StatusPill> : null}
+            {row.isExpiringSoon && row.nextExpiryDate ? (
+              <StatusPill tone="waiting">Expires {formatDayMonth(row.nextExpiryDate)}</StatusPill>
+            ) : null}
+          </div>
         </div>
       ) : null}
       <StockBanner name={row.product.name} warehouses={warehouses} compact={compact} />
       <StockFigures warehouses={warehouses} />
-      <div className="px-5">
-        {warehouses
-          .flatMap((w) => w.locations)
-          .map((l) => (
-            <div
-              key={l.stockBalanceId}
-              className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline-soft py-3 text-body-sm"
-            >
-              <div>
-                <p className="font-semibold">{shelfName(l)}</p>
-                <p className="text-caption-sm text-muted">
-                  {l.batch?.batchNumber ?? "No batch"}
-                  {l.batch?.expiryDate ? `, expires ${formatDate(l.batch.expiryDate)}` : ""}
-                </p>
-              </div>
-              <div className="text-right">
-                <p className="font-semibold">{formatCount(l.onHand)} on hand</p>
-                <p className="text-caption-sm text-muted">
-                  {l.shelf.type === "SHELF"
-                    ? `${formatCount(l.reserved)} held`
-                    : "Not on a sellable shelf"}
-                </p>
-              </div>
-            </div>
-          ))}
-        {!warehouses.some((w) => w.locations.length) ? (
-          <p className="py-3 text-body-sm text-muted">Shelf details unavailable.</p>
-        ) : null}
-      </div>
+      {warehouses.some((w) => w.locations.length) ? (
+        <DataTable
+          caption="Where it sits"
+          rows={warehouses.flatMap((w) => w.locations)}
+          columns={shelfColumns}
+          getKey={(location) => location.stockBalanceId}
+        />
+      ) : (
+        <p className="px-5 py-3 text-body-sm text-muted">Shelf details unavailable.</p>
+      )}
       {!compact ? (
         <div className="mt-auto p-5">
           <h3 className="mb-2 text-body-sm text-muted">Last changes</h3>
@@ -272,9 +283,7 @@ export function StockOverview({
                 key={m.id}
                 className="flex flex-wrap justify-between gap-2 border-t border-hairline-soft py-2 text-body-sm"
               >
-                <span>
-                  {movementLabels[m.movementType]} {m.referenceNumber ?? m.shelf.code}
-                </span>
+                <span>{movementTitle(m)}</span>
                 <span className="text-muted">
                   {formatMoment(m.createdAt)}, {m.createdBy?.name ?? "Unknown"}
                 </span>
@@ -311,3 +320,26 @@ export function StockOverview({
     </div>
   );
 }
+
+const shelfColumns: TColumn<TStockLocation>[] = [
+  { key: "where", header: "Where it sits", phone: "title", cell: (l) => shelfName(l) },
+  { key: "batch", header: "Batch", cell: (l) => l.batch?.batchNumber ?? "No batch" },
+  {
+    key: "expires",
+    header: "Expires",
+    cell: (l) => (l.batch?.expiryDate ? formatDate(l.batch.expiryDate) : "Not tracked"),
+  },
+  { key: "onHand", header: "On hand", align: "right", cell: (l) => formatCount(l.onHand) },
+  { key: "held", header: "Held", align: "right", cell: (l) => formatCount(l.reserved) },
+  {
+    key: "free",
+    header: "Free",
+    align: "right",
+    // Only pieces on a shelf can be sold.
+    cell: (l) => (
+      <span className="font-semibold">
+        {formatCount(l.shelf.type === "SHELF" ? l.onHand - l.reserved : 0)}
+      </span>
+    ),
+  },
+];

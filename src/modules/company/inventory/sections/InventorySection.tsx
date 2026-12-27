@@ -8,6 +8,7 @@ import { ErrorState } from "@/components/ErrorState";
 import { InfiniteScrollFooter } from "@/components/InfiniteScrollFooter";
 import { PageHeader } from "@/components/PageHeader";
 import { Panel } from "@/components/Panel";
+import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { Drawer } from "@/components/reusable-components/overlays/drawer/Drawer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -23,6 +24,8 @@ import { useInventory } from "../services/inventory.service.hooks";
 import { InventoryTable, inventoryRowKey } from "./InventoryTable";
 import { StockOverview } from "./StockOverview";
 
+const isLow = (row: TInventoryRow) => row.isLow || row.available <= 0;
+
 export function InventorySection({ companySlug }: { companySlug: string }) {
   const params = useSearchParams();
   const warehouses = useWarehouses();
@@ -30,19 +33,18 @@ export function InventorySection({ companySlug }: { companySlug: string }) {
   const warehouseId = params.get("warehouse") ?? "all";
   const attention = params.get("attention") === "1";
   const filter = params.get("show") ?? "all";
-  const inventory = useInventory({
-    query: useDeferredValue(query),
-    warehouseId,
-    attention: attention || filter !== "all",
-  });
+  const search = useDeferredValue(query);
+  const everything = useInventory({ query: search, warehouseId, attention: false });
+  // Low, expiring and empty lines, also what the chips count.
+  const flagged = useInventory({ query: search, warehouseId, attention: true });
+  const inventory = attention || filter !== "all" ? flagged : everything;
   const allRows = inventory.data?.pages.flatMap((p) => p.data) ?? [];
   const rows = allRows.filter((row) =>
-    filter === "low"
-      ? row.isLow || row.available <= 0
-      : filter === "expiry"
-        ? row.isExpiringSoon
-        : true,
+    filter === "low" ? isLow(row) : filter === "expiry" ? row.isExpiringSoon : true,
   );
+  // A count is shown only when every flagged line is loaded.
+  const flaggedRows =
+    flagged.data && !flagged.hasNextPage ? flagged.data.pages.flatMap((p) => p.data) : undefined;
   const total = inventory.data?.pages[0]?.meta?.total ?? 0;
   const [selected, setSelected] = useState<string>();
   const [drawer, setDrawer] = useState<TInventoryRow>();
@@ -80,9 +82,13 @@ export function InventorySection({ companySlug }: { companySlug: string }) {
           />
           <div className="flex flex-wrap gap-2">
             {[
-              { value: "all", label: "All" },
-              { value: "low", label: "Low" },
-              { value: "expiry", label: "Expires soon" },
+              { value: "all", label: "All", count: everything.data?.pages[0]?.meta?.total },
+              { value: "low", label: "Low", count: flaggedRows?.filter(isLow).length },
+              {
+                value: "expiry",
+                label: "Expires soon",
+                count: flaggedRows?.filter((row) => row.isExpiringSoon).length,
+              },
             ].map((item) => (
               <button
                 type="button"
@@ -95,6 +101,9 @@ export function InventorySection({ companySlug }: { companySlug: string }) {
                 onClick={() => setUrlParam("show", item.value, "all")}
               >
                 {item.label}
+                <ShowIf condition={item.count !== undefined}>
+                  <span className="ml-1 font-normal">{item.count}</span>
+                </ShowIf>
               </button>
             ))}
           </div>

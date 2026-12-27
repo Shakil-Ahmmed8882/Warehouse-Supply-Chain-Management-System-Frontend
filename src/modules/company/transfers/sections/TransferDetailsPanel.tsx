@@ -25,7 +25,7 @@ export function TransferDetailsPanel({
   const done = isDone(transfer);
   return (
     <section
-      className="flex flex-col gap-4 rounded-md p-3 shadow-card"
+      className="@container flex flex-col gap-4 rounded-md p-3 shadow-card"
       aria-label={`Transfer ${transfer.transferNumber}`}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -56,7 +56,7 @@ export function TransferDetailsPanel({
           <span>{transfer.toWarehouse.name}</span>
         </div>
       </div>
-      <ul className="grid gap-2 sm:grid-cols-2">
+      <ul className="grid gap-2 @sm:grid-cols-2">
         {transfer.items.map((item) => (
           <li key={item.id} className="flex items-center gap-2 rounded-md p-2 shadow-card">
             <ProductTile name={item.product.name} className="size-10" />
