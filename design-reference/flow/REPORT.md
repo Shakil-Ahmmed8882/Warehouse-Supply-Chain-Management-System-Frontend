@@ -47,3 +47,9 @@ Group A partial checkpoint: first six screens built, three portal screens remain
 | 18.4 Supplier accept or decline | built | PortalOrderDetailsHomeLayout, AnswerOrder, PortalAnswerModal, OrderSteps; two wide question windows reused across home/list/detail, shared success/error, date options and calendar, reason choices and accepted/declined page states with scaled pack art | Browser unavailable, no screenshot; actual mutations and error responses not exercised. |
 
 Group A complete as built, not visually verified. Final group checks: `npx tsc --noEmit`, `npx eslint` on changed files and `node design-reference/check-rules.mjs` passed. `NEXT_PUBLIC_API_MOCKS=on npm run build` passed (72 pages). No production data used. Group commits remain local; GitHub push permission unavailable.
+
+## B. Sell and deliver (in progress)
+
+| Screen | State | Files / checks | What remains |
+|---|---|---|---|
+| 13.1 Sales orders list | built | SalesOrdersHomeLayout, OrdersSection, OrderList; three shop cards per desktop row, seven-stage progress and actual pieces, date/payment status, shared surface and pager, card skeletons; type check, lint, rules passed | Backend-required section 23 changes and tests **blocked**: backend branch cannot be accessed. Product details unavailable from list contract, so shop window remains empty rather than inventing products. No browser/screenshot. |

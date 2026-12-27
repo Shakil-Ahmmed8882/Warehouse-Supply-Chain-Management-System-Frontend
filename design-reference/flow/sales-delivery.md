@@ -3,7 +3,7 @@
 `[ ]` waiting for the owner's pick. `[x]` picked and logged (spec written, LOG.md updated). The long run builds
 `[x]` rows whose state is not "done". Run prompt: `receive-and-shelve.md`.
 
-- [x] 1. Sales orders list (13.1) · state: locked (B) · spec: sections/23-so-list.md
+- [x] 1. Sales orders list (13.1) · state: built · spec: sections/23-so-list.md
 - [x] 2. New sales order (13.2) · state: locked (start B, filled A) · spec: sections/24-so-new.md
 - [x] 3. Order waiting for a yes (13.3) · state: locked (A) · spec: sections/25-so-confirm.md
 - [x] 4. Confirm and reserve stock (13.4) · state: locked (joined) · spec: sections/25-so-confirm.md
