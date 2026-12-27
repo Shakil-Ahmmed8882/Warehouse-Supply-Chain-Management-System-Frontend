@@ -24,7 +24,7 @@ Group checks: `npx next typegen`, `npx tsc --noEmit`, `npx eslint src/modules/co
 | Screen | State | Files / checks | What remains |
 |---|---|---|---|
 | Sidebar (1.1) | built | workspace-nav.ts; added the missing Buying and Stock links in the locked order; existing role restrictions retained, new entries follow page rules | Desktop and phone browser verification; no screenshot |
-| 1.2 Data table | built | ui/table.tsx; white rounded surface and light header/row lines; existing StatusPill chips and semantic table controls remain | Desktop and phone browser verification; no screenshot |
+| 1.2 Data table | built | ui/table.tsx; white rounded surface and light header/row lines; existing StatusPill chips and semantic table controls remain; FilterChips, UnderlineTabs and DataTable selection now use soft pink | Desktop and phone browser verification; no screenshot |
 | 1.3 Form | built | MultipageModal.tsx; removed internal scroll box, placed scrolling on full-viewport overlay, aligned actions right; shared Drawer and Dialog remain | Desktop and phone browser verification; no screenshot |
 | 1.4 Empty, loading, error and not allowed | built | EmptyState.tsx shared StateFrame, reused by ErrorState and AccessDenied; centred white surfaces with soft pink state mark; existing shape-matched skeletons retained | Desktop and phone browser verification; no screenshot |
 
