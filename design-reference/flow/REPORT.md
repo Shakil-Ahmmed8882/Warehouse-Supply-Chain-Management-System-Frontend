@@ -17,4 +17,4 @@ The seven screens were present in the starting branch. Reviewed their specs, loc
 Backend: direct clone requested credentials; connected GitHub returned 404 for the specified backend branch's AGENTS.md. Backend-required changes remain pending until their specifications are reached.
 
 
-Group checks: `npx next typegen`, `npx tsc --noEmit`, `npx eslint src/modules/company/receiving/sections/ArrivalDetail.tsx`, and `node design-reference/check-rules.mjs` on receiving and receipt sections passed. Production build is running in the cloud; result will be recorded when it returns.
+Group checks: `npx next typegen`, `npx tsc --noEmit`, `npx eslint src/modules/company/receiving/sections/ArrivalDetail.tsx`, and `node design-reference/check-rules.mjs` on receiving and receipt sections passed. Production build passed (72 generated pages). Direct Git push requires credentials; connected GitHub tree and contents writes both failed HTTP 403. The group is committed locally only.
