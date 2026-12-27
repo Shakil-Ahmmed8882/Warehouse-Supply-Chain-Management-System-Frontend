@@ -50,8 +50,10 @@ export function Glasses(props: TGlassesProps) {
               <span className="flex h-44 w-full items-end">
                 <span
                   className={cn(
-                    "relative flex w-full overflow-hidden rounded-t-xs rounded-b-md border-2",
-                    isStart ? "border-ink" : "border-border-strong group-hover:border-muted",
+                    "relative flex w-full overflow-hidden rounded-t-xs rounded-b-md border",
+                    isStart
+                      ? "border-primary bg-primary-soft"
+                      : "border-hairline group-hover:border-primary",
                   )}
                   // The smallest glass still holds its words.
                   style={{ height: `${40 + (Number(open) / largest) * 60}%` }}

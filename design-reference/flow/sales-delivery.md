@@ -4,10 +4,10 @@
 `[x]` rows whose state is not "done". Run prompt: `receive-and-shelve.md`.
 
 - [x] 1. Sales orders list (13.1) · state: built · spec: sections/23-so-list.md
-- [x] 2. New sales order (13.2) · state: locked (start B, filled A) · spec: sections/24-so-new.md
-- [x] 3. Order waiting for a yes (13.3) · state: locked (A) · spec: sections/25-so-confirm.md
-- [x] 4. Confirm and reserve stock (13.4) · state: locked (joined) · spec: sections/25-so-confirm.md
-- [x] 5. Delivered order (13.5) · state: locked (A) · spec: sections/26-so-delivered.md
+- [x] 2. New sales order (13.2) · state: built · spec: sections/24-so-new.md
+- [x] 3. Order waiting for a yes (13.3) · state: built · spec: sections/25-so-confirm.md
+- [x] 4. Confirm and reserve stock (13.4) · state: built · spec: sections/25-so-confirm.md
+- [x] 5. Delivered order (13.5) · state: built · spec: sections/26-so-delivered.md
 - [x] 6. Scan (15.1) · state: locked (A; camera-off joined frame shown) · spec: sections/30-scan.md
 - [x] 7. Orders to pick (15.2) · state: locked (B) · spec: sections/31-pick-list.md
 - [x] 8. Pick an order (15.3) · state: locked (joined) · spec: sections/34-pick-walk.md

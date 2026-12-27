@@ -53,3 +53,10 @@ Group A complete as built, not visually verified. Final group checks: `npx tsc -
 | Screen | State | Files / checks | What remains |
 |---|---|---|---|
 | 13.1 Sales orders list | built | SalesOrdersHomeLayout, OrdersSection, OrderList; three shop cards per desktop row, seven-stage progress and actual pieces, date/payment status, shared surface and pager, card skeletons; type check, lint, rules passed | Backend-required section 23 changes and tests **blocked**: backend branch cannot be accessed. Product details unavailable from list contract, so shop window remains empty rather than inventing products. No browser/screenshot. |
+
+| 13.2 New sales order | built | OrderPad, ProductGrid, ShopDrawer, OrderLines, NumberPad; shop picker and basket, quantity/packs, manager price edit, existing submission and credit | No browser/screenshot; shop listing does not include ordered products, so shop windows have no invented goods. |
+| 13.3 Order waiting for a yes | built | SalesOrderSummary, PendingOrder, SalesOrderDetailsHomeLayout; seven steps, pink banner, products/details/history and decision panel | No browser/screenshot; mutation not exercised. |
+| 13.4 Confirm and reserve stock | built | ConfirmOrder, CancelOrderModal; fixed question and result modal, stock/credit validation, actual reservations from response | **Backend part blocked** (section 25, authoritative pre-reservation batch/shelf read and test): backend branch inaccessible. Existing inventory read provides an explicitly labelled estimate, not a reservation. No browser/screenshot. |
+| 13.5 Delivered order | built | OrderJourney, SalesOrderSummary, Glasses; paid/due banner and payment action with existing modal, history and failed delivery attempts | No browser/screenshot; real payment and delivery mutations not exercised. |
+
+Checks for screens 13.2–13.5: TypeScript, changed-file ESLint and design rules passed. The backend is still unavailable.
