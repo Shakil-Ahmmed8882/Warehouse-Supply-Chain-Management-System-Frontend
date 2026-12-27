@@ -1,26 +1,27 @@
 "use client";
 
 import { Ellipsis, X } from "lucide-react";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { Link } from "@/components/navigation/Link";
 import { CloseButton } from "@/components/reusable-components/buttons/CloseButton";
 import { fullPageVariants } from "@/components/reusable-components/motion/overlayVariants";
 import { PanelOverlay } from "@/components/reusable-components/overlays/PanelOverlay";
 import { cn } from "@/lib/cn";
-import { CompanyList } from "./CompanyList";
-import type { TNavArea, TPhoneItem } from "./workspace-nav";
-import { useWorkspaceSession } from "./WorkspaceSessionProvider";
+import type { TShellArea, TShellTab } from "./nav.types";
 
 type TBottomNavProps = {
   base: string;
-  items: TPhoneItem[];
-  areas: TNavArea[];
+  items: TShellTab[];
+  areas: TShellArea[];
   activeSegment: string | null;
+  // The top of the "More" page, and what stands under its pages: companies or the log out button.
+  title: string;
+  account: ReactNode;
 };
 
 // The bottom bar of a phone or tablet, with "More" for everything else (UI-26).
 export function BottomNav(props: TBottomNavProps) {
-  const { base, items, areas, activeSegment } = props;
+  const { base, items, areas, activeSegment, title, account } = props;
   const [isMoreOpen, setMoreOpen] = useState(false);
   const isInItems = items.some((item) => item.segments.includes(activeSegment ?? ""));
 
@@ -71,6 +72,8 @@ export function BottomNav(props: TBottomNavProps) {
           base={base}
           areas={areas}
           activeSegment={activeSegment}
+          title={title}
+          account={account}
           onClose={() => setMoreOpen(false)}
         />
       </PanelOverlay>
@@ -83,19 +86,20 @@ const tabStyles =
 
 type TMorePageProps = {
   base: string;
-  areas: TNavArea[];
+  areas: TShellArea[];
   activeSegment: string | null;
+  title: string;
+  account: ReactNode;
   onClose: () => void;
 };
 
 function MorePage(props: TMorePageProps) {
-  const { base, areas, activeSegment, onClose } = props;
-  const { activeCompany } = useWorkspaceSession();
+  const { base, areas, activeSegment, title, account, onClose } = props;
 
   return (
     <>
       <header className="sticky top-0 z-10 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-hairline bg-canvas px-4">
-        <p className="truncate text-title-md">{activeCompany.name}</p>
+        <p className="truncate text-title-md">{title}</p>
         <CloseButton onClick={onClose}>
           <X aria-hidden="true" />
         </CloseButton>
@@ -125,9 +129,7 @@ function MorePage(props: TMorePageProps) {
             </ul>
           </section>
         ))}
-        <section className="rounded-md border border-hairline bg-canvas p-2">
-          <CompanyList />
-        </section>
+        <section className="rounded-md border border-hairline bg-canvas p-2">{account}</section>
       </div>
     </>
   );

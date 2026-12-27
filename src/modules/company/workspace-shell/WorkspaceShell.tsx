@@ -5,7 +5,7 @@ import { Suspense, type ReactNode } from "react";
 import { WorkspaceAssistant } from "@/modules/company/ai-assistant/AssistantDrawer";
 import { HelpDrawer } from "@/modules/company/help/sections/HelpDrawer";
 import { useSetupProgress } from "@/modules/company/onboarding/services/setup-progress.service.hooks";
-import { BottomNav } from "./BottomNav";
+import { BottomNav } from "@/modules/shared/app-shell/BottomNav";
 import { Greeting, NewOrderButton } from "./DashboardBar";
 import { ChevronsUpDown } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -76,7 +76,7 @@ function CompanyName() {
 function Navigation() {
   const { companySlug } = useParams<{ companySlug: string }>();
   const pathname = usePathname();
-  const { role } = useWorkspaceSession();
+  const { role, activeCompany } = useWorkspaceSession();
   const setup = useSetupProgress();
 
   const base = `/workspace/${companySlug}`;
@@ -98,6 +98,8 @@ function Navigation() {
           items={getPhoneItems(role, areas)}
           areas={areas}
           activeSegment={activeSegment}
+          title={activeCompany.name}
+          account={<CompanyList />}
         />
       )}
     </>
