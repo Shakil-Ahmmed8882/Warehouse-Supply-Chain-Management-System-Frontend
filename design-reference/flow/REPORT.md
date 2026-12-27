@@ -29,3 +29,11 @@ Group checks: `npx next typegen`, `npx tsc --noEmit`, `npx eslint src/modules/co
 | 1.4 Empty, loading, error and not allowed | built | EmptyState.tsx shared StateFrame, reused by ErrorState and AccessDenied; centred white surfaces with soft pink state mark; existing shape-matched skeletons retained | Desktop and phone browser verification; no screenshot |
 
 Group checks: type check, changed-file ESLint, and design rules passed. Production build passed (72 generated pages). Push remains unavailable because the connected GitHub integration cannot write this repository.
+
+## A. Purchase order and supplier answer (in progress)
+
+| Screen | State | Files / checks | What remains |
+|---|---|---|---|
+| 10.1 Purchase orders list | built | OrderBoard, OrderList, PurchaseOrdersHomeLayout, OrderDecisionModal, DataTable; road and status tracks, list tabs, actual counts, waiting row actions with existing approval permissions; type check, lint, rules passed | No browser or screenshot. The existing list contract has only lineCount, no product names or pack details; no backend change permitted here. |
+| 10.2 New purchase order | built | OrderForm, ProductShelf, OrderBasket, SupplierDrawer; shelf, pink basket banner, soft selected supplier, start picker, original save and carton and price controls; type check, lint, rules passed | No browser or screenshot. Start banner currently has truck only, not the full empty rack drawing. |
+| 10.3 Send a draft for approval | built | DraftView, SendOrderModal, PurchaseOrderDetailsHomeLayout; draft banner, right Ready to send panel, permission note, supplier portal/contact distinction, persistent result modal; type check, lint, rules passed | No browser or screenshot. Contact person not present in order detail contract, shows supplier phone if present. Result flow not exercised. |

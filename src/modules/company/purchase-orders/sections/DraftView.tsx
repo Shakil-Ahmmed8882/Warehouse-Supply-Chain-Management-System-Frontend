@@ -2,12 +2,15 @@
 
 import { Ellipsis, Pencil, Send, Trash2 } from "lucide-react";
 import { useState } from "react";
+import { Avatar } from "@/components/Avatar";
+import { formatMoney } from "@/lib/money";
+import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
+import { canApproveOrder } from "../purchase-order-status";
 import { Link } from "@/components/navigation/Link";
 import { PageHeader } from "@/components/PageHeader";
 import { Panel } from "@/components/Panel";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { StatusPill } from "@/components/status/StatusPill";
-import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,18 +22,25 @@ import type { TPurchaseOrderDetail } from "../purchase-orders.types";
 import { CancelOrderModal } from "./CancelOrderModal";
 import { OrderFacts, OrderHistory } from "./OrderFacts";
 import { OrderLines } from "./OrderLines";
-import { SendOrderModal } from "./SendOrderModal";
+import { OrderDecisionBanner } from "./OrderDecisionModal";
 
 type TDraftViewProps = {
   order: TPurchaseOrderDetail;
   base: string;
   // The new order page asks to send right after saving.
-  startsSending: boolean;
+  onSend: () => void;
 };
 
 export function DraftView(props: TDraftViewProps) {
-  const { order, base, startsSending } = props;
-  const [isSending, setSending] = useState(startsSending);
+  const { order, base, onSend } = props;
+  const { role, membership, userName } = useWorkspaceSession();
+  const { canApprovePo, approvalLimitAmount } = membership.permissions;
+  const approves = canApproveOrder({
+    role,
+    canApprovePo,
+    approvalLimit: approvalLimitAmount,
+    total: order.totalAmount,
+  });
   const [isCancelling, setCancelling] = useState(false);
   const listHref = `${base}/purchase-orders`;
 
@@ -42,15 +52,11 @@ export function DraftView(props: TDraftViewProps) {
         badge={<StatusPill tone="neutral">Draft</StatusPill>}
         actions={
           <>
-            <Button asChild variant="secondary">
+            <BaseButton asChild variant="secondary">
               <Link href={`${listHref}/new?orderId=${order.id}`}>
                 <Pencil aria-hidden="true" />
                 Edit
               </Link>
-            </Button>
-            <BaseButton className="hidden md:inline-flex" onClick={() => setSending(true)}>
-              <Send aria-hidden="true" />
-              Send for approval
             </BaseButton>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -69,21 +75,49 @@ export function DraftView(props: TDraftViewProps) {
         }
       />
       <div className="grid items-start gap-5 lg:grid-cols-3">
-        <div className="min-w-0 lg:col-span-2">
+        <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">
+          <OrderDecisionBanner order={order} label="Your draft order" />
           <OrderLines order={order} />
-        </div>
-        <div className="flex flex-col gap-5">
           <OrderFacts order={order} base={base} />
+        </div>
+        <div className="flex flex-col gap-4 max-lg:row-start-1">
+          <Panel className="flex flex-col gap-4 p-6">
+            <h2 className="text-title-md">Ready to send?</h2>
+            <div className="flex items-center gap-3">
+              <Avatar
+                name={approves ? userName : "Owner"}
+                className="bg-success-soft text-success"
+              />
+              <div>
+                <p className="font-semibold">{approves ? "You approve it" : "The owner decides"}</p>
+                <p className="text-body-sm text-muted">
+                  {approvalLimitAmount && canApprovePo && role === "manager"
+                    ? `${approves ? "Within" : "Above"} your limit of ${formatMoney(approvalLimitAmount)}`
+                    : approves
+                      ? "You may approve this order"
+                      : "Send it for approval"}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-3">
+              <Avatar name={order.supplier.name} className="bg-primary-soft text-primary-text" />
+              <div>
+                <p className="font-semibold">{order.supplier.name}</p>
+                <p className="text-body-sm text-muted">
+                  {order.supplier.usesPortal === true
+                    ? "They see it in their portal"
+                    : `Call ${order.supplier.phone ?? order.supplier.name} after approval`}
+                </p>
+              </div>
+            </div>
+            <BaseButton className="self-end" onClick={onSend}>
+              <Send aria-hidden="true" />
+              Send for approval
+            </BaseButton>
+          </Panel>
           <OrderHistory steps={historyOf(order)} />
         </div>
       </div>
-      <Panel className="sticky bottom-16 z-10 flex p-3 shadow-float md:hidden">
-        <BaseButton className="flex-1" onClick={() => setSending(true)}>
-          <Send aria-hidden="true" />
-          Send for approval
-        </BaseButton>
-      </Panel>
-      <SendOrderModal order={order} isOpen={isSending} onClose={() => setSending(false)} />
       <CancelOrderModal order={order} isOpen={isCancelling} onClose={() => setCancelling(false)} />
     </>
   );

@@ -28,6 +28,7 @@ type TDataTableProps<TRow> = {
   rowLabel?: (row: TRow) => string;
   // The row whose drawer is open stays marked.
   activeKey?: string | null;
+  rowClassName?: (row: TRow) => string | undefined;
   caption: string;
 };
 
@@ -78,6 +79,7 @@ function Table<TRow>(props: TDataTableProps<TRow>) {
                   "border-b border-hairline-soft last:border-b-0",
                   open.isClickable && "cursor-pointer hover:bg-surface-soft",
                   activeKey === key && "bg-primary-soft",
+                  props.rowClassName?.(row),
                 )}
               >
                 {columns.map((column, index) => (
@@ -127,6 +129,7 @@ function Cards<TRow>(props: TDataTableProps<TRow>) {
               "flex flex-col gap-2 border-b border-hairline-soft px-4 py-4 tabular-nums last:border-b-0",
               open.isClickable && "cursor-pointer active:bg-surface-soft",
               activeKey === key && "bg-primary-soft",
+              props.rowClassName?.(row),
             )}
           >
             <div className="flex items-start justify-between gap-3">

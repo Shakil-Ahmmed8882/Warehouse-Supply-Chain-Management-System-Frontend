@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { Suspense, use } from "react";
+import { Suspense, use, useState } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { ErrorState } from "@/components/ErrorState";
 import { NotFoundState } from "@/components/NotFoundState";
@@ -11,6 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/apiError";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { DecisionView } from "./sections/DecisionView";
+import { SendOrderModal } from "./sections/SendOrderModal";
 import { DraftView } from "./sections/DraftView";
 import { FollowView } from "./sections/FollowView";
 import { NextWaiting } from "./sections/NextWaiting";
@@ -38,6 +39,7 @@ function DetailsContent(props: TPurchaseOrderDetailsHomeLayoutProps) {
   const { companySlug, purchaseOrderId } = use(params);
   const { role } = useWorkspaceSession();
   const searchParams = useSearchParams();
+  const [isSending, setSending] = useState(searchParams.has("send"));
   const order = usePurchaseOrder(purchaseOrderId, role !== "staff");
   const base = `/workspace/${companySlug}`;
   const listHref = `${base}/purchase-orders`;
@@ -70,16 +72,12 @@ function DetailsContent(props: TPurchaseOrderDetailsHomeLayoutProps) {
 
   return (
     <>
+      {isSending ? <SendOrderModal order={data} isOpen onClose={() => setSending(false)} /> : null}
       <ShowIf condition={searchParams.has("decided")}>
         <NextWaiting base={base} decidedId={data.id} />
       </ShowIf>
       {data.status === "DRAFT" ? (
-        <DraftView
-          key={data.id}
-          order={data}
-          base={base}
-          startsSending={searchParams.has("send")}
-        />
+        <DraftView key={data.id} order={data} base={base} onSend={() => setSending(true)} />
       ) : data.status === "WAITING_FOR_APPROVAL" ? (
         <DecisionView key={data.id} order={data} base={base} />
       ) : (
