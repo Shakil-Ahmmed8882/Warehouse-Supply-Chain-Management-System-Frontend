@@ -29,7 +29,7 @@ export function PlatformTopNav(props: TPlatformTopNavProps) {
             aria-current={active ? "page" : undefined}
             className={cn(
               "flex min-h-10 items-center rounded-sm px-3 text-body-sm font-medium",
-              active ? "bg-ink text-canvas" : "text-body hover:bg-surface-soft",
+              active ? "bg-primary-soft text-primary-text" : "text-body hover:bg-surface-soft",
             )}
           >
             {item.label}

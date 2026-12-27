@@ -8,22 +8,14 @@ import { Panel } from "@/components/Panel";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isMissingRoute } from "@/lib/apiError";
 import { PlansSection } from "./sections/PlansSection";
-import { usePlatformPlans, usePlatformSettings } from "./services/plans.service.hooks";
+import { usePlatformPlans } from "./services/plans.service.hooks";
 
 export function PlansHomeLayout() {
-  const plansQuery = usePlatformPlans();
-  const settingsQuery = usePlatformSettings();
-  const error = plansQuery.error ?? settingsQuery.error;
-  const plans = plansQuery.data;
-  const settings = settingsQuery.data;
-
+  const plans = usePlatformPlans();
   return (
-    <div className="flex flex-col gap-8">
-      <PageHeader
-        title="Plans"
-        description="The prices and limits every company sees on the landing page and in its settings."
-      />
-      {isMissingRoute(error) ? (
+    <div className="flex flex-col gap-5">
+      <PageHeader title="Plans" description="Compare prices and limits side by side." />
+      {isMissingRoute(plans.error) ? (
         <Panel>
           <EmptyState
             icon={Clock}
@@ -31,21 +23,12 @@ export function PlansHomeLayout() {
             description="Prices and limits will show here once the server supports them."
           />
         </Panel>
-      ) : error ? (
-        <ErrorState
-          message={error.message}
-          onRetry={() => {
-            void plansQuery.refetch();
-            void settingsQuery.refetch();
-          }}
-        />
-      ) : !plans || !settings ? (
-        <div className="flex flex-col gap-4" aria-hidden="true">
-          <Skeleton className="h-60 w-full" />
-          <Skeleton className="h-48 w-full" />
-        </div>
+      ) : plans.isError ? (
+        <ErrorState error={plans.error} onRetry={() => plans.refetch()} />
+      ) : !plans.data ? (
+        <Skeleton className="h-96" />
       ) : (
-        <PlansSection plans={plans} settings={settings} />
+        <PlansSection plans={plans.data} />
       )}
     </div>
   );

@@ -1,208 +1,189 @@
 "use client";
 
-import { Check } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Panel } from "@/components/Panel";
+import { Avatar } from "@/components/Avatar";
+import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { formatMoney } from "@/lib/money";
-import type { TPlatformPlan, TPlatformSettings } from "../plans.types";
-import { useUpdatePlan, useUpdatePlatformSettings } from "../services/plans.service.hooks";
-import { LimitsDialog, type TLimitField, type TLimitValues } from "./LimitsDialog";
+import { useCompanies } from "../../companies/services/companies.service.hooks";
+import { usePlatformDashboard } from "../../dashboard/services/platform-dashboard.service.hooks";
+import type { TPlatformPlan } from "../plans.types";
+import { useUpdatePlan } from "../services/plans.service.hooks";
 
-type TPlansSectionProps = {
-  plans: TPlatformPlan[];
-  settings: TPlatformSettings;
-};
-
-type TEditing = { kind: "plan"; id: string } | { kind: "ai" } | { kind: "trial" } | null;
-
-const planFields: TLimitField[] = [
-  { name: "price", label: "Price per month (BDT)", min: 0 },
-  { name: "warehouses", label: "Warehouses", min: 1 },
-  { name: "users", label: "Users", min: 1 },
-];
-
-const aiFields: TLimitField[] = [
-  { name: "questions", label: "Typed questions per company per day", min: 1 },
-];
-
-const trialFields: TLimitField[] = [{ name: "days", label: "Trial length in days", min: 1 }];
+type TDraft = { plan: TPlatformPlan; monthlyPrice: string; warehouses: string; users: string };
+type TPlansSectionProps = { plans: TPlatformPlan[] };
 
 export function PlansSection(props: TPlansSectionProps) {
-  const { plans, settings } = props;
-  const [editing, setEditing] = useState<TEditing>(null);
-  const updatePlan = useUpdatePlan();
-  const updateSettings = useUpdatePlatformSettings();
-
-  const editedPlan =
-    editing?.kind === "plan" ? plans.find((plan) => plan.id === editing.id) : undefined;
-
-  const done = (message: string) => {
-    setEditing(null);
-    toast.success(message);
-  };
-
-  const handleSavePlan = (values: TLimitValues) => {
-    if (!editedPlan) return;
-    updatePlan.mutate(
+  const { plans } = props;
+  const [draft, setDraft] = useState<TDraft | null>(null);
+  const update = useUpdatePlan();
+  const dashboard = usePlatformDashboard();
+  const companies = useCompanies({ q: "", status: "all", plan: "all" });
+  const rows = companies.data?.pages.flatMap((page) => page.data) ?? [];
+  const [error, setError] = useState("");
+  const planCount = (plan: TPlatformPlan) =>
+    plan.companyCount ??
+    (plan.code === "STARTER"
+      ? dashboard.data?.plansInUse.starter
+      : plan.code === "BUSINESS"
+        ? dashboard.data?.plansInUse.business
+        : undefined);
+  function save() {
+    if (!draft) return;
+    const price = Number(draft.monthlyPrice);
+    const maxWarehouses = Number(draft.warehouses);
+    const maxUsers = Number(draft.users);
+    if (
+      !draft.monthlyPrice.trim() ||
+      !Number.isFinite(price) ||
+      price < 0 ||
+      !Number.isInteger(maxWarehouses) ||
+      maxWarehouses < 1 ||
+      !Number.isInteger(maxUsers) ||
+      maxUsers < 1
+    ) {
+      setError("Enter a valid price and whole limits of at least one.");
+      return;
+    }
+    setError("");
+    update.mutate(
+      { id: draft.plan.id, change: { monthlyPrice: price.toFixed(2), maxWarehouses, maxUsers } },
       {
-        id: editedPlan.id,
-        change: {
-          monthlyPrice: `${values.price}.00`,
-          maxWarehouses: values.warehouses,
-          maxUsers: values.users,
+        onSuccess: () => {
+          toast.success(`${draft.plan.name} plan saved`);
+          setDraft(null);
         },
-      },
-      {
-        onSuccess: () => done(`${editedPlan.name} plan saved`),
-        onError: (e) => toast.error(e.message),
+        onError: (failure) => setError(failure.message),
       },
     );
-  };
-
-  const handleSaveAi = (values: TLimitValues) =>
-    updateSettings.mutate(
-      { aiDailyTypedLimit: values.questions },
-      { onSuccess: () => done("AI limit saved"), onError: (e) => toast.error(e.message) },
-    );
-
-  const handleSaveTrial = (values: TLimitValues) =>
-    updateSettings.mutate(
-      { trialDays: values.days },
-      { onSuccess: () => done("Trial length saved"), onError: (e) => toast.error(e.message) },
-    );
-
+  }
   return (
-    <div className="flex flex-col gap-8">
-      <ul className="grid gap-4 lg:grid-cols-2">
+    <Panel className="flex flex-col gap-5 p-5 sm:p-6">
+      <div className="grid gap-5 md:grid-cols-2">
         {plans
           .filter((plan) => plan.isActive)
-          .map((plan) => (
-            <li key={plan.id}>
-              <PlanCard plan={plan} onEdit={() => setEditing({ kind: "plan", id: plan.id })} />
-            </li>
-          ))}
-      </ul>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-display-sm">Other limits</CardTitle>
-          <CardDescription>Payment runs in test mode, so no real money is charged.</CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-col divide-y divide-hairline-soft pt-4">
-          <div className="flex items-center justify-between gap-4 py-4">
-            <div className="flex flex-col">
-              <span className="text-title-sm">Free trial</span>
-              <span className="text-body-sm text-muted">
-                {settings.trialDays} days, starts when the company registers
-              </span>
-            </div>
-            <Button variant="secondary" size="sm" onClick={() => setEditing({ kind: "trial" })}>
-              Edit
-            </Button>
+          .map((plan) => {
+            const active = draft?.plan.id === plan.id;
+            const count = planCount(plan);
+            const users = rows.filter((company) => company.plan?.id === plan.id);
+            return (
+              <section key={plan.id} className="flex flex-col gap-4 rounded-md p-5 shadow-card">
+                <header className="flex flex-wrap items-center justify-between gap-3">
+                  <h2 className="text-display-lg font-semibold">{plan.name}</h2>
+                  {active ? (
+                    <span className="rounded-full bg-primary-soft px-3 py-2 text-body-sm text-primary-text">
+                      You are changing this
+                    </span>
+                  ) : (
+                    <BaseButton
+                      variant="secondary"
+                      size="sm"
+                      disabled={draft !== null}
+                      onClick={() => {
+                        setError("");
+                        setDraft({
+                          plan,
+                          monthlyPrice: plan.monthlyPrice,
+                          warehouses: String(plan.maxWarehouses),
+                          users: String(plan.maxUsers),
+                        });
+                      }}
+                    >
+                      Change
+                    </BaseButton>
+                  )}
+                </header>
+                <div className="flex flex-col gap-2 border-b border-hairline-soft pb-4">
+                  <Label htmlFor={`price-${plan.id}`}>Price each month (BDT)</Label>
+                  {active && draft ? (
+                    <Input
+                      id={`price-${plan.id}`}
+                      type="number"
+                      min={0}
+                      value={draft.monthlyPrice}
+                      onChange={(event) => setDraft({ ...draft, monthlyPrice: event.target.value })}
+                    />
+                  ) : (
+                    <p className="text-display-sm tabular-nums">{formatMoney(plan.monthlyPrice)}</p>
+                  )}
+                </div>
+                <div className="flex flex-col gap-2 border-b border-hairline-soft pb-4">
+                  <Label htmlFor={`warehouse-${plan.id}`}>Warehouses</Label>
+                  {active && draft ? (
+                    <Input
+                      id={`warehouse-${plan.id}`}
+                      type="number"
+                      min={1}
+                      value={draft.warehouses}
+                      onChange={(event) => setDraft({ ...draft, warehouses: event.target.value })}
+                    />
+                  ) : (
+                    <p className="text-title-md">{plan.maxWarehouses}</p>
+                  )}
+                </div>
+                <div className="flex flex-col gap-2 border-b border-hairline-soft pb-4">
+                  <Label htmlFor={`people-${plan.id}`}>People</Label>
+                  {active && draft ? (
+                    <Input
+                      id={`people-${plan.id}`}
+                      type="number"
+                      min={1}
+                      value={draft.users}
+                      onChange={(event) => setDraft({ ...draft, users: event.target.value })}
+                    />
+                  ) : (
+                    <p className="text-title-md">{plan.maxUsers}</p>
+                  )}
+                  <p className="text-body-sm text-muted">Suppliers do not count as users.</p>
+                </div>
+                <div className="flex flex-col gap-2">
+                  <p className="text-body-sm text-muted">In use by</p>
+                  <p className="text-title-md">
+                    {count === undefined ? "Not available" : `${count} companies`}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {users.slice(0, 10).map((company) => (
+                      <Avatar key={company.id} name={company.name} className="size-9" />
+                    ))}
+                  </div>
+                </div>
+              </section>
+            );
+          })}
+      </div>
+      {draft ? (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-primary-soft p-4">
+          <div>
+            <p className="text-title-sm text-primary-text">You are changing {draft.plan.name}.</p>
+            <p className="text-body-sm text-muted">
+              New limits apply to every company on this plan.
+            </p>
+            {error ? (
+              <p role="alert" className="text-body-sm text-error-strong">
+                {error}
+              </p>
+            ) : null}
           </div>
-          <div className="flex items-center justify-between gap-4 py-4">
-            <div className="flex flex-col">
-              <span className="text-title-sm">AI assistant</span>
-              <span className="text-body-sm text-muted">
-                {settings.aiDailyTypedLimit} typed questions per company per day
-              </span>
-            </div>
-            <Button variant="secondary" size="sm" onClick={() => setEditing({ kind: "ai" })}>
-              Edit
-            </Button>
+          <div className="flex gap-2">
+            <BaseButton
+              variant="secondary"
+              disabled={update.isPending}
+              onClick={() => {
+                setDraft(null);
+                setError("");
+              }}
+            >
+              Cancel
+            </BaseButton>
+            <BaseButton isLoading={update.isPending} onClick={save}>
+              Save {draft.plan.name}
+            </BaseButton>
           </div>
-        </CardContent>
-      </Card>
-
-      <LimitsDialog
-        open={editedPlan !== undefined}
-        title={`Edit ${editedPlan?.name ?? ""} plan`}
-        description="New limits apply to every company on this plan."
-        fields={planFields}
-        values={
-          editedPlan
-            ? {
-                price: Number(editedPlan.monthlyPrice),
-                warehouses: editedPlan.maxWarehouses,
-                users: editedPlan.maxUsers,
-              }
-            : {}
-        }
-        isSaving={updatePlan.isPending}
-        onSave={handleSavePlan}
-        onClose={() => setEditing(null)}
-      />
-      <LimitsDialog
-        open={editing?.kind === "ai"}
-        title="Edit AI question limit"
-        description="The free AI service allows about 50 requests a day for the whole application."
-        fields={aiFields}
-        values={{ questions: settings.aiDailyTypedLimit }}
-        isSaving={updateSettings.isPending}
-        onSave={handleSaveAi}
-        onClose={() => setEditing(null)}
-      />
-      <LimitsDialog
-        open={editing?.kind === "trial"}
-        title="Edit trial length"
-        description="Applies to companies that register from now on."
-        fields={trialFields}
-        values={{ days: settings.trialDays }}
-        isSaving={updateSettings.isPending}
-        onSave={handleSaveTrial}
-        onClose={() => setEditing(null)}
-      />
-    </div>
-  );
-}
-
-type TPlanCardProps = {
-  plan: TPlatformPlan;
-  onEdit: () => void;
-};
-
-function PlanCard(props: TPlanCardProps) {
-  const { plan, onEdit } = props;
-  const companies = plan.companyCount ?? 0;
-
-  return (
-    <Card className="h-full">
-      <CardHeader>
-        <CardTitle className="text-display-sm">{plan.name}</CardTitle>
-        <p className="text-display-lg">
-          {formatMoney(plan.monthlyPrice)}{" "}
-          <span className="text-body-sm text-muted">per month</span>
-        </p>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        <ul className="flex flex-col gap-2 text-body-sm">
-          <PlanFeature>
-            {plan.maxWarehouses === 1 ? "1 warehouse" : `${plan.maxWarehouses} warehouses`}
-          </PlanFeature>
-          <PlanFeature>{plan.maxUsers} users</PlanFeature>
-          <PlanFeature>Suppliers do not count as users</PlanFeature>
-        </ul>
-        <p className="text-body-sm text-muted">
-          {companies} {companies === 1 ? "company uses" : "companies use"} this plan
-        </p>
-        <div>
-          <Button variant="secondary" size="sm" onClick={onEdit}>
-            Edit plan
-          </Button>
         </div>
-      </CardContent>
-    </Card>
-  );
-}
-
-function PlanFeature(props: { children: React.ReactNode }) {
-  const { children } = props;
-  return (
-    <li className="flex items-center gap-2">
-      <Check className="size-4 shrink-0" aria-hidden="true" />
-      {children}
-    </li>
+      ) : null}
+    </Panel>
   );
 }

@@ -1,10 +1,8 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Suspense, use } from "react";
 import { ErrorState } from "@/components/ErrorState";
-import { Link } from "@/components/navigation/Link";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/apiError";
@@ -40,19 +38,11 @@ function DetailsContent(props: TReportDetailsHomeLayoutProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3">
-        <Link
-          href="/platform/problem-reports"
-          className="flex w-fit items-center gap-1 text-body-sm text-muted hover:text-ink"
-        >
-          <ArrowLeft className="size-4" aria-hidden="true" />
-          All problem reports
-        </Link>
-        <PageHeader
-          title={report.subject}
-          description={`${report.company.name} · reported by ${report.reportedBy.name} on the page ${report.pagePath}`}
-        />
-      </div>
+      <PageHeader
+        title={report.subject}
+        description={`${report.company.name} · reported by ${report.reportedBy.name}`}
+        crumbs={[{ label: "Problem reports", href: "/platform/problem-reports" }]}
+      />
       <ReportConversation report={report} />
     </div>
   );

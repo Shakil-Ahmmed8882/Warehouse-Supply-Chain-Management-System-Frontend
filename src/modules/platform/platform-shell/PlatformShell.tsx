@@ -22,13 +22,11 @@ export function PlatformShell(props: TPlatformShellProps) {
           <Logo />
           <Badge variant="primary">Platform admin</Badge>
         </div>
-        <div className="ml-6 hidden lg:block">
+        <div className="ml-2 hidden min-w-0 flex-1 overflow-x-auto lg:block">
           <PlatformTopNav />
         </div>
       </header>
-      <main className="mx-auto w-full max-w-screen-2xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
-        {children}
-      </main>
+      <main className="mx-auto w-full max-w-page flex-1 px-4 py-6 sm:px-6 lg:px-8">{children}</main>
     </div>
   );
 }
