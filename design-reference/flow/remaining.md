@@ -16,18 +16,18 @@ States: locked, building, built (to verify), done, blocked.
 
 | # | Screen | Option | Copy the shape of | State |
 |---|---|---|---|---|
-| 6.1 | Warehouses | 1. Two large cards | 39-shops-list | locked |
-| 6.2 | New warehouse | 3. Side panel with what comes next | 40-shop-new (drawer) | locked |
-| 6.3 | Warehouse detail | 2. The whole floor in numbers | 41-shop-detail | locked |
-| 6.4 | Zones, racks and shelves | 2. Placed on the floor | 10-flow-put-shelf, 34-pick-walk (racks) | locked |
-| 6.5 | Warehouse map | 4. How full, as a heat map | 34-pick-walk (racks) | locked |
-| 7.1 | Product catalog | 2. Picture grid | source/inventory-variants.mjs variant 3 (card board) | locked |
-| 7.2 | New product | 4. Side panel | 40-shop-new (drawer) | locked |
-| 7.3 | Product detail | 3. Stock over time | 45-product-stock | locked |
-| 8.1 | Suppliers | 3. Cards | 39-shops-list | locked |
-| 8.2 | New supplier | 3. Quick panel | 40-shop-new (drawer) | locked |
-| 8.3 | Supplier detail | 3. Promises on a time line | 41-shop-detail | locked |
-| 8.4 | Invite a supplier to the portal | 1. Small dialog, as MultipageModal | 42-credit-terms | locked |
+| 6.1 | Warehouses | 1. Two large cards | 39-shops-list | built (not seen) |
+| 6.2 | New warehouse | 3. Side panel with what comes next | 40-shop-new (drawer) | built (not seen) |
+| 6.3 | Warehouse detail | 2. The whole floor in numbers | 41-shop-detail | built (not seen) |
+| 6.4 | Zones, racks and shelves | 2. Placed on the floor | 10-flow-put-shelf, 34-pick-walk (racks) | built (not seen) |
+| 6.5 | Warehouse map | 4. How full, as a heat map | 34-pick-walk (racks) | built (not seen) |
+| 7.1 | Product catalog | 2. Picture grid | source/inventory-variants.mjs variant 3 (card board) | built (not seen) |
+| 7.2 | New product | 4. Side panel | 40-shop-new (drawer) | built (not seen) |
+| 7.3 | Product detail | 3. Stock over time | 45-product-stock | built (not seen) |
+| 8.1 | Suppliers | 3. Cards | 39-shops-list | built (not seen) |
+| 8.2 | New supplier | 3. Quick panel | 40-shop-new (drawer) | built (not seen) |
+| 8.3 | Supplier detail | 3. Promises on a time line | 41-shop-detail | built (not seen) |
+| 8.4 | Invite a supplier to the portal | 1. Small dialog, as MultipageModal | 42-credit-terms | built (not seen) |
 
 ## F. Company and team
 

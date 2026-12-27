@@ -1,5 +1,6 @@
 "use client";
 
+import { Panel } from "@/components/Panel";
 import { Search } from "lucide-react";
 import { useDeferredValue, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -20,6 +21,7 @@ type TWarehouseMapSectionProps = {
 
 export function WarehouseMapSection(props: TWarehouseMapSectionProps) {
   const { map, base } = props;
+  const [listView, setListView] = useState(false);
   const [shelfId, setShelfId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [productId, setProductId] = useState<string | null>(null);
@@ -50,12 +52,13 @@ export function WarehouseMapSection(props: TWarehouseMapSectionProps) {
             "flex min-h-14 w-full flex-col items-start rounded-sm border p-2 text-left text-body-sm",
             shelfStateStyles[shelf.state],
             dimmed && "opacity-30",
-            marking && productShelves.has(shelf.id) && "ring-2 ring-ink",
-            shelf.id === shelfId && "outline-2 outline-offset-2 outline-ink",
+            marking && productShelves.has(shelf.id) && "ring-1 ring-primary",
+            shelf.id === shelfId && "outline-1 outline-offset-2 outline-primary",
           )}
         >
           <span className="text-title-sm">{shelf.code}</span>
           <span className="text-caption">{shelfStateLabels[shelf.state]}</span>
+          <span className="text-title-sm">{formatCount(shelf.pieces)} pieces</span>
         </button>
       </li>
     );
@@ -63,7 +66,7 @@ export function WarehouseMapSection(props: TWarehouseMapSectionProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3">
+      <Panel className="flex flex-col gap-3 p-4">
         <div className="relative max-w-md">
           <Search
             className="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-muted"
@@ -101,19 +104,39 @@ export function WarehouseMapSection(props: TWarehouseMapSectionProps) {
                   .join(", ")}.`}
           </p>
         )}
-      </div>
-
-      <ul className="flex flex-wrap gap-3 text-body-sm" aria-label="Map legend">
-        {shelfStates.map((state) => (
-          <li key={state} className="flex items-center gap-2">
-            <span
-              className={cn("inline-block size-4 rounded-sm border", shelfStateStyles[state])}
-              aria-hidden="true"
-            />
-            {shelfStateLabels[state]}
-          </li>
-        ))}
-      </ul>
+        <div className="flex gap-2">
+          <Button
+            size="sm"
+            variant={!listView ? "primary" : "secondary"}
+            aria-pressed={!listView}
+            onClick={() => setListView(false)}
+          >
+            Map
+          </Button>
+          <Button
+            size="sm"
+            variant={listView ? "primary" : "secondary"}
+            aria-pressed={listView}
+            onClick={() => setListView(true)}
+          >
+            List
+          </Button>
+        </div>
+        <p className="text-body-sm text-muted">
+          Shelf state and pieces held. Capacity is not available.
+        </p>
+        <ul className="flex flex-wrap gap-3 text-body-sm" aria-label="Map legend">
+          {shelfStates.map((state) => (
+            <li key={state} className="flex items-center gap-2">
+              <span
+                className={cn("inline-block size-4 rounded-sm border", shelfStateStyles[state])}
+                aria-hidden="true"
+              />
+              {shelfStateLabels[state]}
+            </li>
+          ))}
+        </ul>
+      </Panel>
 
       <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">
         <div className="flex min-w-0 flex-col gap-6">
@@ -131,15 +154,41 @@ export function WarehouseMapSection(props: TWarehouseMapSectionProps) {
               <h2 id={`zone-${zone.id}`} className="text-title-md">
                 {zone.name}
               </h2>
-              <div className="flex flex-wrap gap-4">
-                {[...zone.racks]
-                  .sort((a, b) => a.gridY - b.gridY || a.gridX - b.gridX)
-                  .map((rack) => (
-                    <div key={rack.id} className="flex w-44 flex-col gap-2">
-                      <h3 className="text-title-sm">Rack {rack.code}</h3>
-                      <ul className="grid grid-cols-2 gap-2">{rack.shelves.map(renderShelf)}</ul>
-                    </div>
-                  ))}
+              <div className="overflow-x-auto">
+                <div
+                  className={listView ? "grid gap-4 sm:grid-cols-2" : "grid w-max gap-4"}
+                  style={
+                    listView
+                      ? undefined
+                      : {
+                          gridTemplateColumns: `repeat(${Math.max(1, ...zone.racks.map((rack) => rack.gridX + 1))}, 11rem)`,
+                        }
+                  }
+                >
+                  {[...zone.racks]
+                    .sort((a, b) => a.gridY - b.gridY || a.gridX - b.gridX)
+                    .map((rack) => (
+                      <div
+                        key={rack.id}
+                        className={cn(
+                          "flex flex-col gap-2 rounded-md p-2 shadow-card",
+                          !listView && "w-44",
+                        )}
+                        style={
+                          listView
+                            ? undefined
+                            : { gridColumn: rack.gridX + 1, gridRow: rack.gridY + 1 }
+                        }
+                      >
+                        <h3 className="text-title-sm">Rack {rack.code}</h3>
+                        <ul className="grid gap-2">
+                          {rack.shelves
+                            .toSorted((a, b) => b.code.localeCompare(a.code))
+                            .map(renderShelf)}
+                        </ul>
+                      </div>
+                    ))}
+                </div>
               </div>
             </section>
           ))}

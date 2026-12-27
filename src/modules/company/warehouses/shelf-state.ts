@@ -11,8 +11,8 @@ export const shelfStateLabels: Record<TShelfState, string> = {
 
 export const shelfStateStyles: Record<TShelfState, string> = {
   EMPTY: "border-hairline bg-canvas text-muted",
-  IN_USE: "border-transparent bg-surface-strong text-ink",
-  EXPIRING: "border-transparent bg-primary text-on-primary",
+  IN_USE: "border-hairline bg-success-soft text-success",
+  EXPIRING: "border-hairline bg-warning-soft text-warning",
   BLOCKED: "border-transparent bg-error-soft text-error-strong",
 };
 
@@ -26,7 +26,7 @@ export const shelfStateShortLabels: Record<TShelfState, string> = {
 
 export const shelfCellStyles: Record<TShelfState, string> = {
   EMPTY: "border-hairline bg-canvas text-muted",
-  IN_USE: "border-ink bg-ink text-on-primary",
-  EXPIRING: "border-amber bg-amber text-ink",
-  BLOCKED: "border-error-strong bg-error-strong text-on-primary",
+  IN_USE: "border-hairline bg-success-soft text-success",
+  EXPIRING: "border-hairline bg-warning-soft text-warning",
+  BLOCKED: "border-hairline bg-error-soft text-error-strong",
 };

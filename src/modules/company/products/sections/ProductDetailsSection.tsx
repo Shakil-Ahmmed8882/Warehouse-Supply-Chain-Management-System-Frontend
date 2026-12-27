@@ -4,7 +4,9 @@ import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Link } from "@/components/navigation/Link";
-import { StatCard } from "@/components/StatCard";
+import { Panel } from "@/components/Panel";
+import { ProductTile } from "@/components/art/ProductTile";
+import { cn } from "@/lib/cn";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -25,7 +27,6 @@ import {
   movementLabels,
 } from "@/modules/company/inventory/inventory-calc";
 import type { TInventoryProduct, TMovement } from "@/modules/company/inventory/inventory.types";
-import { useSetBatchBlocked } from "@/modules/company/inventory/services/inventory.service.hooks";
 import { getStockLevel } from "../product-stock";
 import { useUpdateProduct } from "../services/products.service.hooks";
 import type { TProductDetail, TProductFormValues } from "../products.types";
@@ -54,7 +55,6 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
   } | null>(null);
   const [today] = useState(() => new Date().toISOString().slice(0, 10));
   const update = useUpdateProduct(product.id);
-  const setBatchBlocked = useSetBatchBlocked();
   const base = `/workspace/${companySlug}`;
 
   const { onHand, reserved, available, quarantined } = product.stock;
@@ -82,27 +82,9 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
     });
   };
 
-  const handleBatchAction = (reason: string) => {
-    if (!blockTarget) return;
-    const { batchId, batchNumber, blocked } = blockTarget;
-    setBatchBlocked.mutate(
-      { batchId, blocked, reason },
-      {
-        onSuccess: () => {
-          toast.success(blocked ? "Batch blocked" : "Batch unblocked", {
-            description: batchNumber,
-          });
-          setBlockTarget(null);
-        },
-        // A 409 means another user changed the batch first; the message says so.
-        onError: (error) => toast.error(error.message),
-      },
-    );
-  };
-
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+      <div className="flex flex-col gap-4 rounded-md bg-canvas p-5 shadow-card lg:flex-row lg:items-start lg:justify-between">
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-display-lg">{product.name}</h1>
@@ -138,43 +120,55 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
         </div>
       </div>
 
-      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-        <li>
-          <StatCard
-            label="On hand"
-            value={formatCount(onHand)}
-            hint={`${stock.warehouses.length} warehouses`}
-          />
-        </li>
-        <li>
-          <StatCard label="Reserved" value={formatCount(reserved)} hint="For open orders" />
-        </li>
-        <li>
-          <StatCard label="Available" value={formatCount(available)} hint="Can still be sold" />
-        </li>
-        <li>
-          <StatCard
-            label="Quarantine"
-            value={formatCount(quarantined)}
-            hint="Damaged or returned"
-          />
-        </li>
-        <li>
-          <StatCard
-            label="Stock value"
-            value={
-              product.buyingPrice ? formatMoney(multiplyMoney(product.buyingPrice, onHand)) : "—"
-            }
-            hint={
+      <Panel className="overflow-hidden">
+        <div className="bg-primary text-on-primary">
+          <div className="flex items-end justify-between gap-4 px-5 pt-5">
+            <div className="pb-3">
+              <p className="font-semibold">Available to sell</p>
+              <p className="text-display-xl">
+                {formatCount(available)}{" "}
+                <span className="text-title-sm">of {formatCount(onHand)} pieces on hand</span>
+              </p>
+            </div>
+            <ProductTile
+              name={product.name}
+              category={product.category?.name}
+              className="size-28"
+            />
+          </div>
+          <div className="road h-4" />
+        </div>
+        <dl className="grid gap-4 p-5 sm:grid-cols-3">
+          {[
+            ["Reserved", formatCount(reserved)],
+            ["Quarantine", formatCount(quarantined)],
+            [
+              "Stock value",
               product.buyingPrice
-                ? `At ${formatMoney(product.buyingPrice)} a piece`
-                : "Not shown for your role"
-            }
-          />
-        </li>
-      </ul>
+                ? formatMoney(multiplyMoney(product.buyingPrice, onHand))
+                : "Not shown",
+            ],
+          ].map(([label, value]) => (
+            <div key={label}>
+              <dt className="text-body-sm text-muted">{label}</dt>
+              <dd className="text-display-lg">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </Panel>
+      <Panel className="space-y-4 p-5">
+        <h2 className="text-title-md">Stock over time</h2>
+        <p className="text-body-sm text-muted">
+          Net change from recent recorded movements. Full historic balances are not available.
+        </p>
+        {recentMovements.length ? (
+          <MovementChart movements={recentMovements} />
+        ) : (
+          <p className="text-body-sm text-muted">No recent movements to draw.</p>
+        )}
+      </Panel>
 
-      <section className="flex flex-col gap-3">
+      <section className="flex flex-col gap-3 rounded-md bg-canvas p-4 shadow-card">
         <h2 className="text-title-md">By warehouse</h2>
         <div className="rounded-md border border-hairline bg-canvas">
           <Table>
@@ -210,7 +204,7 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
         </div>
       </section>
 
-      <section className="flex flex-col gap-3">
+      <section className="flex flex-col gap-3 rounded-md bg-canvas p-4 shadow-card">
         <h2 className="text-title-md">Where it is</h2>
         <div className="rounded-md border border-hairline bg-canvas">
           {batches.length === 0 ? (
@@ -282,7 +276,7 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
         </div>
       </section>
 
-      <section className="flex flex-col gap-3">
+      <section className="flex flex-col gap-3 rounded-md bg-canvas p-4 shadow-card">
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-title-md">Recent movements</h2>
           <Link
@@ -337,12 +331,7 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
           setServerErrors({});
         }}
       />
-      <BatchBlockDialog
-        target={blockTarget}
-        saving={setBatchBlocked.isPending}
-        onConfirm={handleBatchAction}
-        onClose={() => setBlockTarget(null)}
-      />
+      <BatchBlockDialog target={blockTarget} onClose={() => setBlockTarget(null)} />
     </div>
   );
 }
@@ -360,4 +349,44 @@ function PickBadge(props: TPickBadgeProps) {
   if (expiry && daysUntil(expiry, today) < 0) return <Badge variant="error">Expired</Badge>;
   if (position === 1) return <Badge variant="primary">Ships first</Badge>;
   return <Badge variant="neutral">{`#${position}`}</Badge>;
+}
+
+function MovementChart({ movements }: { movements: TMovement[] }) {
+  const days = new Map<string, number>();
+  for (const movement of movements) {
+    const day = movement.createdAt.slice(0, 10);
+    days.set(day, (days.get(day) ?? 0) + movement.quantityDelta);
+  }
+  const entries = [...days.entries()].sort(([a], [b]) => a.localeCompare(b));
+  const max = Math.max(1, ...entries.map(([, value]) => Math.abs(value)));
+  return (
+    <div className="flex flex-col gap-3">
+      {entries.map(([day, value]) => (
+        <div
+          key={day}
+          className="grid grid-cols-[6rem_minmax(0,1fr)_4rem] items-center gap-2 text-body-sm sm:gap-4"
+        >
+          <span>{formatDate(day)}</span>
+          <div className="flex h-7 items-center rounded-sm bg-surface-soft">
+            <div className="flex w-1/2 justify-end border-r border-hairline">
+              <span
+                className="h-5 rounded-l-sm bg-error-soft"
+                style={{ width: value < 0 ? `${(Math.abs(value) / max) * 100}%` : 0 }}
+              />
+            </div>
+            <div className="w-1/2">
+              <div
+                className={cn("h-5 rounded-r-sm", value > 0 && "bg-success")}
+                style={{ width: value > 0 ? `${(value / max) * 100}%` : 0 }}
+              />
+            </div>
+          </div>
+          <strong className="text-right tabular-nums">
+            {value > 0 ? "+" : ""}
+            {value}
+          </strong>
+        </div>
+      ))}
+    </div>
+  );
 }

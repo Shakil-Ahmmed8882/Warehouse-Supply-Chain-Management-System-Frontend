@@ -116,3 +116,22 @@ Group C production build passed with NEXT_PUBLIC_API_MOCKS=on. Push still requir
 Group D TypeScript, changed-file ESLint and design rules passed. Backend unchanged as directed. No browser screenshots were fabricated.
 
 Group D production build passed (73 routes, NEXT_PUBLIC_API_MOCKS=on). GitHub push still requires credentials; commits retained locally.
+
+## E. Warehouses, products, suppliers
+
+| Screen | State | Files / checks | What remains |
+|---|---|---|---|
+| 6.1 Warehouses | built | WarehouseCards; two large illustrated cards, shelf use, manager and stock value, existing creation and detail links | No browser/screenshot; warehouse artwork has empty shelves because product detail is not in this list response. |
+| 6.2 New warehouse | built | NewWarehouseDrawer; live name/city preview, existing form and next-step timeline, ready drawer | No browser/screenshot; create was not executed. |
+| 6.3 Warehouse detail | built | WarehouseBanner, WarehouseDetailsHomeLayout, shelf-state; pink attention banner with receiving/quarantine counts, stock and shelf totals below, zone panels | No browser/screenshot. No numbers shown before map data arrives. |
+| 6.4 Zones, racks and shelves | built | FloorGrid; existing coordinate-based floor editor with soft rack drawing, existing edit panels and mutations | No browser/screenshot or floor edits executed. |
+| 6.5 Warehouse map | built | WarehouseMapSection, shelf-state; rack coordinates, color state and piece labels, map/list switch, retained product search and shelf details | No browser/screenshot. No capacity percentages because shelf capacity is not in current contract. |
+| 7.1 Product catalog | built | ProductCards, ProductsHomeLayout; illustrated grid, detail links, existing automatic infinite scroll and search | No browser/screenshot. |
+| 7.2 New product | built | NewProductDrawer; existing side panel with tinted product preview and fields, category/supplier choice and add another | No browser/screenshot; create not exercised. |
+| 7.3 Product detail | built | ProductDetailsSection, BatchBlockDialog; pink available-stock banner, recent movement chart, actual warehouse and batch details, block/unblock question and result | No browser/screenshot. Chart represents recent net changes only, not fabricated historical balances. |
+| 8.1 Suppliers | built | SupplierCards; illustrated supplier cards, due, portal state, detail link and call action; inactive suppliers remain accessible | No browser/screenshot. Product placeholders show actual count, not invented names. |
+| 8.2 New supplier | built | NewSupplierDrawer; live supplier preview, existing quick contact form and optional fields | No browser/screenshot; create was not exercised. |
+| 8.3 Supplier detail | built | SupplierDetailsHomeLayout, SupplierPromises; pink owed banner, real products, existing promised/received timeline, facts and product list | No browser/screenshot. Timeline uses existing capped order history; not a full-history measure. |
+| 8.4 Invite supplier | built | InviteSupplierModal; illustrated compact shared multipage question and link result, actual returned invitation and existing owner permission | No browser/screenshot; no invitation was sent. |
+
+Group E TypeScript, changed-file ESLint, design rules and production build (73 routes, mock API) passed. No browser/screenshots; changes have not been seen working. GitHub push remains unavailable.
