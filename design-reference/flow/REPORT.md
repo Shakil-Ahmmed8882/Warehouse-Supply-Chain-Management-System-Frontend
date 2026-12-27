@@ -77,3 +77,22 @@ Checks for 15.1–15.3: TypeScript, changed-file ESLint and design rules passed.
 Group B frontend changes built, not visually verified. TypeScript, changed-file ESLint and design rules passed for the last batch. Browser verification remains unavailable, as does backend access; no screenshots were fabricated.
 
 Group B production build: `NEXT_PUBLIC_API_MOCKS=on npm run build` passed. No production database was used. Push remains unavailable due to GitHub authentication; commits are local in the cloud checkout.
+
+
+## C. Shops and money
+
+| Screen | State | Files / checks | What remains |
+|---|---|---|---|
+| 9.1 Shops and dues | built | ShopsHomeLayout, ShopCards, ShopBanner, ShopFront; pink road banner, shop front, real credit and due amounts, paging and search | No browser/screenshot. Overall totals shown only when all unfiltered pages are loaded; generic decorative goods only. |
+| 9.2 New shop | built | NewShopDrawer, ShopFront; live white sign, fields and warehouse selection, existing validation and permissions | No browser/screenshot; create and duplicate-phone response not exercised. |
+| 9.3 Shop detail | built | ShopDetailsHomeLayout, ShopBanner, ShopCredit, ShopHistory; due dates from actual open bills, credit and contact, history tabs and existing actions | No browser/screenshot. In-transit and piece-level history omitted per spec; calendar shown only when actual delivery and due dates are available. |
+| 9.4 Credit limit and payment days | built | CreditTermsModal; pink preview, calendar, credit boxes and shared result, existing mutation | No browser/screenshot; update not exercised. |
+| 14.1 Invoices | built | InvoicesHomeLayout, InvoiceList; day-grouped list, actual invoice amounts and line counts, search and paging | No browser/screenshot. API-14-1 not available; list has no paid/due values or status, so no invented figures or filtering by payment state. Day subtotals cover rows loaded so far. |
+| 14.2 Invoice | built | InvoiceDetailsHomeLayout, OpenedInvoice, InvoicePaper, InvoiceMoney; large paper beside pink balance and payment history, product marks, record action, print and revision handling | No browser/screenshot; printing and payment mutation not exercised. Current balance reads existing order endpoint, not a historical invoice revision balance. |
+| 14.3 Record a payment and split it | built | PaymentForm, Glasses, RecordPaymentModal; pink banner, payment choices, live allocation preview and result with server allocations, shared modal reused | No browser/screenshot; real payment allocation not exercised. Result remaining due estimated from pre-submit balance and actual payment, not a separately fetched post-save balance. Shop drawing has no invented products. |
+| 14.4 Shop ledger | built | ShopLedgerView, LedgerBills, OwesNow, PaymentDrawer; pink road, actual amounts by order, payment detail drawer and print | No browser/screenshot. Correction, hand-in and returns credit intentionally excluded as instructed. |
+| 18.6 Supplier: money owed | built | PortalPaymentsHomeLayout, PortalPaymentsSection, portal-nav, portal.service; dashboard due and real order pages, good-piece value, company picker, order links | No browser/screenshot. No payment-list endpoint or mock payable file; card amounts always labelled value of good pieces, not per-order owed. Answer goes to existing order detail. |
+
+Group C TypeScript, changed-file ESLint and design-rule check passed. No production data used. No browser screenshots because no usable browser for the local cloud server.
+
+Group C production build passed with NEXT_PUBLIC_API_MOCKS=on. Push still requires credentials; committed locally.

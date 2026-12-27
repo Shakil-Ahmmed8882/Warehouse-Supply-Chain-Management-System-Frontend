@@ -1,12 +1,13 @@
 "use client";
 
-import { Banknote } from "lucide-react";
+import { Banknote, Plus } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { Suspense, use, useState } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { ErrorState } from "@/components/ErrorState";
 import { NotFoundState } from "@/components/NotFoundState";
 import { Link } from "@/components/navigation/Link";
+import { PageHeader } from "@/components/PageHeader";
 import { PageBody, Panel } from "@/components/Panel";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -88,39 +89,50 @@ function ShopContent(props: TShopDetailsHomeLayoutProps) {
 
   return (
     <>
-      <ShopBanner
-        shop={data}
-        bills={ledger.data?.bills}
-        base={base}
-        canOrder={canSell}
-        canRecord={canSell}
+      <PageHeader
+        title={data.name}
+        description={[data.contactPerson, data.address ?? data.area].filter(Boolean).join(", ")}
+        actions={
+          <Button asChild variant="secondary">
+            <Link href={listHref}>All shops</Link>
+          </Button>
+        }
       />
-      <div className="grid items-start gap-5 lg:grid-cols-3">
-        <ShopHistory
-          shop={data}
-          ledger={ledger}
-          base={base}
-          canOrder={canSell}
-          className="lg:col-span-2"
-        />
+      <div className="grid items-stretch gap-4 lg:grid-cols-4">
         <ShopCredit
           shop={data}
           ledgerHref={`${listHref}/${data.id}?view=ledger`}
           onChange={canChange ? () => setEditing(true) : undefined}
         />
+        <div className="flex min-w-0 flex-col gap-4 lg:col-span-3">
+          <ShopBanner shop={data} bills={ledger.data?.bills} base={base} />
+          <ShopHistory
+            shop={data}
+            ledger={ledger}
+            base={base}
+            canOrder={canSell}
+            className="flex-1"
+          />
+          {canSell ? (
+            <Panel className="flex flex-wrap justify-end gap-3 p-4">
+              <Button asChild variant="secondary">
+                <Link href={`${listHref}/${data.id}/payment`}>
+                  <Banknote />
+                  Record payment
+                </Link>
+              </Button>
+              <Button asChild>
+                <Link href={`${base}/sales-orders/new?customerId=${data.id}`}>
+                  <Plus />
+                  New order
+                </Link>
+              </Button>
+            </Panel>
+          ) : null}
+        </div>
       </div>
       {canChange ? (
         <CreditTermsModal shop={data} isOpen={isEditing} onClose={() => setEditing(false)} />
-      ) : null}
-      {canSell ? (
-        <Panel className="sticky bottom-16 z-10 flex p-3 shadow-float md:hidden">
-          <Button asChild className="w-full">
-            <Link href={`${listHref}/${data.id}/payment`}>
-              <Banknote aria-hidden="true" />
-              Record payment
-            </Link>
-          </Button>
-        </Panel>
       ) : null}
     </>
   );

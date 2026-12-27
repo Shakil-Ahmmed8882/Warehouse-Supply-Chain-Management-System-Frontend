@@ -5,7 +5,7 @@ import { MultipageModal } from "@/components/reusable-components/modal/multipage
 import { successErrorModalPages } from "@/components/reusable-components/modal/multipage-modal/variations/successError";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/apiError";
-import { useShopAccount } from "../services/invoices.service.hooks";
+import { useCanRecordPayment, useShopAccount } from "../services/invoices.service.hooks";
 import { PaymentForm } from "./PaymentForm";
 
 type TRecordPaymentModalProps = {
@@ -44,6 +44,16 @@ function PaymentPage(props: { shopId: string; salesOrderId?: string }) {
   const { shopId, salesOrderId } = props;
   const query = useShopAccount(shopId);
 
+  const canRecord = useCanRecordPayment(shopId);
+
+  if (query.data && !canRecord)
+    return (
+      <MultipageModal.Body>
+        <p role="status" className="py-6 text-center text-muted">
+          You cannot record a payment for this shop.
+        </p>
+      </MultipageModal.Body>
+    );
   if (query.data) return <PaymentForm account={query.data} salesOrderId={salesOrderId} />;
 
   const kind = isApiError(query.error) ? query.error.kind : "";

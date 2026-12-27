@@ -36,12 +36,14 @@ type TShopHistoryProps = {
 // What happened with this shop (9.3). It can fail while the shop itself is still shown.
 export function ShopHistory(props: TShopHistoryProps) {
   const { shop, ledger, base, canOrder, className } = props;
-  const events = ledger.data ? shopEvents(ledger.data) : [];
+  const events = ledger.data
+    ? shopEvents(ledger.data).filter((event) => event.kind !== "open" && event.kind !== "late")
+    : [];
   const added = addedEvent(shop);
 
   return (
     <Panel className={cn("flex flex-col gap-4 p-5 sm:p-6", className)}>
-      <h2 className="text-title-md font-semibold">What happened</h2>
+      <h2 className="text-title-md font-semibold">Money and goods</h2>
       {ledger.error ? (
         isApiError(ledger.error) && ledger.error.kind === "forbidden" ? (
           <AccessDenied backHref={`${base}/customers`} backLabel="All shops" />
@@ -55,7 +57,7 @@ export function ShopHistory(props: TShopHistoryProps) {
             fallback={
               <>
                 <div className="flex flex-col items-start gap-3 rounded-sm bg-surface-soft p-4">
-                  <p className="text-body-md">No orders yet. Take the first one.</p>
+                  <p className="text-body-md">Nothing delivered or paid yet.</p>
                   {canOrder ? (
                     <Button asChild variant="secondary" size="sm">
                       <Link href={`${base}/sales-orders/new?customerId=${shop.id}`}>

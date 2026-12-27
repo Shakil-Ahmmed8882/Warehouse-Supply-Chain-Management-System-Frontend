@@ -15,6 +15,7 @@ import {
   dhakaDay,
   isPositive,
   payByLine,
+  methodLabels,
   paymentsForOrder,
 } from "../money";
 
@@ -47,7 +48,7 @@ export function LedgerBills(props: TLedgerBillsProps) {
             {open.map((bill) => {
               const due = payByLine(bill, today);
               return (
-                <li key={bill.id} className="rounded-md border border-hairline p-4">
+                <li key={bill.id} className="rounded-md p-4 shadow-card">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <BillLink base={base} bill={bill} />
@@ -66,6 +67,9 @@ export function LedgerBills(props: TLedgerBillsProps) {
                     </div>
                   </div>
                   <PaymentsBar bill={bill} payments={payments} onOpenPayment={onOpenPayment} />
+                  <p className="mt-3 text-caption-sm text-muted">
+                    Press a payment to see how it came in.
+                  </p>
                 </li>
               );
             })}
@@ -143,7 +147,7 @@ function PaymentsBar(props: {
           className="h-11 min-w-32 basis-0 cursor-pointer bg-success-soft px-3 text-success hover:underline"
           style={{ flexGrow: Number(amount) }}
         >
-          {formatDayMonth(payment.paidOn)}, {formatMoney(amount)}
+          {formatDayMonth(payment.paidOn)}, {formatMoney(amount)}, {methodLabels[payment.method]}
         </button>
       ))}
       <ShowIf condition={isPositive(open)}>
