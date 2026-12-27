@@ -8,9 +8,9 @@
 - [x] 3. Order waiting for a yes (13.3) · state: built · spec: sections/25-so-confirm.md
 - [x] 4. Confirm and reserve stock (13.4) · state: built · spec: sections/25-so-confirm.md
 - [x] 5. Delivered order (13.5) · state: built · spec: sections/26-so-delivered.md
-- [x] 6. Scan (15.1) · state: locked (A; camera-off joined frame shown) · spec: sections/30-scan.md
-- [x] 7. Orders to pick (15.2) · state: locked (B) · spec: sections/31-pick-list.md
-- [x] 8. Pick an order (15.3) · state: locked (joined) · spec: sections/34-pick-walk.md
+- [x] 6. Scan (15.1) · state: built · spec: sections/30-scan.md
+- [x] 7. Orders to pick (15.2) · state: built · spec: sections/31-pick-list.md
+- [x] 8. Pick an order (15.3) · state: built · spec: sections/34-pick-walk.md
 - [x] 9. Pack an order (15.4) · state: locked (A; joined result window shown) · spec: sections/32-pack.md
 - [x] 10. Assign a delivery (15.5) · state: locked (A window, B result) · spec: sections/28-dispatch.md
 - [x] 11. Dispatch (15.6) · state: locked (joined, Map / By person) · spec: sections/28-dispatch.md

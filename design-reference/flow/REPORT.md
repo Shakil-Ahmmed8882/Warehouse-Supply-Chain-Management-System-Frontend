@@ -60,3 +60,9 @@ Group A complete as built, not visually verified. Final group checks: `npx tsc -
 | 13.5 Delivered order | built | OrderJourney, SalesOrderSummary, Glasses; paid/due banner and payment action with existing modal, history and failed delivery attempts | No browser/screenshot; real payment and delivery mutations not exercised. |
 
 Checks for screens 13.2–13.5: TypeScript, changed-file ESLint and design rules passed. The backend is still unavailable.
+
+| 15.1 Scan | built | ScannerSection, ScannerHomeLayout, CameraView; camera and code entry left, product/empty/unknown result and offline queue right; existing scan lookup and send queue preserved | No browser/screenshot; camera and queue not exercised. The barcode is a decorative generic icon with the actual code, not a scannable barcode; camera-off words follow the joined default. |
+| 15.2 Orders to pick | built | PickingHomeLayout, OtherPicks, NextPickCard, PickListPrint, pick line schema; selection changes walk only, actual shelves, batches, expiry when supplied, print and start | No browser/screenshot or print verification; expiry shown only when returned by API. |
+| 15.3 Pick an order | built | PickOrderHomeLayout, PickWalk, RackView, StopList; left walk, middle rack, always-open scan, wrong product alert/beep and disabled take, picked summary and pack link | No browser/screenshot; camera, sound and mutations not exercised. Less-is-there omitted as explicitly required by spec until backend exists; no backend changes. |
+
+Checks for 15.1–15.3: TypeScript, changed-file ESLint and design rules passed. Commit b57813a contains sales-order entry, decision and delivered views; GitHub push authentication failed again.
