@@ -1,7 +1,6 @@
 "use client";
 
 import { ErrorState } from "@/components/ErrorState";
-import { PageHeader } from "@/components/PageHeader";
 import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SystemHealthCard } from "../system-health/SystemHealthCard";
@@ -14,10 +13,6 @@ export function PlatformDashboardHomeLayout() {
 
   return (
     <div className="flex flex-col gap-8">
-      <PageHeader
-        title="Dashboard"
-        description="Companies, plans and the health of the platform."
-      />
       {dashboardQuery.isPending ? (
         <div className="flex flex-col gap-8" aria-hidden="true">
           <Skeleton className="h-32 w-full" />

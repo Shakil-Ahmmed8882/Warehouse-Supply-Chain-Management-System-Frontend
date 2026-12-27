@@ -1,35 +1,107 @@
-import type { ReactNode } from "react";
-import { Logo } from "@/components/Logo";
-import { MobileNavSheet } from "@/components/navigation/MobileNavSheet";
-import { Badge } from "@/components/ui/badge";
+"use client";
+
+import { usePathname } from "next/navigation";
+import { Suspense, type ReactNode } from "react";
+import { TruckMark } from "@/components/art/TruckMark";
+import { AccountMenu } from "@/modules/shared/app-shell/AccountMenu";
+import { BottomNav } from "@/modules/shared/app-shell/BottomNav";
+import { ShellGreeting } from "@/modules/shared/app-shell/ShellGreeting";
+import { SidebarLink } from "@/modules/shared/app-shell/SidebarLink";
+import { useMe } from "@/modules/shared/session/services/session.service.hooks";
 import { PlatformLogOutButton } from "./PlatformLogOutButton";
-import { PlatformTopNav } from "./PlatformTopNav";
+import { platformPages } from "./platform-nav";
 
 type TPlatformShellProps = {
   children: ReactNode;
 };
 
-// One top bar with the nav links, as in docs/design SuperAdmin. The platform has no sidebar.
+const ROLE = "Platform owner";
+
+// The same frame as the company workspace (screen 1.1), with the platform owner's own menu.
 export function PlatformShell(props: TPlatformShellProps) {
   const { children } = props;
 
   return (
-    <div className="flex min-h-svh flex-col bg-surface-soft">
-      <header className="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-4 border-b border-hairline bg-canvas px-4 sm:px-6 lg:px-8">
-        <MobileNavSheet title="Platform menu">
-          <PlatformTopNav layout="stacked" />
-          <PlatformLogOutButton className="mt-4 w-full" />
-        </MobileNavSheet>
-        <div className="flex items-center gap-3">
-          <Logo />
-          <Badge variant="primary">Platform admin</Badge>
-        </div>
-        <div className="ml-2 hidden min-w-0 flex-1 overflow-x-auto lg:block">
-          <PlatformTopNav />
-        </div>
-        <PlatformLogOutButton className="ml-auto hidden lg:inline-flex" />
-      </header>
-      <main className="mx-auto w-full max-w-page flex-1 px-4 py-6 sm:px-6 lg:px-8">{children}</main>
+    <div className="isolate mx-auto flex min-h-svh w-full max-w-page border-hairline bg-surface-soft xl:border-x">
+      <Suspense fallback={<NavSkeleton />}>
+        <Navigation />
+      </Suspense>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-hairline bg-canvas px-3 sm:px-8">
+          <p className="truncate text-title-md lg:hidden">{ROLE}</p>
+          <Suspense fallback={null}>
+            <Greeting />
+          </Suspense>
+          <PlatformLogOutButton className="ml-auto" />
+        </header>
+        <main className="flex-1 px-4 py-5 pb-24 sm:px-8 lg:pb-8">{children}</main>
+      </div>
     </div>
+  );
+}
+
+// The session guard above has already loaded the user.
+function useOwnerName() {
+  return useMe().data?.user.name ?? ROLE;
+}
+
+function Greeting() {
+  const pathname = usePathname();
+  const name = useOwnerName();
+  if (pathname !== "/platform/dashboard") return null;
+
+  return <ShellGreeting name={name} />;
+}
+
+function Navigation() {
+  const pathname = usePathname();
+  const name = useOwnerName();
+  // "problem-reports/<id>" keeps "problem-reports" marked.
+  const activeSegment = pathname.split("/")[2] ?? null;
+  const initials = name
+    .split(" ")
+    .slice(0, 2)
+    .map((word) => word[0]?.toUpperCase())
+    .join("");
+
+  return (
+    <>
+      <aside className="sticky top-0 hidden h-svh w-63 shrink-0 flex-col gap-3 border-r border-hairline bg-canvas px-3.5 py-3 lg:flex">
+        <div className="flex items-center gap-2.5 p-1">
+          <TruckMark first="fill-primary" second="fill-ink" wheel="stroke-ink" className="w-11.5" />
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-title-md">StockFlow</span>
+            <span className="block text-caption-sm text-muted">{ROLE}</span>
+          </span>
+        </div>
+        <nav aria-label="Platform" className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto">
+          {platformPages.map((page) => (
+            <SidebarLink
+              key={page.segment}
+              href={`/platform/${page.segment}`}
+              label={page.label}
+              icon={page.icon}
+              isActive={page.segment === activeSegment}
+            />
+          ))}
+        </nav>
+        <AccountMenu name={name} initials={initials} roleLabel={ROLE} />
+      </aside>
+      <BottomNav
+        base="/platform"
+        items={platformPages.slice(0, 3).map((page) => ({ ...page, segments: [page.segment] }))}
+        areas={[{ key: "platform", label: ROLE, pages: platformPages }]}
+        activeSegment={activeSegment}
+        title="StockFlow"
+        account={<PlatformLogOutButton className="w-full" />}
+      />
+    </>
+  );
+}
+
+// The sidebar is there at once; only names are missing while the path is read.
+function NavSkeleton() {
+  return (
+    <div className="sticky top-0 hidden h-svh w-63 shrink-0 border-r border-hairline bg-canvas lg:block" />
   );
 }
