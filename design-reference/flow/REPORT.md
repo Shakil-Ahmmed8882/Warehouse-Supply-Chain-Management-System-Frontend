@@ -153,3 +153,36 @@ Group E TypeScript, changed-file ESLint, design rules and production build (73 r
 | 5.3 Help and report a problem | built | HelpDrawer, HelpSection, ReportProblemDialog, WorkspaceShell; help drawer on current page, search, report form and history | No browser/screenshot. Existing local demo explicitly labelled; no reports, emails or screenshots sent to support. Actual report service is unavailable. |
 
 Group F TypeScript, changed-file ESLint, design-rule check and mock-flag production build passed. Final company menu link addition separately passed TypeScript, ESLint and rules. No browser or screenshots. Push is still blocked.
+
+## Continuation: repository handoff and validation scope
+
+The original 16-commit checkpoint was transferred to the owner's GitHub fork, then to Zarif207's `feature/stockflow-locked-designs` in draft PR #32; the two remote commit trees matched. The log counts 99 planned items: 10 marked done before this run, 74 built, and 15 remaining. This continuation implements groups G and H; prior built screens are not assumed to have passed visual QA. Backend repository access was rechecked and returned HTTP 404. Sections 23 and 25 backend changes and tests remain blocked, and no production database or data was used.
+
+The earlier preview captures are actual browser output, not the locked reference artwork. They are saved under `design-reference/built/preview-*.png` for purchase orders, inventory, sales orders, transfers, warehouses, and returns. These are partial visual evidence only; they do not establish full reference or interaction parity.
+
+## G. Home and reports
+
+| Screen | State | Files / checks | What remains |
+|---|---|---|---|
+| 17.2 Manager dashboard | built | DashboardHomeLayout, CompanyBoard, MoneyStreet, ManagerPanels; same street banner, warehouse figures, stock flow, pending confirmations, low-stock and warehouse panels | Shared demo board is company-wide; scope labelled. Live manager scope and mutations not verified. |
+| 17.3 Staff home | built | StaffHomeLayout, StaffTasksSection, workspace-nav, home-route; priority work, staff counts, role-gated new sale, accessible dashboard home | API-17-1 cash held absent; no new endpoint. Live tasks and role enforcement not verified. |
+| 17.4 My tasks | built | TasksHomeLayout, task-groups, TasksSection, TaskArt; three task columns plus count when present, mobile switch, drag and keyboard reordering persisted locally per membership | Count links existing list, per-count detail unavailable; task reorder does not change server task priority. |
+| 17.5 Alerts | built | AlertsHomeLayout, AlertsSection, alerts hooks; now/this week/later grouping and available alert details | Transfer differences and precise missing contract fields not fabricated. |
+| 17.6 Reports | built | ReportsHomeLayout, ReportsHighlights, ReportsSection, ReportLibrary, WarehouseComparison; single page of available figures, charts and tables | No unavailable daily sales, top products or shops series fabricated; real API parity not tested. |
+| 17.7 Activity history | built | ActivityHomeLayout and activity sections; sentences, filters and detail using existing sample records in explicit mock mode | Live activity contract unavailable, demo only. |
+| 17.8 AI assistant | built | AssistantDrawer, AssistantHomeLayout, AssistantSection, WorkspaceShell; role-gated contextual drawer and existing assistant query / conversation | Mock replies labelled; company-wide sample answer hidden for managers. Real AI response and permissions not exercised. |
+
+## H. Platform admin
+
+| Screen | State | Files / checks | What remains |
+|---|---|---|---|
+| 19.1 Platform dashboard | built | PlatformDashboardHomeLayout, PlatformStatCards, RecentCompaniesSection, CompanyHouse; white dashboard, real totals, cumulative registration chart and illustrated company street | Registration data is from loaded companies; missing company records aren't invented. |
+| 19.2 Companies | built | CompaniesHomeLayout, CompaniesSection, CompanyCards; capacity marks, status and plan search, card links | Live filters and paging not verified. |
+| 19.3 Company detail | built | CompanyDetailDrawer, StatusChangeDialog; detail facts and suspend/reactivate question/result | Current API has no reason field; reason is confirmation-only. No live suspend/reactivate executed. |
+| 19.4 Plans | built | PlansHomeLayout, PlansSection; side-by-side plan cards, prices and limits, inline editing and real plan counts | Plan edits not executed; no unreturned counts fabricated. |
+| 19.5 Subscriptions and trials | built | Subscriptions route and layout; timeline of known trial periods, plan/status | Paid period start/end absent in API; no invented dates. |
+| 19.6 Problem reports | built | ReportsSection, report list; oldest loaded open report first, age, status chips, answer/solve actions | Server-wide oldest cannot be guaranteed if more pages remain; actions not executed. |
+| 19.7 Problem report detail | built | ReportDetailsHomeLayout, ReportPicture, ReportConversation; picture if provided or labelled page representation, actual facts and conversation | Actual screenshot, reporter role or body absent from sample/contract; no fictional image. |
+| 19.8 System health and trial length | built | System route, SystemHomeLayout, platform shell/nav; overall health, recheck, trial/AI settings | Real health and save not exercised; no separate live/ready endpoints assumed. |
+
+Continuation checks: final changed-source ESLint (54 files), TypeScript, design-rule check and npm run ai:check passed before commit formatting. npm ci completed on Node 24.24.0. Mock browser smoke checks rendered 14 new screens at 1440px and 390px without uncaught errors or horizontal overflow. 19.3 phone confirmation displayed; desktop click was intercepted by the Next development overlay, so desktop modal remains unverified. No live mutations or backend integration tested. The 29 browser captures are in the cloud checkout only and have not been published. Production build recheck started; completion not yet recorded. Screens stay built (not full parity-verified), not done.

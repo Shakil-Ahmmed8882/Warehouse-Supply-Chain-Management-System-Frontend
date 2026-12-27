@@ -49,23 +49,23 @@ States: locked, building, built (to verify), done, blocked.
 
 | # | Screen | Option | Copy the shape of | State |
 |---|---|---|---|---|
-| 17.2 | Manager dashboard | Same structure as 17.1 | 06-company-dashboard-scene | locked |
-| 17.3 | Staff home | 1. Do this next | 08-flow-arrivals | locked |
-| 17.4 | My tasks | 2. Three columns | 14-po-list | locked |
-| 17.5 | Alerts | 2. Now, this week, later | 47-batches | locked |
-| 17.6 | Reports | 1. One page of charts | 06-company-dashboard-scene | locked |
-| 17.7 | Activity history | 1. Sentences | 45-product-stock (history) | locked |
-| 17.8 | AI assistant | 3. Beside the work | 40-shop-new (drawer) | locked |
+| 17.2 | Manager dashboard | Same structure as 17.1 | 06-company-dashboard-scene | built (browser seen; final parity unverified) |
+| 17.3 | Staff home | 1. Do this next | 08-flow-arrivals | built (browser seen; final parity unverified) |
+| 17.4 | My tasks | 2. Three columns | 14-po-list | built (browser seen; final parity unverified) |
+| 17.5 | Alerts | 2. Now, this week, later | 47-batches | built (browser seen; final parity unverified) |
+| 17.6 | Reports | 1. One page of charts | 06-company-dashboard-scene | built (browser seen; final parity unverified) |
+| 17.7 | Activity history | 1. Sentences | 45-product-stock (history) | built (browser seen; final parity unverified) |
+| 17.8 | AI assistant | 3. Beside the work | 40-shop-new (drawer) | built (browser seen; final parity unverified) |
 
 ## H. Platform admin
 
 | # | Screen | Option | Copy the shape of | State |
 |---|---|---|---|---|
-| 19.1 | Platform dashboard | 4. The street, white background | 06-company-dashboard-scene | locked |
-| 19.2 | Companies | 4. Room in the plan | 39-shops-list | locked |
-| 19.3 | Company detail: suspend or reactivate | 2. Careful window | 20-po-approve | locked |
-| 19.4 | Plans | 2. Side by side | 39-shops-list | locked |
-| 19.5 | Subscriptions and trials | 2. Time line | 14-po-list | locked |
-| 19.6 | Problem reports | 4. The open one first | 08-flow-arrivals | locked |
-| 19.7 | Problem report detail | 2. Large picture | 21-po-follow | locked |
-| 19.8 | System health and trial length | 2. One clear answer | 41-shop-detail | locked |
+| 19.1 | Platform dashboard | 4. The street, white background | 06-company-dashboard-scene | built (browser seen; final parity unverified) |
+| 19.2 | Companies | 4. Room in the plan | 39-shops-list | built (browser seen; final parity unverified) |
+| 19.3 | Company detail: suspend or reactivate | 2. Careful window | 20-po-approve | built (phone dialog seen; desktop verification pending) |
+| 19.4 | Plans | 2. Side by side | 39-shops-list | built (browser seen; final parity unverified) |
+| 19.5 | Subscriptions and trials | 2. Time line | 14-po-list | built (browser seen; final parity unverified) |
+| 19.6 | Problem reports | 4. The open one first | 08-flow-arrivals | built (browser seen; final parity unverified) |
+| 19.7 | Problem report detail | 2. Large picture | 21-po-follow | built (browser seen; final parity unverified) |
+| 19.8 | System health and trial length | 2. One clear answer | 41-shop-detail | built (browser seen; final parity unverified) |
