@@ -106,8 +106,8 @@ Numbers are from `docs/planning/spec-planning/index.md`.
 | F. Company and team: 2.6, 3.2-3.4, 4.1-4.4, 5.1-5.3 | 11 | | | | 11 |
 | G. Home and reports: 17.2-17.8 | 7 | | | | 7 |
 | H. Platform admin: 19.1-19.8 | 8 | | | | 8 |
-| Shared pieces: table 1.2, form 1.3, empty and error states 1.4 | 3 | | | | 3 |
-| **Total** | **99** | **10** | **7** | **41** | **41** |
+| Shared pieces: table 1.2, form 1.3, empty and error states 1.4 | 3 | | 3 | | |
+| **Total** | **99** | **10** | **10** | **41** | **38** |
 
 "Left" means not redesigned in the new look; many already work in the app with the older look.
 

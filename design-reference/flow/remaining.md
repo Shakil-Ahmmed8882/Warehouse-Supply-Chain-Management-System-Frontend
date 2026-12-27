@@ -8,9 +8,9 @@ States: locked, building, built (to verify), done, blocked.
 
 | # | Screen | Option | Copy the shape of | State |
 |---|---|---|---|---|
-| 1.2 | Data table | 1. Card table with chips | 46-movements | locked |
-| 1.3 | Form | 3. Dialog and 4. Side panel | 40-shop-new, 42-credit-terms | locked |
-| 1.4 | Empty, loading, error and not allowed | 1. Centred and friendly | 16-portal-orders (empty state) | locked |
+| 1.2 | Data table | 1. Card table with chips | 46-movements | built |
+| 1.3 | Form | 3. Dialog and 4. Side panel | 40-shop-new, 42-credit-terms | built |
+| 1.4 | Empty, loading, error and not allowed | 1. Centred and friendly | 16-portal-orders (empty state) | built |
 
 ## E. Warehouses, products, suppliers
 

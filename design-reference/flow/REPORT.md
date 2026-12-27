@@ -18,3 +18,14 @@ Backend: direct clone requested credentials; connected GitHub returned 404 for t
 
 
 Group checks: `npx next typegen`, `npx tsc --noEmit`, `npx eslint src/modules/company/receiving/sections/ArrivalDetail.tsx`, and `node design-reference/check-rules.mjs` on receiving and receipt sections passed. Production build passed (72 generated pages). Direct Git push requires credentials; connected GitHub tree and contents writes both failed HTTP 403. The group is committed locally only.
+
+## Shared pieces
+
+| Screen | State | Files / checks | What remains |
+|---|---|---|---|
+| Sidebar (1.1) | built | workspace-nav.ts; added the missing Buying and Stock links in the locked order; existing role restrictions retained, new entries follow page rules | Desktop and phone browser verification; no screenshot |
+| 1.2 Data table | built | ui/table.tsx; white rounded surface and light header/row lines; existing StatusPill chips and semantic table controls remain | Desktop and phone browser verification; no screenshot |
+| 1.3 Form | built | MultipageModal.tsx; removed internal scroll box, placed scrolling on full-viewport overlay, aligned actions right; shared Drawer and Dialog remain | Desktop and phone browser verification; no screenshot |
+| 1.4 Empty, loading, error and not allowed | built | EmptyState.tsx shared StateFrame, reused by ErrorState and AccessDenied; centred white surfaces with soft pink state mark; existing shape-matched skeletons retained | Desktop and phone browser verification; no screenshot |
+
+Group checks: type check, changed-file ESLint, and design rules passed. Production build passed (72 generated pages). Push remains unavailable because the connected GitHub integration cannot write this repository.
