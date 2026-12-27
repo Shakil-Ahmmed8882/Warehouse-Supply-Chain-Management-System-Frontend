@@ -48,7 +48,7 @@ Group A partial checkpoint: first six screens built, three portal screens remain
 
 Group A complete as built, not visually verified. Final group checks: `npx tsc --noEmit`, `npx eslint` on changed files and `node design-reference/check-rules.mjs` passed. `NEXT_PUBLIC_API_MOCKS=on npm run build` passed (72 pages). No production data used. Group commits remain local; GitHub push permission unavailable.
 
-## B. Sell and deliver (in progress)
+## B. Sell and deliver
 
 | Screen | State | Files / checks | What remains |
 |---|---|---|---|
@@ -66,3 +66,14 @@ Checks for screens 13.2–13.5: TypeScript, changed-file ESLint and design rules
 | 15.3 Pick an order | built | PickOrderHomeLayout, PickWalk, RackView, StopList; left walk, middle rack, always-open scan, wrong product alert/beep and disabled take, picked summary and pack link | No browser/screenshot; camera, sound and mutations not exercised. Less-is-there omitted as explicitly required by spec until backend exists; no backend changes. |
 
 Checks for 15.1–15.3: TypeScript, changed-file ESLint and design rules passed. Commit b57813a contains sales-order entry, decision and delivered views; GitHub push authentication failed again.
+
+| 15.4 Pack an order | built | PackOrderHomeLayout, PackBoard, PackSquares, ScanField, ShopBox, PackedModal; combined scan and squares card, selected product chips, count/shopping panels, typed quantities, fixed result with actual invoice and box art | No browser/screenshot; camera, wrong-scan sound, printing and mutations not exercised. Original large-order square cap retained (60, remainder shown as a count). Print action opens existing invoice for printing. |
+| 15.5 Assign a delivery | built | AssignModal, shared modal result artwork, VanDrawing; pink packed banner, soft chosen person, actual warehouse membership and load, van in result | No browser/screenshot; assign/retry mutation not exercised. The drawn map represents area, not precise location. |
+| 15.6 Dispatch | built | DispatchHomeLayout, CityMap, StopRows, StopCard; Map / By person switch on desktop and phone, warehouse/driver lanes, order cards read product details from existing order endpoint, staff scope stays intact | No browser/screenshot. List shop windows use empty illustrations until detail data is available; unknown areas appear below map. May issue detail reads for each visible grouped card; no new API. |
+| 15.7 Send the goods out | built | SendOutModal, VanDrawing, shared result artwork; selected cards and totals, read-only waiting page, successful/failed cards and server messages | No browser/screenshot; sequential sends and partial failure not exercised. Existing delivery list amount is order total, not computed from payment history. |
+| 15.8 Complete delivery and take payment | built | TakePayment, PaymentChoice, InvoicePaper, DeliveredModal; invoice drawing and actual totals, choice cards and amount/reference on right, pink to-collect banner, result invoice card | No browser/screenshot; payments and print not exercised. Later six-digit code/returned-goods states intentionally excluded per spec (API-15-4 not authorized). |
+| 15.9 Failed delivery and new attempt | built | NotDeliveredDrawer converted to centered reason and retry pages, CompleteDeliveryHomeLayout and DispatchHomeLayout callers; staff saves reason only, manager can retry or defer, saved reason not resubmitted after retry error, result artwork | No browser/screenshot; mutation, discard guard and manager retry not exercised. Bring it back intentionally omitted (API-15-5 not authorized). |
+
+Group B frontend changes built, not visually verified. TypeScript, changed-file ESLint and design rules passed for the last batch. Browser verification remains unavailable, as does backend access; no screenshots were fabricated.
+
+Group B production build: `NEXT_PUBLIC_API_MOCKS=on npm run build` passed. No production database was used. Push remains unavailable due to GitHub authentication; commits are local in the cloud checkout.

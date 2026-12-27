@@ -14,7 +14,7 @@ export const stopKindLabels: Record<TStopKind, string> = {
 export const stopKindTones: Record<TStopKind, string> = {
   road: "bg-info",
   ready: "bg-success",
-  waiting: "bg-warning",
+  waiting: "bg-primary",
   picking: "bg-muted",
 };
 

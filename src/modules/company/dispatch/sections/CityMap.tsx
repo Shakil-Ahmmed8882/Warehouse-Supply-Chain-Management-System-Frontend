@@ -69,7 +69,7 @@ export function CityMap(props: TCityMapProps) {
     <div className={cn("flex min-w-0 flex-col gap-2", className)}>
       <svg
         viewBox="0 0 800 800"
-        className="aspect-square max-h-128 w-full rounded-sm bg-surface-strong"
+        className="aspect-square w-full flex-1 rounded-sm bg-surface-strong"
         aria-label="Drawn map of the delivery areas"
       >
         <path
@@ -154,7 +154,7 @@ export function CityMap(props: TCityMapProps) {
                 cy={pin.y}
                 r={radius}
                 strokeWidth={isSelected ? 8 : 5}
-                className={cn(pin.fill, isSelected ? "stroke-ink" : "stroke-canvas")}
+                className={cn(pin.fill, isSelected ? "stroke-primary-soft" : "stroke-canvas")}
               />
               <text
                 x={pin.x}
@@ -162,7 +162,7 @@ export function CityMap(props: TCityMapProps) {
                 textAnchor="middle"
                 dominantBaseline="central"
                 fontSize={pin.isBig ? 34 : 24}
-                className="fill-canvas font-bold"
+                className="fill-canvas font-semibold"
               >
                 {pin.text}
               </text>
