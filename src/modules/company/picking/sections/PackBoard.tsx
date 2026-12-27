@@ -138,11 +138,12 @@ export function PackBoard(props: TPackBoardProps) {
           </Panel>
         </div>
 
-        <div className="order-1 flex min-w-0 flex-col gap-3 lg:order-2 lg:col-span-2">
+        {/* On a phone only the count comes before the scan field; the rest follows it. */}
+        <div className="contents lg:order-2 lg:col-span-2 lg:flex lg:min-w-0 lg:flex-col lg:gap-3">
           <div
             role="status"
             className={cn(
-              "flex items-center justify-between gap-4 rounded-md px-6 py-5 lg:flex-col lg:py-10 lg:text-center",
+              "order-1 flex items-center justify-between gap-4 rounded-md px-6 py-5 lg:order-0 lg:flex-col lg:py-10 lg:text-center",
               isComplete ? "bg-success text-canvas" : "border border-hairline bg-canvas",
             )}
           >
@@ -154,7 +155,7 @@ export function PackBoard(props: TPackBoardProps) {
               </span>
             </span>
           </div>
-          <Panel className="flex flex-col gap-1 p-4">
+          <Panel className="order-3 flex flex-col gap-1 p-4 lg:order-0">
             <h2 className="text-title-sm font-semibold">Last scans</h2>
             <ul className="flex flex-col">
               {scans.length === 0 ? (
@@ -177,10 +178,12 @@ export function PackBoard(props: TPackBoardProps) {
               ))}
             </ul>
           </Panel>
-          <ShopBox
-            order={order}
-            goods={packing.lines.map((line) => ({ name: line.product.name, category: null }))}
-          />
+          <div className="order-3 min-w-0 lg:order-0">
+            <ShopBox
+              order={order}
+              goods={packing.lines.map((line) => ({ name: line.product.name, category: null }))}
+            />
+          </div>
         </div>
       </div>
 

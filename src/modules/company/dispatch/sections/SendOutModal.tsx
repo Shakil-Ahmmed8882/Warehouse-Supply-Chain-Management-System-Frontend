@@ -3,9 +3,11 @@
 import { Check, PackageOpen, Truck } from "lucide-react";
 import { useState } from "react";
 import { EmptyState } from "@/components/EmptyState";
+import { PackArt } from "@/components/art/PackArt";
 import { ShopArt } from "@/components/art/ShopArt";
 import { TruckMark } from "@/components/art/TruckMark";
 import { cn } from "@/lib/cn";
+import { packKindOf, toneOf } from "@/lib/packArt";
 import { useDeliveryOrder } from "../services/dispatch.service.hooks";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
@@ -132,12 +134,10 @@ function LoadStep(props: { ready: TDelivery[] }) {
               {formatMoney(total)} <span className="text-title-sm">for {pieces} pieces</span>
             </p>
           </div>
-          <TruckMark
-            first="fill-canvas"
-            second="fill-ink"
-            wheel="stroke-ink"
-            className="hidden w-44 sm:block"
-          />
+          <div className="hidden items-end gap-4 sm:flex">
+            <TruckMark first="fill-canvas" second="fill-ink" wheel="stroke-ink" className="w-44" />
+            {chosen[0] ? <LoadedGoods salesOrderId={chosen[0].salesOrder.id} /> : null}
+          </div>
         </div>
         <div className="road h-4" />
       </div>
@@ -184,6 +184,24 @@ function LoadStep(props: { ready: TDelivery[] }) {
         </ShowIf>
       </MultipageModal.Footer>
     </>
+  );
+}
+
+// The goods beside the van, drawn from the first order that goes in it.
+function LoadedGoods(props: { salesOrderId: string }) {
+  const items = useDeliveryOrder(props.salesOrderId).data?.items ?? [];
+  if (items.length === 0) return null;
+  const names = Array.from({ length: 3 }, (_, index) => items[index % items.length].product.name);
+
+  return (
+    <div aria-hidden="true" className="mb-1 flex gap-1.5 rounded-sm bg-canvas p-2">
+      {names.map((name, index) => (
+        <div key={index} className={cn("flex rounded-xs px-2 py-2", toneOf(name).ground)}>
+          <PackArt kind={packKindOf(name)} className={cn("size-6", toneOf(name).art)} />
+          <PackArt kind={packKindOf(name)} className={cn("size-6", toneOf(name).art)} />
+        </div>
+      ))}
+    </div>
   );
 }
 

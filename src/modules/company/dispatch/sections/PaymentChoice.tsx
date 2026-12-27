@@ -71,7 +71,12 @@ export function PaymentChoice(props: TPaymentChoiceProps) {
             key={item.value}
             aria-pressed={item.value === quick}
             onClick={() => onQuick(item.value)}
-            className={cn(card, item.value === quick ? chosen : other)}
+            // Three across leaves no room beside the dot on a phone, so the words go under it.
+            className={cn(
+              card,
+              "max-sm:flex-col max-sm:items-start max-sm:gap-2",
+              item.value === quick ? chosen : other,
+            )}
           >
             {radio(item.value === quick)}
             <span>

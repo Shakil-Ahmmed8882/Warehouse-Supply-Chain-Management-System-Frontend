@@ -90,7 +90,7 @@ export function ShopList(
                     className={cn(
                       "flex w-full cursor-pointer items-center gap-3 rounded-md p-3 shadow-card hover:bg-surface-soft",
                       isGrid
-                        ? cn("flex-col p-5 text-center", toneOf(shop.name).ground)
+                        ? cn("h-full flex-col p-5 text-center", toneOf(shop.name).ground)
                         : "text-left",
                       shop.id === chosenId && "bg-primary-soft text-primary-text",
                     )}
@@ -103,11 +103,13 @@ export function ShopList(
                         className={cn(toneOf(shop.name).ground, toneOf(shop.name).art)}
                       />
                     )}
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-title-sm font-semibold">
+                    <span className="w-full min-w-0 flex-1">
+                      <span
+                        className={cn("block text-title-sm font-semibold", !isGrid && "truncate")}
+                      >
                         {shop.name}
                       </span>
-                      <span className="block truncate text-body-sm text-muted">
+                      <span className={cn("block text-body-sm text-muted", !isGrid && "truncate")}>
                         {[shop.area, shop.phone].filter(Boolean).join(", ")}
                       </span>
                     </span>

@@ -86,7 +86,11 @@ function OrderRow(props: { base: string; order: TSalesOrderRow; today: string })
       )}
     >
       <div className="flex min-w-0 items-start gap-3">
-        <ShopArt awning={tone.art} className="w-24 sm:w-28" />
+        <ShopArt
+          awning={tone.art}
+          goods={order.products?.map((product) => ({ name: product.name, category: null }))}
+          className="w-24 sm:w-28"
+        />
         <div className="min-w-0 flex-1">
           <h2 className="text-title-sm font-semibold">{order.shop.name}</h2>
           <p className="text-caption-sm text-muted">
@@ -100,7 +104,12 @@ function OrderRow(props: { base: string; order: TSalesOrderRow; today: string })
         {when?.text === "Paid" || when?.text === "To pay" ? (
           <StatusPill tone={when.text === "Paid" ? "done" : "waiting"}>{when.text}</StatusPill>
         ) : (
-          <span className={cn(when?.isLate ? "font-semibold text-error-strong" : "text-muted")}>
+          <span
+            className={cn(
+              when?.isLate ? "font-semibold text-error-strong" : "text-muted",
+              isWaiting && when?.text === "Today" && "font-semibold text-warning",
+            )}
+          >
             {when?.text === "Today" ? "Wanted today" : when?.text}
           </span>
         )}

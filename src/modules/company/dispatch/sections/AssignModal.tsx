@@ -24,6 +24,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/cn";
 import { formatWeekday } from "@/lib/formatDate";
+import { toneOf } from "@/lib/packArt";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { loadOf } from "../dispatch-stops";
 import type { TDelivery, TDeliveryOrder, TDeliveryPerson } from "../dispatch.types";
@@ -183,7 +184,7 @@ function AssignStep(props: TAssignStepProps) {
                 className="w-32"
               />
               <ShopArt
-                awning="text-success"
+                awning={toneOf(order.shop.name).art}
                 goods={order.items.map((item) => ({ name: item.product.name, category: null }))}
                 className="w-28"
               />
@@ -224,7 +225,11 @@ function AssignStep(props: TAssignStepProps) {
                 </li>
               ))}
             </ul>
-            <CityMap className="hidden md:flex" pins={pinsFor(order, rows)} />
+            <CityMap
+              className="hidden md:flex"
+              warehouseName={order?.warehouse.name}
+              pins={pinsFor(order, rows)}
+            />
           </NoResultFoundWrapper>
         </div>
         <FormError message={(assign.error ?? retry.error)?.message ?? ""} />

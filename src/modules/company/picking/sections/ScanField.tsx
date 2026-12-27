@@ -54,7 +54,8 @@ export function ScanField(props: TScanFieldProps) {
           Check
         </BaseButton>
       </form>
-      <div className={cn(inlineCamera && "xl:mt-7")}>
+      {/* The "cannot read barcodes" sentence must not squeeze the field beside it. */}
+      <div className={cn(inlineCamera && "xl:mt-7 xl:max-w-56 xl:shrink-0")}>
         <CameraScanner onCode={send} />
       </div>
     </div>

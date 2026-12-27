@@ -97,6 +97,11 @@ function DispatchContent(props: TDispatchHomeLayoutProps) {
   const numbers = new Map(stops.map((stop, index) => [stop.key, index + 1]));
   const shown = chip === "all" ? stops : stops.filter((stop) => stop.kind === chip);
   const selected = shown.find((stop) => stop.key === selectedKey) ?? shown[0];
+  // The drawn map has one warehouse; it is named when every record comes from the same one.
+  const houses = new Set(
+    [...own, ...(packed.data ?? []), ...(picking.data ?? [])].map((item) => item.warehouse.name),
+  );
+  const warehouseName = houses.size === 1 ? [...houses][0] : undefined;
   const ready = own.filter((delivery) => delivery.status === "ASSIGNED");
   const myReady = ready.filter((delivery) => delivery.assignedTo?.id === membership.id);
   const error = deliveries.error ?? packed.error ?? picking.error;
@@ -186,6 +191,7 @@ function DispatchContent(props: TDispatchHomeLayoutProps) {
                 <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">
                   <Panel className="overflow-hidden p-2">
                     <FilterChips
+                      isWrapping
                       label="Deliveries"
                       value={chip}
                       onChange={setChip}
@@ -217,6 +223,7 @@ function DispatchContent(props: TDispatchHomeLayoutProps) {
                 <Panel className="flex flex-col gap-3 p-3 lg:col-span-3">
                   <CityMap
                     className="flex-1"
+                    warehouseName={warehouseName}
                     pins={shown.map((stop) => ({
                       key: stop.key,
                       area: stop.area,

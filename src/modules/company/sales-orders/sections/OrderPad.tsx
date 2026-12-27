@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, TriangleAlert, X } from "lucide-react";
+import { Check, TriangleAlert } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
@@ -10,7 +10,6 @@ import { PageHeader } from "@/components/PageHeader";
 import { formatCount } from "@/lib/formatNumber";
 import { ErrorState } from "@/components/ErrorState";
 import { FormError } from "@/components/form/FormField";
-import { Link } from "@/components/navigation/Link";
 import { Panel } from "@/components/Panel";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
@@ -204,18 +203,12 @@ export function OrderPad(props: TOrderPadProps) {
   const failed = shopQuery.error ?? lookup.error;
 
   return (
-    <div className="flex flex-col gap-4 max-md:fixed max-md:inset-0 max-md:z-45 max-md:overflow-y-auto max-md:bg-surface-soft max-md:p-4">
+    // On a phone this is a full screen that scrolls: its cards must keep their height, not shrink.
+    <div className="flex flex-col gap-4 max-md:fixed max-md:inset-0 max-md:z-45 max-md:overflow-y-auto max-md:bg-surface-soft max-md:p-4 max-md:*:shrink-0">
       <PageHeader
         title="New sales order"
         crumbs={[{ label: "Sales orders", href: `${base}/sales-orders` }]}
       />
-      <Link
-        href={`${base}/sales-orders`}
-        className="flex h-10 w-fit shrink-0 items-center gap-2 text-title-sm font-semibold md:hidden"
-      >
-        <X className="size-5" aria-hidden="true" />
-        Close the order
-      </Link>
 
       {failed ? (
         <Panel>

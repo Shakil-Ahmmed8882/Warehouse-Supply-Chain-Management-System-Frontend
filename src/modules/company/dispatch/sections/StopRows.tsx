@@ -1,6 +1,7 @@
 import { ShopArt } from "@/components/art/ShopArt";
 import { cn } from "@/lib/cn";
 import { formatMoney } from "@/lib/money";
+import { toneOf } from "@/lib/packArt";
 import { stopKindLabels, stopKindTones, type TStop } from "../dispatch-stops";
 
 type TStopRowsProps = {
@@ -27,16 +28,7 @@ export function StopRows(props: TStopRowsProps) {
             )}
           >
             <StopNumber stop={stop} number={numbers.get(stop.key) ?? 0} />
-            <ShopArt
-              awning={
-                stop.kind === "waiting"
-                  ? "text-success"
-                  : stop.kind === "ready"
-                    ? "text-warning"
-                    : "text-info"
-              }
-              className="w-16"
-            />
+            <ShopArt awning={toneOf(stop.shopName).art} className="w-16 max-sm:hidden" />
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="truncate text-title-sm font-semibold">{stop.shopName}</span>
               <span className="truncate text-body-sm text-muted">

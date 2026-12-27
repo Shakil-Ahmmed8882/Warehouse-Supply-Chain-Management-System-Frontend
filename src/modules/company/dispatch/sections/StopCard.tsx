@@ -41,7 +41,7 @@ export function StopCard(props: TStopCardProps) {
       <div className="flex min-w-0 flex-1 items-center gap-3">
         {compact ? (
           <ShopArt
-            awning={stop.kind === "waiting" ? "text-success" : "text-info"}
+            awning={toneOf(stop.shopName).art}
             goods={goods.map((item) => ({ name: item.product.name, category: null }))}
             className="w-24"
           />
@@ -66,7 +66,7 @@ export function StopCard(props: TStopCardProps) {
       >
         {!compact ? (
           <ShopArt
-            awning={stop.kind === "waiting" ? "text-success" : "text-info"}
+            awning={toneOf(stop.shopName).art}
             goods={goods.map((item) => ({ name: item.product.name, category: null }))}
             className="mx-auto w-44"
           />

@@ -1,6 +1,7 @@
 import { ShopArt } from "@/components/art/ShopArt";
 import { Panel } from "@/components/Panel";
 import { cn } from "@/lib/cn";
+import { toneOf } from "@/lib/packArt";
 import { countOf, type TPickChoice } from "../picking-progress";
 import type { TPickLine } from "../picking.types";
 
@@ -23,7 +24,7 @@ export function OtherPicks(props: TOtherPicksProps) {
         </p>
       </div>
       <ul className="flex flex-col gap-3">
-        {choices.map(({ task }, index) => {
+        {choices.map(({ task }) => {
           const goods = [
             ...new Set(
               lines
@@ -42,11 +43,7 @@ export function OtherPicks(props: TOtherPicksProps) {
                   selectedId === task.id ? "bg-primary-soft" : "bg-canvas hover:bg-surface-soft",
                 )}
               >
-                <ShopArt
-                  className="w-16"
-                  awning={["text-info", "text-primary", "text-warning"][index % 3]}
-                  goods={goods}
-                />
+                <ShopArt className="w-16" awning={toneOf(task.shop.name).art} goods={goods} />
                 <div className="min-w-0">
                   <p className="font-semibold">{task.shop.name}</p>
                   <p className="text-caption-sm text-muted">

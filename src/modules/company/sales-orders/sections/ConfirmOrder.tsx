@@ -14,6 +14,7 @@ import { UnderlineTabs } from "@/components/data-table/UnderlineTabs";
 import { ErrorState } from "@/components/ErrorState";
 import { FormError } from "@/components/form/FormField";
 import { Panel } from "@/components/Panel";
+import { ProgressBar } from "@/components/ProgressBar";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { SmoothResizeWrapper } from "@/components/reusable-components/layouts/wrapper/smooth-resize/SmoothResizeWrapper";
@@ -27,7 +28,7 @@ import { formatDate } from "@/lib/formatDate";
 import { formatCount } from "@/lib/formatNumber";
 import { addMoney, compareMoney, formatMoney } from "@/lib/money";
 import { packKindOf, toneOf } from "@/lib/packArt";
-import { shelvesToHold, type TFreeShelf } from "../held-stock";
+import { holdAsPlanned, shelvesToHold, type TFreeShelf } from "../held-stock";
 import type { TSalesOrderDetail, TSalesOrderItem } from "../sales-orders.types";
 import { useProductStocks, useSalesOrderCommand } from "../services/sales-orders.service.hooks";
 import { Warning } from "./NumberPad";
@@ -76,9 +77,10 @@ function ConfirmQuestion(props: TConfirmOrderProps) {
   const { shop } = order;
   const shown = order.items.find((item) => item.id === shownId) ?? order.items[0];
   const shownStock = stocks[order.items.indexOf(shown)];
-  const shelves = shownStock?.data
+  const free = shownStock?.data
     ? shelvesToHold(shownStock.data, order.warehouse.id, shown.quantityOrdered)
     : [];
+  const shelves = shown?.planned ? holdAsPlanned(free, shown.planned) : free;
   const exposure = addMoney(shop.due, order.totalAmount);
   const isOverLimit = compareMoney(exposure, shop.creditLimit) > 0;
   const needsReason = isOverLimit || isReasonAsked;
@@ -141,10 +143,12 @@ function ConfirmQuestion(props: TConfirmOrderProps) {
                 <p className="text-caption-sm text-muted">
                   {shelfFacts(shelves) || "Shelf details not available."}
                 </p>
-                <p className="text-caption-sm text-muted">
-                  Estimated from current free stock; final shelf and batch are assigned by the
-                  server.
-                </p>
+                <ShowIf condition={!shown.planned}>
+                  <p className="text-caption-sm text-muted">
+                    Estimated from current free stock; final shelf and batch are assigned by the
+                    server.
+                  </p>
+                </ShowIf>
                 {shownStock?.error ? (
                   <ErrorState error={shownStock.error} onRetry={() => shownStock.refetch()} />
                 ) : (
@@ -187,10 +191,12 @@ function ConfirmQuestion(props: TConfirmOrderProps) {
               <span className="text-muted">Order total</span>
               <strong>{formatMoney(order.totalAmount)}</strong>
             </p>
-            <progress
-              className="h-2 w-full accent-primary"
-              value={Math.min(Number(exposure), Number(shop.creditLimit))}
-              max={Math.max(1, Number(shop.creditLimit))}
+            <ProgressBar
+              label="Share of the credit limit in use"
+              tone={isOverLimit ? "primary" : "success"}
+              className="h-2"
+              value={Number(exposure)}
+              max={Number(shop.creditLimit)}
             />
             <p className="text-caption-sm text-muted">
               With this order: {creditUse(exposure, shop.creditLimit)}
@@ -275,7 +281,7 @@ function creditUse(exposure: string, limit: string) {
   const cap = Number(limit);
   if (cap <= 0) return "the shop has no credit limit";
   // A rounded share for reading only; no money is computed from it.
-  return `uses ${Math.round((Number(exposure) / cap) * 100)} percent of the credit limit`;
+  return `${Math.round((Number(exposure) / cap) * 100)} percent of the ${formatMoney(limit)} limit`;
 }
 
 // Every free piece of the shelves as a pack, the held ones in primary.

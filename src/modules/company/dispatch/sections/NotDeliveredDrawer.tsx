@@ -28,6 +28,7 @@ import {
   useOpenDeliveries,
   useRetryDelivery,
 } from "../services/dispatch.service.hooks";
+import { ReasonArt } from "./ReasonArt";
 import { VanDrawing } from "./VanDrawing";
 
 const LATER = "later";
@@ -132,7 +133,11 @@ function ReasonStep(props: {
     <>
       <MultipageModal.Body>
         <h2 className="text-title-md">Why did it not go through?</h2>
-        <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-5" role="group" aria-label="Reason">
+        <div
+          className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
+          role="group"
+          aria-label="Reason"
+        >
           {failureReasonChoices.map((choice) => (
             <button
               key={choice.value}
@@ -151,11 +156,9 @@ function ReasonStep(props: {
                   : "bg-canvas hover:bg-surface-soft",
               )}
             >
-              {choice.value === "SHOP_CLOSED" ? (
-                <ShopArt className="w-20" awning="text-primary" />
-              ) : (
-                <choice.icon className="size-14 rounded-md bg-primary-soft p-3 text-primary-text" />
-              )}
+              <span className="flex h-16 items-center justify-center">
+                <ReasonArt reason={choice.value} />
+              </span>
               <span className="text-body-sm font-semibold">{choice.label}</span>
             </button>
           ))}

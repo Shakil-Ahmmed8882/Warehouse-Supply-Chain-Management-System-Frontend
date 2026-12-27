@@ -6,6 +6,7 @@ import { ErrorState } from "@/components/ErrorState";
 import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/apiError";
 import { Panel } from "@/components/Panel";
+import { ProgressBar } from "@/components/ProgressBar";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { formatDate, formatMoment } from "@/lib/formatDate";
@@ -49,6 +50,7 @@ export function OrderJourney(props: TOrderJourneyProps) {
         order={order}
         base={base}
         isDelivered={isDelivered}
+        broughtBy={isDelivered ? latest?.assignedTo?.name : undefined}
         historyLast={
           isDelivered && !isPaid
             ? `${formatMoney(left)} to collect${order.dueDate ? ` by ${formatDate(order.dueDate)}` : ""}`
@@ -68,10 +70,12 @@ export function OrderJourney(props: TOrderJourneyProps) {
           </h2>
           {isDelivered ? (
             <>
-              <progress
-                className="h-3 w-full accent-success"
-                value={Math.min(Number(paid), Number(order.totalAmount))}
-                max={Math.max(1, Number(order.totalAmount))}
+              <ProgressBar
+                label={`${formatMoney(paid)} paid of ${formatMoney(order.totalAmount)}`}
+                tone="success"
+                className="h-3 bg-warning-soft"
+                value={Number(paid)}
+                max={Number(order.totalAmount)}
               />
               <dl className="flex flex-col gap-4 text-body-sm">
                 <div className="flex justify-between">
@@ -154,6 +158,9 @@ export function OrderJourney(props: TOrderJourneyProps) {
       <RecordPaymentModal
         shopId={order.shop.id}
         salesOrderId={order.id}
+        description={
+          invoice ? `${order.soNumber}, invoice ${invoice.invoiceNumber}` : order.soNumber
+        }
         isOpen={isPaying}
         onClose={() => setPaying(false)}
       />

@@ -30,6 +30,8 @@ type TSummaryProps = {
   children: ReactNode;
   isDelivered?: boolean;
   historyLast?: string;
+  // Who took the goods to the shop, once it is known.
+  broughtBy?: string;
 };
 
 export function SalesOrderSummary(props: TSummaryProps) {
@@ -74,6 +76,7 @@ export function SalesOrderSummary(props: TSummaryProps) {
     ],
     ["Entered by", `${order.enteredBy.name}, ${formatDayMonth(order.createdAt)}`],
     ...(order.confirmedBy ? [["Confirmed by", order.confirmedBy.name]] : []),
+    ...(props.broughtBy ? [["Brought by", props.broughtBy]] : []),
     ...(order.deliveredAt ? [["Delivered", formatMoment(order.deliveredAt)]] : []),
     ["Note", order.notes ?? "None"],
   ];
@@ -156,12 +159,14 @@ export function SalesOrderSummary(props: TSummaryProps) {
               <table className="w-full text-body-sm">
                 <thead className="text-muted">
                   <tr>
-                    <th className="px-6 py-3 text-left font-normal">Product</th>
-                    <th className="px-3 py-3 text-right font-normal">
+                    <th className="px-4 py-3 text-left font-normal sm:px-6">Product</th>
+                    <th className="px-2 py-3 text-right font-normal sm:px-3">
                       {isDelivered ? "Pieces taken" : "Pieces"}
                     </th>
-                    <th className="px-3 py-3 text-right font-normal">Selling price</th>
-                    <th className="px-6 py-3 text-right font-normal">Total</th>
+                    <th className="px-3 py-3 text-right font-normal max-sm:hidden">
+                      Selling price
+                    </th>
+                    <th className="px-4 py-3 text-right font-normal sm:px-6">Total</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -186,6 +191,9 @@ export function SalesOrderSummary(props: TSummaryProps) {
                             <div>
                               <p className="font-semibold">{item.product.name}</p>
                               <p className="text-caption-sm text-muted">{item.product.sku}</p>
+                              <p className="text-caption-sm text-muted sm:hidden">
+                                {formatMoney(item.unitSellingPrice)} each
+                              </p>
                             </div>
                             <div
                               className="hidden flex-wrap items-center gap-1 lg:flex"
@@ -206,15 +214,15 @@ export function SalesOrderSummary(props: TSummaryProps) {
                             </div>
                           </div>
                         </td>
-                        <td className="px-3 py-3 text-right">
-                          {quantity === null ? "—" : formatCount(quantity)}
+                        <td className="px-2 py-3 text-right sm:px-3">
+                          {quantity === null ? "Not recorded" : formatCount(quantity)}
                         </td>
-                        <td className="px-3 py-3 text-right whitespace-nowrap">
+                        <td className="px-3 py-3 text-right whitespace-nowrap max-sm:hidden">
                           {formatMoney(item.unitSellingPrice)}
                         </td>
-                        <td className="px-6 py-3 text-right font-semibold whitespace-nowrap">
+                        <td className="px-4 py-3 text-right font-semibold whitespace-nowrap sm:px-6">
                           {quantity === null
-                            ? "—"
+                            ? "Not recorded"
                             : formatMoney(
                                 isDelivered
                                   ? multiplyMoney(item.unitSellingPrice, quantity)
