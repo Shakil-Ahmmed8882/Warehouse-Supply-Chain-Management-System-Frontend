@@ -93,28 +93,27 @@ Read this with `blueprint.md` before drawing or building. Update it on every pic
 ## Screens: 99 planned
 Numbers are from `docs/planning/spec-planning/index.md`.
 
-| Group | All | Done | Built, not fully verified | Picked, not built | Left |
-|---|---|---|---|---|---|
-| Sign in and start: 2.1-2.5, 2.7, 3.1, 18.1 | 8 | 8 | | | |
-| Sidebar 1.1, owner dashboard 17.1 | 2 | 2 | | | |
-| Receive and put on a shelf: 11.1-11.6, 18.5 | 7 | | 7 | | |
-| A. Purchase order and supplier answer: 10.1-10.6, 18.2-18.4 | 9 | | 9 | | |
-| B. Sell and deliver: 13.1-13.5, 15.1-15.9 | 14 | | 14 | | |
-| C. Shops and money: 9.1-9.4, 14.1-14.4, 18.6 | 9 | | 9 | | |
-| D. Stock: 12.1-12.6, 16.1-16.3 | 9 | | 9 | | |
-| E. Warehouses, products, suppliers: 6.1-6.5, 7.1-7.3, 8.1-8.4 | 12 | | 12 | | |
-| F. Company and team: 2.6, 3.2-3.4, 4.1-4.4, 5.1-5.3 | 11 | | 11 | | |
-| G. Home and reports: 17.2-17.8 | 7 | | 7 | | |
-| H. Platform admin: 19.1-19.8 | 8 | | 8 | | |
-| Shared pieces: table 1.2, form 1.3, empty and error states 1.4 | 3 | | 3 | | |
-| **Total** | **99** | **10** | **89** | **0** | **0** |
+| Group | All | Done | Blocked |
+|---|---|---|---|
+| Sign in and start: 2.1-2.5, 2.7, 3.1, 18.1 | 8 | 8 |  |
+| Sidebar 1.1, owner dashboard 17.1 | 2 | 2 |  |
+| Receive and put on a shelf: 11.1-11.6, 18.5 | 7 | 7 |  |
+| A. Purchase order and supplier answer: 10.1-10.6, 18.2-18.4 | 9 | 9 |  |
+| B. Sell and deliver: 13.1-13.5, 15.1-15.9 | 14 | 14 |  |
+| C. Shops and money: 9.1-9.4, 14.1-14.4, 18.6 | 9 | 9 |  |
+| D. Stock: 12.1-12.6, 16.1-16.3 | 9 | 9 |  |
+| E. Warehouses, products, suppliers: 6.1-6.5, 7.1-7.3, 8.1-8.4 | 12 | 12 |  |
+| F. Company and team: 2.6, 3.2-3.4, 4.1-4.4, 5.1-5.3 | 11 | 10 | 1 |
+| G. Home and reports: 17.2-17.8 | 7 | 6 | 1 |
+| H. Platform admin: 19.1-19.8 | 8 | 8 |  |
+| Shared pieces: table 1.2, form 1.3, empty and error states 1.4 | 3 | 3 |  |
+| **Total** | **99** | **97** | **2** |
 
-"Left" means not redesigned in the new look; many already work in the app with the older look.
+Done means seen at 1440px and phone width in a local run on 27 December. Some done screens show sample
+records, and saving was not exercised: `flow/REPORT.md`, "Local browser check". Blocked: 4.4 (no endpoint
+changes a role) and 17.7 (no activity endpoint).
 
 **Settled by default:** 15.1 camera-off (scan 9) and 15.4 result window (pack 9) were never answered; the
 ticked frame is built (their specs say which).
 
-**Next:** the long run in `GOAL.md`. Groups E to H and the shared pieces (41 screens) get no drawings; the run
-builds them with the default.
-
-**Continuation checkpoint:** Groups G/H are implemented and published on the owner fork. Final comparison and integration QA remain pending. See `flow/REPORT.md`.
+**Next:** the owner's own look at the running app, then the backend gaps listed in `flow/REPORT.md`.

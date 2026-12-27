@@ -186,3 +186,179 @@ The earlier preview captures are actual browser output, not the locked reference
 | 19.8 System health and trial length | built | System route, SystemHomeLayout, platform shell/nav; overall health, recheck, trial/AI settings | Real health and save not exercised; no separate live/ready endpoints assumed. |
 
 Continuation checks: final changed-source ESLint (54 files), TypeScript, design-rule check and npm run ai:check passed before commit formatting. npm ci completed on Node 24.24.0. Mock browser smoke checks rendered 14 new screens at 1440px and 390px without uncaught errors or horizontal overflow. 19.3 phone confirmation displayed; desktop click was intercepted by the Next development overlay, so desktop modal remains unverified. No live mutations or backend integration tested. The 29 browser captures are in the cloud checkout only and have not been published. Production build recheck started; completion not yet recorded. Screens stay built (not full parity-verified), not done.
+
+## Local browser check, 27 December
+
+Frontend, backend and a disposable embedded Postgres with seeded demo records, on one machine. No production data.
+Every screen was opened in Chrome at 1440px and 390px and saved as `design-reference/built/<screen>.png` and
+`<screen>-phone.png`; open windows and drawers are `<screen>-window`, `-order` or `-drawer` files. Each was
+compared with its locked picture, or with the default named in `remaining.md`, in two review rounds, and what
+was found was fixed and captured again. These states replace the "What remains" notes above about browsers,
+screenshots and backend access.
+
+States: **verified** = seen at both widths, no known difference left. **sample** = verified, but the named records
+come from the app's own sample files because the backend has no endpoint yet. **blocked** = a part cannot be built
+without the backend.
+
+Not exercised anywhere: saving. Every write was either left unclicked or answered with a stand-in reply, so result
+pages after a real save, server error messages, camera scanning, printing and CSV downloads were not seen.
+
+Backend (sections 23 and 25, for 13.1 and 13.4): made in the backend checkout on this machine with a test, its
+150 integration tests passing, and left uncommitted as `GOAL.md` says.
+
+For the owner: Alerts (17.5), Reports (17.6) and Activity (17.7) open only by their address. The menu list in
+`GOAL.md` leaves them out, so no link was added.
+
+### Sign in and start
+
+| Screen | State | Note |
+|---|---|---|
+| 2.1 Register a company | verified |  |
+| 2.2 Confirm your email | verified |  |
+| 2.3 Log in | verified |  |
+| 2.4 Forgot password | verified |  |
+| 2.5 Set a new password | verified |  |
+| 2.7 Team invitation | verified |  |
+| 3.1 Create a company | verified |  |
+| 18.1 Supplier invitation | verified |  |
+
+### Shared pieces and dashboards
+
+| Screen | State | Note |
+|---|---|---|
+| 1.1 Sidebar | verified |  |
+| 1.2 Data table | verified |  |
+| 1.3 Form | verified |  |
+| 1.4 Empty, loading, error and not allowed | verified |  |
+| 17.1 Owner dashboard | verified |  |
+| 17.2 Manager dashboard | verified |  |
+| 17.3 Staff home | verified | Cash held waits for API-17-1. |
+
+### Company and team
+
+| Screen | State | Note |
+|---|---|---|
+| 2.6 Choose a workspace | verified |  |
+| 3.2 First warehouse | verified |  |
+| 3.3 Trial started and checklist | sample | Sample records: subscription (it says active, so the free-trial line is hidden). |
+| 3.4 Opening stock and dues | verified | Saving opening balances has no endpoint; the screen says it is a local demo. |
+| 4.1 Team members | verified |  |
+| 4.2 Invite a team member | verified |  |
+| 4.3 Invitation link and resend | verified |  |
+| 4.4 Member access and roles | blocked | No endpoint changes a member's role or permissions, so the drawer is read-only. |
+| 5.1 Company settings | sample | Sample records: company settings. |
+| 5.2 Plan and trial | sample | Sample records: plan and usage. |
+| 5.3 Help and report a problem | verified | Sending a problem report has no endpoint; the screen says it is a local demo. |
+
+### Warehouses, products, suppliers
+
+| Screen | State | Note |
+|---|---|---|
+| 6.1 Warehouses | verified |  |
+| 6.2 New warehouse | verified |  |
+| 6.3 Warehouse detail | verified |  |
+| 6.4 Zones, racks and shelves | verified |  |
+| 6.5 Warehouse map | verified |  |
+| 7.1 Product catalog | verified | Category chips wait for API-7-1. |
+| 7.2 New product | verified |  |
+| 7.3 Product detail | verified |  |
+| 8.1 Suppliers | verified |  |
+| 8.2 New supplier | verified |  |
+| 8.3 Supplier detail | verified |  |
+| 8.4 Invite supplier | verified |  |
+
+### Shops and money
+
+| Screen | State | Note |
+|---|---|---|
+| 9.1 Shops and dues | verified |  |
+| 9.2 New shop | verified |  |
+| 9.3 Shop detail | verified |  |
+| 9.4 Credit limit and payment days | verified |  |
+| 14.1 Invoices | verified | Paid, due and status in the list wait for API-14-1. |
+| 14.2 Invoice | verified |  |
+| 14.3 Record a payment and split it | verified |  |
+| 14.4 Shop ledger | verified |  |
+
+### Buying and receiving
+
+| Screen | State | Note |
+|---|---|---|
+| 10.1 Purchase orders list | verified |  |
+| 10.2 New purchase order | verified |  |
+| 10.3 Send a draft for approval | verified |  |
+| 10.4 Approve or send back | verified |  |
+| 10.5 Record supplier answer | verified |  |
+| 10.6 Follow and close | verified |  |
+| 11.1 Arrivals | verified |  |
+| 11.2 Count a delivery | verified |  |
+| 11.3 Check the quality | verified |  |
+| 11.4 Goods receipt | verified |  |
+| 11.5 Waiting for a shelf | verified |  |
+| 11.6 Put goods on a shelf | verified |  |
+
+### Stock
+
+| Screen | State | Note |
+|---|---|---|
+| 12.1 Inventory | verified |  |
+| 12.2 Stock of one product | verified |  |
+| 12.3 Stock movements | verified |  |
+| 12.4 Batches and expiry | sample | Sample records: batches. |
+| 12.5 Batch detail and recall | sample | Sample records: batch journey. |
+| 12.6 Reorder planner | sample | Sample records: reorder suggestions. |
+| 16.1 Transfers between warehouses | sample | Sample records: transfers. |
+| 16.2 Stock counts and adjustments | sample | Sample records: stock counts. |
+| 16.3 Returns and quarantine | sample | Sample records: returns and quarantine. |
+
+### Selling, picking and delivery
+
+| Screen | State | Note |
+|---|---|---|
+| 13.1 Sales orders list | verified | Goods in the shop windows need the backend change below; without it the windows are empty. |
+| 13.2 New sales order | verified |  |
+| 13.3 Order waiting for a yes | verified |  |
+| 13.4 Confirm and reserve stock | verified | Exact shelves and batches need the backend change below; without it the screen says it is an estimate. |
+| 13.5 Delivered order | verified |  |
+| 15.1 Scan | verified |  |
+| 15.2 Orders to pick | verified |  |
+| 15.3 Pick an order | verified |  |
+| 15.4 Pack an order | verified |  |
+| 15.5 Assign a delivery | verified |  |
+| 15.6 Dispatch | verified |  |
+| 15.7 Send the goods out | verified |  |
+| 15.8 Complete delivery and take payment | verified |  |
+| 15.9 Failed delivery and new attempt | verified |  |
+
+### Home and reports
+
+| Screen | State | Note |
+|---|---|---|
+| 17.4 My tasks | verified |  |
+| 17.5 Alerts | sample | Sample records: batch rows (the counts are real, so fewer rows than a count can show). |
+| 17.6 Reports | sample | Sample records: report figures. |
+| 17.7 Activity history | blocked | Live history waits for API-17-4. In the normal app it shows the not-available state; it was checked in sample-data mode. |
+| 17.8 AI assistant | sample | Sample records: assistant answers. |
+
+### Supplier portal
+
+| Screen | State | Note |
+|---|---|---|
+| 18.2 Supplier home and company picker | verified |  |
+| 18.3 Supplier purchase orders | verified |  |
+| 18.4 Supplier accept or decline | verified |  |
+| 18.5 Supplier: what arrived | verified |  |
+| 18.6 Supplier: money owed | verified |  |
+
+### Platform admin
+
+| Screen | State | Note |
+|---|---|---|
+| 19.1 Platform dashboard | verified |  |
+| 19.2 Companies | verified |  |
+| 19.3 Company detail | verified |  |
+| 19.4 Plans | sample | Sample records: plan prices and limits. |
+| 19.5 Subscriptions and trials | verified |  |
+| 19.6 Problem reports | sample | Sample records: problem reports. |
+| 19.7 Problem report detail | sample | Sample records: problem report. |
+| 19.8 System health and trial length | sample | Sample records: health and settings. |
