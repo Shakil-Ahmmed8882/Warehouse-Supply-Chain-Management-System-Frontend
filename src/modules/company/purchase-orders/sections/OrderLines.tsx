@@ -13,6 +13,7 @@ export function OrderLines(props: { order: TPurchaseOrderDetail }) {
 
   return (
     <Panel className="overflow-hidden">
+      <h2 className="px-6 pt-5 pb-2 text-title-md">Products</h2>
       <DataTable
         caption="Products on this order"
         rows={order.items}
@@ -48,7 +49,29 @@ const columns: TColumn<TPurchaseOrderItem>[] = [
     key: "product",
     header: "Product",
     phone: "title",
-    cell: (line) => <ProductMark name={line.product.name} detail={line.product.sku} />,
+    cell: (line) => {
+      const tone = toneOf(line.product.name);
+      const shown = Math.min(line.quantityOrdered, 56);
+      return (
+        <div className="flex flex-col gap-2">
+          <ProductMark name={line.product.name} detail={line.product.sku} />
+          <div className="flex flex-wrap items-center gap-1 pl-14" aria-hidden="true">
+            {Array.from({ length: shown }, (_, index) => (
+              <PackArt
+                key={index}
+                kind={packKindOf(line.product.name)}
+                className={cn("size-4", tone.art)}
+              />
+            ))}
+            {line.quantityOrdered > shown ? (
+              <span className="text-caption-sm text-muted">
+                +{formatCount(line.quantityOrdered - shown)}
+              </span>
+            ) : null}
+          </div>
+        </div>
+      );
+    },
   },
   {
     key: "pieces",

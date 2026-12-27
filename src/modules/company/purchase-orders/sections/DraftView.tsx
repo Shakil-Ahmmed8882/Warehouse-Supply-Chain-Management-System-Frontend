@@ -1,7 +1,6 @@
 "use client";
 
 import { Ellipsis, Pencil, Send, Trash2 } from "lucide-react";
-import { useState } from "react";
 import { Avatar } from "@/components/Avatar";
 import { formatMoney } from "@/lib/money";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
@@ -19,7 +18,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { historyOf } from "../order-history";
 import type { TPurchaseOrderDetail } from "../purchase-orders.types";
-import { CancelOrderModal } from "./CancelOrderModal";
 import { OrderFacts, OrderHistory } from "./OrderFacts";
 import { OrderLines } from "./OrderLines";
 import { OrderDecisionBanner } from "./OrderDecisionModal";
@@ -29,10 +27,11 @@ type TDraftViewProps = {
   base: string;
   // The new order page asks to send right after saving.
   onSend: () => void;
+  onCancel: () => void;
 };
 
 export function DraftView(props: TDraftViewProps) {
-  const { order, base, onSend } = props;
+  const { order, base, onSend, onCancel } = props;
   const { role, membership, userName } = useWorkspaceSession();
   const { canApprovePo, approvalLimitAmount } = membership.permissions;
   const approves = canApproveOrder({
@@ -41,7 +40,6 @@ export function DraftView(props: TDraftViewProps) {
     approvalLimit: approvalLimitAmount,
     total: order.totalAmount,
   });
-  const [isCancelling, setCancelling] = useState(false);
   const listHref = `${base}/purchase-orders`;
 
   return (
@@ -65,7 +63,7 @@ export function DraftView(props: TDraftViewProps) {
                 </BaseButton>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem onSelect={() => setCancelling(true)}>
+                <DropdownMenuItem onSelect={onCancel}>
                   <Trash2 className="size-4" aria-hidden="true" />
                   Cancel order
                 </DropdownMenuItem>
@@ -118,7 +116,6 @@ export function DraftView(props: TDraftViewProps) {
           <OrderHistory steps={historyOf(order)} />
         </div>
       </div>
-      <CancelOrderModal order={order} isOpen={isCancelling} onClose={() => setCancelling(false)} />
     </>
   );
 }

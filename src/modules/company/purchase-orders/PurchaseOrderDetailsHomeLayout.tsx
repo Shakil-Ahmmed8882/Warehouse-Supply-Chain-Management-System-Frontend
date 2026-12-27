@@ -11,6 +11,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/apiError";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { DecisionView } from "./sections/DecisionView";
+import { OrderDecisionModal, type TDecisionSelection } from "./sections/OrderDecisionModal";
+import { CancelOrderModal } from "./sections/CancelOrderModal";
 import { SendOrderModal } from "./sections/SendOrderModal";
 import { DraftView } from "./sections/DraftView";
 import { FollowView } from "./sections/FollowView";
@@ -39,6 +41,8 @@ function DetailsContent(props: TPurchaseOrderDetailsHomeLayoutProps) {
   const { companySlug, purchaseOrderId } = use(params);
   const { role } = useWorkspaceSession();
   const searchParams = useSearchParams();
+  const [decision, setDecision] = useState<TDecisionSelection | null>(null);
+  const [isCancelling, setCancelling] = useState(false);
   const [isSending, setSending] = useState(searchParams.has("send"));
   const order = usePurchaseOrder(purchaseOrderId, role !== "staff");
   const base = `/workspace/${companySlug}`;
@@ -72,16 +76,33 @@ function DetailsContent(props: TPurchaseOrderDetailsHomeLayoutProps) {
 
   return (
     <>
+      {decision ? (
+        <OrderDecisionModal selection={decision} base={base} onClose={() => setDecision(null)} />
+      ) : null}
+      {isCancelling ? (
+        <CancelOrderModal order={data} isOpen onClose={() => setCancelling(false)} />
+      ) : null}
       {isSending ? <SendOrderModal order={data} isOpen onClose={() => setSending(false)} /> : null}
       <ShowIf condition={searchParams.has("decided")}>
         <NextWaiting base={base} decidedId={data.id} />
       </ShowIf>
       {data.status === "DRAFT" ? (
-        <DraftView key={data.id} order={data} base={base} onSend={() => setSending(true)} />
+        <DraftView
+          key={data.id}
+          order={data}
+          base={base}
+          onSend={() => setSending(true)}
+          onCancel={() => setCancelling(true)}
+        />
       ) : data.status === "WAITING_FOR_APPROVAL" ? (
-        <DecisionView key={data.id} order={data} base={base} />
+        <DecisionView key={data.id} order={data} base={base} onDecision={setDecision} />
       ) : (
-        <FollowView key={data.id} order={data} base={base} />
+        <FollowView
+          key={`${data.id}-${searchParams.has("answer")}`}
+          order={data}
+          base={base}
+          startsAnswering={searchParams.has("answer")}
+        />
       )}
     </>
   );
