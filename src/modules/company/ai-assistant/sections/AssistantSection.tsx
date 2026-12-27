@@ -76,25 +76,6 @@ export function AssistantSection(props: TAssistantSectionProps) {
           : "Answers use the data available to your account. The assistant does not make changes to your stock."}
       </p>
 
-      <section aria-labelledby="history-heading" className="flex flex-col gap-4">
-        <h2 id="history-heading" className="text-title-md">
-          Recent questions
-        </h2>
-        <NoResultFoundWrapper
-          data={shown}
-          fallback={
-            <p className="text-body-sm text-muted">No question yet. Start with a ready-made one.</p>
-          }
-        >
-          <ul className="flex max-h-80 flex-col gap-4 overflow-y-auto">
-            {shown.map(({ entry, presetKey }) => (
-              <li key={entry.id}>
-                <AnswerCard entry={entry} base={base} presetKey={presetKey} />
-              </li>
-            ))}
-          </ul>
-        </NoResultFoundWrapper>
-      </section>
       <section aria-labelledby="ask-heading" className="flex flex-col gap-4">
         <h2 id="ask-heading" className="text-title-md">
           Ready-made questions · no limit
@@ -148,6 +129,25 @@ export function AssistantSection(props: TAssistantSectionProps) {
               : `${left} of ${assistant.typedLimitPerDay} typed questions left today`}
           </p>
         </form>
+      </section>
+      <section aria-labelledby="history-heading" className="flex flex-col gap-4">
+        <h2 id="history-heading" className="text-title-md">
+          Recent questions
+        </h2>
+        <NoResultFoundWrapper
+          data={shown}
+          fallback={
+            <p className="text-body-sm text-muted">No question yet. Start with a ready-made one.</p>
+          }
+        >
+          <ul className="flex flex-col gap-4">
+            {shown.map(({ entry, presetKey }) => (
+              <li key={entry.id}>
+                <AnswerCard entry={entry} base={base} presetKey={presetKey} />
+              </li>
+            ))}
+          </ul>
+        </NoResultFoundWrapper>
       </section>
     </div>
   );

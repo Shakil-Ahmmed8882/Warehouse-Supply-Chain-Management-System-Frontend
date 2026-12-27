@@ -13,6 +13,8 @@ import { CustomSuspense } from "@/components/reusable-components/layouts/wrapper
 import { NoResultFoundWrapper } from "@/components/reusable-components/placeholder/NoResultFoundWrapper";
 import { Skeleton } from "@/components/ui/skeleton";
 import { env } from "@/configs/env_config";
+import { isMissingRoute } from "@/lib/apiError";
+import { formatDate } from "@/lib/formatDate";
 import { formatCount } from "@/lib/formatNumber";
 import { formatMoney } from "@/lib/money";
 import { ShopFront, shopAwning } from "@/modules/company/customers/art/ShopFront";
@@ -27,6 +29,8 @@ import { useAlerts } from "../services/alerts.service.hooks";
 
 type TAlertsSectionProps = { companySlug: string; isStaff: boolean };
 type TAttentionRow = { key: string; title: string; detail: string; href: string; art?: ReactNode };
+// The service writes the day of a batch as "2026-12-15" inside its title.
+const isoDay = /\d{4}-\d{2}-\d{2}/;
 
 export function AlertsSection(props: TAlertsSectionProps) {
   const { companySlug, isStaff } = props;
@@ -59,16 +63,24 @@ function ManagementAlerts(props: { base: string }) {
   const canShowBatchRows = !warehouseId && (!env.apiMocks || role === "owner");
   const alerts = useAlerts(canShowBatchRows);
   const rows = alerts.data?.pages.flatMap((page) => page.data) ?? [];
-  const batchRows = rows.map((row, index) => ({
-    key: `${row.linkPath}-${index}`,
-    kind: row.kind,
-    title: row.title,
-    detail: "",
-    href: `${base}${row.linkPath}`,
-    art: <ProductTile name={row.title.split(",")[0]} className="size-12" />,
-  }));
+  const batchRows = rows
+    .map((row, index) => ({
+      key: `${row.linkPath}-${index}`,
+      kind: row.kind,
+      day: row.title.match(isoDay)?.[0] ?? "",
+      title: row.title.replace(isoDay, (day) => formatDate(day)),
+      detail: "",
+      href: `${base}${row.linkPath}`,
+      art: <ProductTile name={row.title.split(",")[0]} className="size-12" />,
+    }))
+    .sort((a, b) => a.day.localeCompare(b.day));
   const counts =
     figures.isPlaceholderData || (env.apiMocks && warehouseId) ? undefined : figures.data?.counts;
+  // The real service has no `/alerts` yet: the batch cards then keep the dashboard counts.
+  const hasAlertRows = canShowBatchRows && !isMissingRoute(alerts.error);
+  const batchError = hasAlertRows ? alerts.error : figures.error;
+  const batchLoading = figures.isPending || (canShowBatchRows && alerts.isPending);
+  const retryBatches = () => (hasAlertRows ? alerts.refetch() : figures.refetch());
 
   const lowRows = (inventory.data?.pages.flatMap((page) => page.data) ?? [])
     .filter((row) => visibleWarehouse(row.warehouse.id) && (row.isLow || row.available <= 0))
@@ -142,9 +154,9 @@ function ManagementAlerts(props: { base: string }) {
           href={`${base}/batches?status=EXPIRED`}
           action="Open batches"
           urgent
-          loading={canShowBatchRows && alerts.isPending}
-          error={canShowBatchRows ? alerts.error : figures.error}
-          retry={() => (canShowBatchRows ? alerts.refetch() : figures.refetch())}
+          loading={batchLoading}
+          error={batchError}
+          retry={retryBatches}
         />
         <AttentionCard
           title="Late deliveries"
@@ -188,9 +200,9 @@ function ManagementAlerts(props: { base: string }) {
           rows={batchRows.filter((row) => row.kind === "BATCH_EXPIRING")}
           href={`${base}/batches?expiry=soon`}
           action="Open batches"
-          loading={canShowBatchRows && alerts.isPending}
-          error={canShowBatchRows ? alerts.error : figures.error}
-          retry={() => (canShowBatchRows ? alerts.refetch() : figures.refetch())}
+          loading={batchLoading}
+          error={batchError}
+          retry={retryBatches}
         />
       </AlertGroup>
     </div>
@@ -224,10 +236,11 @@ type TAttentionCardProps = {
 
 function AttentionCard(props: TAttentionCardProps) {
   const { title, count, rows, href, action, urgent, loading, error, retry } = props;
-  const shown = rows.slice(0, 3);
   const known = count ?? rows.length;
-  const needsAction = known > 0 || rows.length > 0;
-  const remaining = Math.max(0, (count ?? rows.length) - shown.length);
+  // The dashboard figure wins: a card never lists records that its own number does not count.
+  const shown = rows.slice(0, Math.min(3, known));
+  const needsAction = known > 0;
+  const remaining = Math.max(0, known - shown.length);
   const allClear = !needsAction && count !== undefined;
   return (
     <div className="flex min-w-0 flex-col gap-4 rounded-md bg-canvas p-4 shadow-card">

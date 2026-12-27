@@ -55,7 +55,7 @@ function SalesAndStock(props: { data: TManagementDashboard }) {
   const flow = data.stockFlow;
   const max = Math.max(1, ...flow.flatMap((row) => [row.piecesReceived, row.piecesShipped]));
   return (
-    <div className="grid gap-4 lg:grid-cols-3">
+    <div className="grid items-start gap-4 lg:grid-cols-3">
       <Panel className="flex flex-col justify-between gap-5 overflow-hidden bg-primary p-6 text-on-primary">
         <div>
           <p className="text-title-sm">Sales in 30 days</p>

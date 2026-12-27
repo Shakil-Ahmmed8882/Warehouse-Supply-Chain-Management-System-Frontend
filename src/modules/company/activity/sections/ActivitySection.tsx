@@ -189,6 +189,12 @@ export function ActivitySection(props: TActivitySectionProps) {
               onLoadMore={showMore}
             />
           </NoResultFoundWrapper>
+          <p
+            className="border-t border-hairline-soft px-5 py-3 text-body-sm text-muted"
+            role="status"
+          >
+            {filtered.length} {filtered.length === 1 ? "change" : "changes"} · Bangladesh time
+          </p>
         </Card>
         <Card className="hidden gap-4 p-5 lg:flex lg:flex-col">
           <h2 className="text-title-md">Filters</h2>
@@ -203,9 +209,6 @@ export function ActivitySection(props: TActivitySectionProps) {
           </Drawer.Footer>
         </Drawer.Page>
       </Drawer>
-      <p className="text-body-sm text-muted" role="status">
-        {filtered.length} {filtered.length === 1 ? "change" : "changes"} · Bangladesh time
-      </p>
     </div>
   );
 }

@@ -14,7 +14,8 @@ import type { TActivityEntry } from "./activity.types";
 
 type TSampleActivity = {
   id: string;
-  actor: { name: string };
+  // Null on what the system did by itself.
+  actor: { name: string } | null;
   actorRoleLabel: string;
   warehouse: { id: string; name: string } | null;
   entityType: string;
@@ -53,7 +54,7 @@ function toEntry(row: TSampleActivity): TActivityEntry {
   return {
     id: row.id,
     at: new Date(Date.parse(row.createdAt) + 6 * 3600000).toISOString().slice(0, 16),
-    personName: row.actor.name,
+    personName: row.actor?.name ?? "StockFlow",
     personRole: row.actorRoleLabel,
     action: row.summary,
     detail: "",

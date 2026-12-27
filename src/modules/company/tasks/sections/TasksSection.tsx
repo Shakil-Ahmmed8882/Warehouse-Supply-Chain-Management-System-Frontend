@@ -208,7 +208,7 @@ function TaskColumn(props: TTaskColumnProps) {
             onReorder={onReorder}
             className="flex flex-col gap-3"
           >
-            {ids.map((id) => {
+            {ids.map((id, index) => {
               const item = byId.get(id);
               return item ? (
                 <TaskCard
@@ -216,6 +216,7 @@ function TaskColumn(props: TTaskColumnProps) {
                   item={item}
                   base={base}
                   move={(direction) => move(id, direction)}
+                  isFirst={index === 0}
                 />
               ) : null;
             })}
@@ -226,10 +227,16 @@ function TaskColumn(props: TTaskColumnProps) {
   );
 }
 
-type TTaskCardProps = { item: TTaskItem; base: string; move: (direction: number) => void };
+type TTaskCardProps = {
+  item: TTaskItem;
+  base: string;
+  move: (direction: number) => void;
+  // Only the first card of a column takes the pink button.
+  isFirst: boolean;
+};
 
 function TaskCard(props: TTaskCardProps) {
-  const { item, base, move } = props;
+  const { item, base, move, isFirst } = props;
   const controls = useDragControls();
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const cancelHold = () => {
@@ -314,7 +321,12 @@ function TaskCard(props: TTaskCardProps) {
           />
         </div>
       ) : null}
-      <BaseButton asChild size="sm" className="mt-4 w-full">
+      <BaseButton
+        asChild
+        size="sm"
+        variant={isFirst ? "primary" : "secondary"}
+        className="mt-4 w-full"
+      >
         <Link href={`${base}/${item.segment}`}>{item.action}</Link>
       </BaseButton>
     </Reorder.Item>

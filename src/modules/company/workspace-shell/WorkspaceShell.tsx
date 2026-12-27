@@ -34,12 +34,12 @@ export function WorkspaceShell(props: TWorkspaceShellProps) {
           <Navigation />
         </Suspense>
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-hairline bg-canvas px-4 sm:px-8 print:hidden">
+          <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-2 border-b border-hairline bg-canvas px-3 sm:gap-3 sm:px-8 print:hidden">
             <CompanyName />
             <Suspense fallback={null}>
               <Greeting />
             </Suspense>
-            <div className="ml-auto flex items-center gap-3">
+            <div className="ml-auto flex items-center gap-1 sm:gap-3">
               <WarehouseSelect />
               <Suspense fallback={null}>
                 <WorkspaceAssistant />

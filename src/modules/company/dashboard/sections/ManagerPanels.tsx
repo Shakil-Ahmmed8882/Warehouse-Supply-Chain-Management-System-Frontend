@@ -25,7 +25,7 @@ export function ManagerPanels(props: TManagerPanelsProps) {
   const max = Math.max(1, ...rows.flatMap((row) => [row.piecesReceived, row.piecesShipped]));
   return (
     <>
-      <div className="grid gap-5 @5xl:grid-cols-2">
+      <div className="grid items-start gap-5 @5xl:grid-cols-2">
         <BoardPanel title="Pieces in and out, last 7 days">
           <div className="flex flex-wrap items-center gap-4 px-5 text-body-sm text-muted">
             <span className="flex items-center gap-2">
@@ -120,7 +120,7 @@ export function ManagerPanels(props: TManagerPanelsProps) {
                     />
                     <span className="flex-1 text-title-sm">{row.name}</span>
                     <span className="whitespace-nowrap text-primary-text">
-                      {formatCount(row.onHand)} left
+                      {formatCount(row.onHand)} on hand
                     </span>
                   </Link>
                 </li>
@@ -161,14 +161,14 @@ function ManagerWaiting(props: TManagerPanelsProps) {
                 className="flex flex-wrap items-center gap-3 rounded-md p-3 shadow-card"
               >
                 <ShopArt className="w-12 shrink-0" awning={toneOf(order.shop.name).art} />
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 grow basis-40">
                   <p className="text-title-sm">{order.shop.name}</p>
                   <p className="text-body-sm text-muted">
                     {order.soNumber} · {formatCount(order.pieces)} pieces ·{" "}
                     {formatMoney(order.totalAmount)}
                   </p>
                 </div>
-                <BaseButton asChild size="sm">
+                <BaseButton asChild size="sm" className="ml-auto">
                   <Link href={`${base}/sales-orders/${order.id}`}>Check and confirm</Link>
                 </BaseButton>
               </li>
