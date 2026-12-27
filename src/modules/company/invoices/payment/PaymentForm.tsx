@@ -251,7 +251,8 @@ function PaymentResult(props: { payment: TPaymentResult; account: TShopAccount }
         <div className="flex-1">
           <p className="font-semibold">{payment.shop.name}</p>
           <p className="text-caption-sm text-muted">
-            {payment.allocations.length} orders received payment
+            {payment.allocations.length === 1 ? "1 order" : `${payment.allocations.length} orders`}{" "}
+            received payment
           </p>
         </div>
         <span className="rounded-full bg-success p-2 text-canvas">
