@@ -96,3 +96,17 @@ Group B production build: `NEXT_PUBLIC_API_MOCKS=on npm run build` passed. No pr
 Group C TypeScript, changed-file ESLint and design-rule check passed. No production data used. No browser screenshots because no usable browser for the local cloud server.
 
 Group C production build passed with NEXT_PUBLIC_API_MOCKS=on. Push still requires credentials; committed locally.
+
+
+## D. Stock (in progress)
+
+| Screen | State | Files / checks | What remains |
+|---|---|---|---|
+| 12.1 Inventory | built | InventorySection, InventoryTable, StockOverview; left selected product list, two-column desktop stock detail, phone drawer, product drawings, existing stock and movement reads, PO link | No browser/screenshot. Low/expiry chips refine server attention pages on the client; counts only from loaded rows. Available is the API value; awaiting putaway is separate rather than subtracted without contract proof. No shelf details when fixtures lack them. |
+| 12.2 Stock of one product | built | New inventory/[productId] route and ProductStockHomeLayout; actual batch lanes ordered by expiry, per-warehouse shelves, quarantine/receiving, movement history, links | No browser/screenshot. No assertion of exact pick order: batch/shelf restrictions and available quantities depend on existing server response. |
+| 12.3 Stock movements | built | StockMovementsSection, StockMovementsTable; pink banner with no unreturned totals, product/from/to arrows, reference links, search/paging, CSV | No browser/screenshot; CSV not exercised. Each ledger row has one location; counterpart is labelled unknown for putaway/relocation rather than fabricated. API-12-1 remains unchanged. |
+| 12.4 Batches and expiry | built | BatchesSection, BatchBlockModal; left list ordered by expiry among loaded rows, selected details, soft status and totals for rows shown | No browser/screenshot; mock-only service per spec; totals are loaded/filtered, no cost or money at risk. |
+| 12.5 Batch detail and recall | built | BatchDetailsSection, BatchBlockModal, RecallCard, shared result and print styles; actual location and recipient cards, blocked status, reason, recall preview/result and call links | No browser/screenshot; no messages sent, no mutation verified. Existing fixture commands may not persist. Missing movement history indicated; no invented loss quantities. |
+| 12.6 Reorder planner | built | ReorderPlannerSection, ReorderDraftModal, NewPurchaseOrderHomeLayout; days-left bars, selection/carton controls, confirmation, draft-only existing service and result links | No browser/screenshot or draft mutations verified. One draft per supplier AND warehouse because orders require a single destination. Unknown buying price opens prefilled new order. No automatic submit. |
+
+First six stock screens: type generation, TypeScript, changed-file ESLint and rule check passed. The last three stock screens remain. Backend not changed: these specifications explicitly wait for unavailable endpoints.
