@@ -11,17 +11,22 @@ type TFilterChipsProps = {
   value: string;
   onChange: (value: string) => void;
   label: string;
+  // In a narrow column the chips go onto a second line instead of being cut off.
+  isWrapping?: boolean;
 };
 
 // One choice at a time. The chosen chip is softly tinted; they scroll sideways on a phone.
 export function FilterChips(props: TFilterChipsProps) {
-  const { chips, value, onChange, label } = props;
+  const { chips, value, onChange, label, isWrapping = false } = props;
 
   return (
     <div
       role="group"
       aria-label={label}
-      className="-mx-1 scrollbar-none flex gap-2 overflow-x-auto px-1 py-1"
+      className={cn(
+        "-mx-1 flex gap-2 px-1 py-1",
+        isWrapping ? "flex-wrap" : "scrollbar-none overflow-x-auto",
+      )}
     >
       {chips.map((chip) => {
         const isOn = chip.value === value;

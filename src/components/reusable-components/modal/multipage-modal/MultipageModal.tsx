@@ -135,7 +135,9 @@ function Root(props: TMultipageModalProps) {
                                 title={activePage.props.title}
                                 description={activePage.props.description}
                                 isHidden={activePage.props.hideHeader}
-                                onBack={canStepBack ? goBack : undefined}
+                                onBack={
+                                  canStepBack && !activePage.props.hidesBack ? goBack : undefined
+                                }
                                 focusTitle={direction !== "idle"}
                               />
                               <SmoothResizeWrapper>{activePage.props.children}</SmoothResizeWrapper>
