@@ -295,6 +295,7 @@ function StockLines(props: TStockLinesProps) {
           <div className="flex flex-col gap-1">
             <Label htmlFor={`transfer-qty-${item.key}`}>Pieces</Label>
             <Input
+              placeholder="0"
               id={`transfer-qty-${item.key}`}
               inputMode="numeric"
               value={item.quantity}

@@ -69,6 +69,7 @@ function AskPage(props: { order: TSalesOrderDetail }) {
             Why is it cancelled?
           </Label>
           <Textarea
+            placeholder="The shop no longer wants it"
             id="cancel-reason"
             value={reason}
             maxLength={500}

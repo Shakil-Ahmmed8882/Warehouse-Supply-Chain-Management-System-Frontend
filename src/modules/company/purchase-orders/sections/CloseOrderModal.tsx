@@ -110,6 +110,7 @@ function AskPage(props: { order: TPurchaseOrderDetail }) {
             Reason <span className="font-normal text-muted">(optional)</span>
           </Label>
           <Textarea
+            placeholder="The rest will not be sent"
             id="close-reason"
             value={reason}
             maxLength={500}

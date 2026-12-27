@@ -86,6 +86,7 @@ export function FirstWarehouseSection(props: { base: string }) {
           <h2 className="text-title-md">Where is it?</h2>
           <FieldRow>
             <TextField
+              placeholder="Dhaka Main"
               label="Warehouse name"
               autoFocus
               maxLength={120}
@@ -95,6 +96,7 @@ export function FirstWarehouseSection(props: { base: string }) {
               onChange={(value) => draft.set("name", value)}
             />
             <TextField
+              placeholder="DHK"
               label="Short code"
               hint="Shown on shelf labels, such as DHK."
               maxLength={10}
@@ -107,6 +109,7 @@ export function FirstWarehouseSection(props: { base: string }) {
           </FieldRow>
           <FieldRow>
             <TextField
+              placeholder="Dhaka"
               label="City"
               maxLength={80}
               disabled={hasWarehouse}
@@ -115,6 +118,7 @@ export function FirstWarehouseSection(props: { base: string }) {
               onChange={(value) => draft.set("city", value)}
             />
             <TextField
+              placeholder="Plot 4, Tongi Industrial Area"
               label="Address"
               icon={MapPin}
               maxLength={500}

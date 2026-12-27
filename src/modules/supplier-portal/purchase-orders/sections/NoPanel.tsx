@@ -79,6 +79,7 @@ export function NoPanel(props: TNoPanelProps) {
                 Tell {companyName} why
               </Label>
               <Textarea
+                placeholder="We can send it next week"
                 id="decline-words"
                 value={words}
                 maxLength={500}

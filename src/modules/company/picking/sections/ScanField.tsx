@@ -40,6 +40,7 @@ export function ScanField(props: TScanFieldProps) {
         }}
       >
         <TextField
+          placeholder="Scan or type the code"
           label={label}
           icon={ScanBarcode}
           value={typed}

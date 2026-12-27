@@ -212,6 +212,7 @@ function ConfirmQuestion(props: TConfirmOrderProps) {
           <div className="flex flex-col gap-2">
             <Label htmlFor="override-reason">Why do you confirm it?</Label>
             <Textarea
+              placeholder="The shop pays on Thursday"
               id="override-reason"
               ref={reasonField}
               value={reason}

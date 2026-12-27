@@ -114,6 +114,7 @@ export function PackBoard(props: TPackBoardProps) {
                 <FieldRow>
                   {visible.map((line) => (
                     <TextField
+                      placeholder="0"
                       key={line.salesOrderItemId}
                       label={line.product.name}
                       unitAfter={`of ${line.quantity}`}

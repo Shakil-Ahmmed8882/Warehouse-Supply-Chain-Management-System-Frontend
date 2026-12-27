@@ -109,6 +109,7 @@ function NewSupplierForm(props: { onAddAnother: () => void }) {
         </div>
         <FormError message={form.formError} />
         <TextField
+          placeholder="Padma Packaging"
           label="Company name"
           value={form.values.name}
           error={form.errors.name}
@@ -117,6 +118,7 @@ function NewSupplierForm(props: { onAddAnother: () => void }) {
           autoFocus
         />
         <TextField
+          placeholder="01712345678"
           label="Phone"
           icon={Phone}
           type="tel"
@@ -147,6 +149,7 @@ function NewSupplierForm(props: { onAddAnother: () => void }) {
               <div className="flex flex-col gap-5 px-5 pb-5">
                 <FieldRow>
                   <TextField
+                    placeholder="Abdul Karim"
                     label="Contact person"
                     isOptional
                     icon={UserRound}
@@ -156,6 +159,7 @@ function NewSupplierForm(props: { onAddAnother: () => void }) {
                     autoComplete="off"
                   />
                   <TextField
+                    placeholder="Dhaka"
                     label="City"
                     isOptional
                     value={form.values.city}
@@ -164,6 +168,7 @@ function NewSupplierForm(props: { onAddAnother: () => void }) {
                   />
                 </FieldRow>
                 <TextField
+                  placeholder="12 Station Road, Tejgaon"
                   label="Address"
                   isOptional
                   value={form.values.address}
@@ -171,6 +176,7 @@ function NewSupplierForm(props: { onAddAnother: () => void }) {
                   onChange={(value) => form.set("address", value)}
                 />
                 <TextField
+                  placeholder="sales@company.com"
                   label="Email"
                   isOptional
                   icon={Mail}
@@ -183,6 +189,7 @@ function NewSupplierForm(props: { onAddAnother: () => void }) {
                 />
                 <FieldRow>
                   <TextField
+                    placeholder="3"
                     label="Delivers in"
                     isOptional
                     unitAfter="days"
@@ -192,6 +199,7 @@ function NewSupplierForm(props: { onAddAnother: () => void }) {
                     onChange={(value) => form.set("leadTimeDays", value)}
                   />
                   <TextField
+                    placeholder="30"
                     label="We pay within"
                     isOptional
                     unitAfter="days"

@@ -222,6 +222,7 @@ function DecisionQuestion(props: {
           <>
             <Label htmlFor="decision-reason">Tell {maker} why</Label>
             <Textarea
+              placeholder="Write a short reason"
               id="decision-reason"
               value={reason}
               onChange={(event) => setReason(event.target.value)}

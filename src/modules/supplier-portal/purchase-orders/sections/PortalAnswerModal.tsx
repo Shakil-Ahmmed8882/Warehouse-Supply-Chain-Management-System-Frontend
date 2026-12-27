@@ -190,6 +190,7 @@ function Question(props: TProps) {
               <>
                 <Label htmlFor="portal-reason">Tell {companyName} why</Label>
                 <Textarea
+                  placeholder="Write a short reason"
                   id="portal-reason"
                   value={reason}
                   onChange={(event) => setReason(event.target.value)}

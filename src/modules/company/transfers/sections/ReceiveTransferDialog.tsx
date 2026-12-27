@@ -209,6 +209,7 @@ function Count(props: TCountProps) {
     <div className="flex flex-col gap-1">
       <Label htmlFor={id}>{label}</Label>
       <Input
+        placeholder="0"
         id={id}
         inputMode="numeric"
         value={value}

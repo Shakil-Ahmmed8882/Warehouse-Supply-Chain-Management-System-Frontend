@@ -85,6 +85,7 @@ function LimitsForm(props: TLimitsFormProps) {
           <div key={field.name} className="flex flex-col gap-1">
             <Label htmlFor={`limit-${field.name}`}>{field.label}</Label>
             <Input
+              placeholder="0"
               id={`limit-${field.name}`}
               type="number"
               inputMode="numeric"

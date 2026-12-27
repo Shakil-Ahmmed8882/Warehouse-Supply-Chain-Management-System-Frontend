@@ -104,6 +104,7 @@ function AskPage(props: { supplier: TSupplierDetail }) {
       <MultipageModal.Body>
         {email ? (
           <TextField
+            placeholder="name@company.com"
             label="Email"
             icon={Mail}
             hint="The invitation works only for this address"

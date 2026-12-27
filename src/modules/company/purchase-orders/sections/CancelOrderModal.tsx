@@ -63,6 +63,7 @@ function AskPage(props: { order: TPurchaseOrderDetail }) {
             Reason <span className="font-normal text-muted">(optional)</span>
           </Label>
           <Textarea
+            placeholder="The supplier cannot deliver in time"
             id="cancel-reason"
             value={reason}
             maxLength={500}

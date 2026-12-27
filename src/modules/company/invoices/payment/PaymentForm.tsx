@@ -129,6 +129,7 @@ export function PaymentForm(props: TPaymentFormProps) {
           <div className="grid gap-4 sm:grid-cols-5">
             <div className="flex min-w-0 flex-col gap-4 sm:col-span-3">
               <TextField
+                placeholder="1000"
                 label="How much did they pay?"
                 unit="BDT"
                 inputMode="decimal"

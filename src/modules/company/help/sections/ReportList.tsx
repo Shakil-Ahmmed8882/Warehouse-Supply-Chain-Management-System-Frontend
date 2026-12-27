@@ -105,6 +105,7 @@ function ReplyForm(props: TReplyFormProps) {
         {report.status === "solved" ? "Not solved? A reply opens the report again" : "Reply"}
       </Label>
       <Textarea
+        placeholder="Write your reply"
         id={id}
         value={text}
         maxLength={2000}

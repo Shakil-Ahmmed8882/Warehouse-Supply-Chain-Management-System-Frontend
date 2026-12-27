@@ -83,6 +83,7 @@ export function PaymentChoice(props: TPaymentChoiceProps) {
       </div>
       <div ref={amountRef}>
         <TextField
+          placeholder="1000"
           label="How much did they pay?"
           unit="BDT"
           inputMode="decimal"
@@ -112,6 +113,7 @@ export function PaymentChoice(props: TPaymentChoiceProps) {
       <SmoothResizeWrapper>
         <ShowIf condition={method !== "CASH"}>
           <TextField
+            placeholder="Transaction number"
             label="Reference"
             isOptional
             maxLength={100}

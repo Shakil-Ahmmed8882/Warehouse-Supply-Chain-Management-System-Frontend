@@ -111,6 +111,7 @@ function RecallReview({ batch, recipients }: TProps) {
               ))}
             <Label htmlFor="recall-message">Message</Label>
             <Textarea
+              placeholder="Tell the shops what to do with this batch"
               id="recall-message"
               rows={5}
               value={message}

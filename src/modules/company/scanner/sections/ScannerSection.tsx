@@ -327,6 +327,7 @@ export function ScannerSection(props: TScannerSectionProps) {
                     <div className="flex flex-col gap-2">
                       <Label htmlFor="scan-quantity">Pieces</Label>
                       <Input
+                        placeholder="0"
                         id="scan-quantity"
                         type="number"
                         min={1}

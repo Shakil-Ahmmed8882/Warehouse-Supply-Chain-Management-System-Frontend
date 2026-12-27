@@ -64,7 +64,12 @@ function ReasonForm({ target }: { target: TTarget }) {
     <form onSubmit={submit}>
       <MultipageModal.Body>
         <Label htmlFor="batch-reason">Reason</Label>
-        <Textarea id="batch-reason" value={reason} onChange={(e) => setReason(e.target.value)} />
+        <Textarea
+          placeholder="Damaged cartons found on the shelf"
+          id="batch-reason"
+          value={reason}
+          onChange={(e) => setReason(e.target.value)}
+        />
         <FieldError>{error}</FieldError>
       </MultipageModal.Body>
       <MultipageModal.Footer>

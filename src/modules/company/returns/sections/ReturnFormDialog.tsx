@@ -188,6 +188,7 @@ function ReturnForm(props: TReturnFormProps) {
           <div className="flex flex-col gap-1">
             <Label htmlFor="return-quantity">Pieces returned</Label>
             <Input
+              placeholder="0"
               id="return-quantity"
               inputMode="numeric"
               value={quantity}

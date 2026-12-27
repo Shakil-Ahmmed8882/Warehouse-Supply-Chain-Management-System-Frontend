@@ -65,6 +65,7 @@ export function OrderLines(props: TOrderLinesProps) {
             <label className="flex items-center justify-between gap-2 px-2 text-body-sm text-muted">
               Price of one piece
               <input
+                placeholder="0"
                 aria-label={`Price of one piece of ${row.product.name}`}
                 inputMode="decimal"
                 value={row.price ?? row.product.sellingPrice}

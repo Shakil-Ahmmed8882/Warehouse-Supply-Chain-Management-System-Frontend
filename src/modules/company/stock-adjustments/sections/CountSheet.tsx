@@ -210,6 +210,7 @@ export function CountSheet(props: TCountSheetProps) {
                 <TableCell className="text-right">
                   {editable ? (
                     <Input
+                      placeholder="0"
                       aria-label={`Counted ${line.product.name} on ${line.shelf.code}`}
                       className="ml-auto w-24 text-right"
                       inputMode="numeric"

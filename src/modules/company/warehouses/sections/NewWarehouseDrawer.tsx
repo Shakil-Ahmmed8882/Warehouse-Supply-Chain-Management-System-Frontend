@@ -73,6 +73,7 @@ function NewWarehouseForm(props: { onCreated: (warehouse: TWarehouse) => void })
         </div>
         <FormError message={form.formError} />
         <TextField
+          placeholder="Dhaka Main"
           label="Name"
           value={form.values.name}
           error={form.errors.name}
@@ -80,6 +81,7 @@ function NewWarehouseForm(props: { onCreated: (warehouse: TWarehouse) => void })
           autoComplete="off"
         />
         <TextField
+          placeholder="DHK"
           label="Code"
           hint="Short, on every label. Cannot repeat."
           value={form.values.code}
@@ -89,12 +91,14 @@ function NewWarehouseForm(props: { onCreated: (warehouse: TWarehouse) => void })
           autoCapitalize="characters"
         />
         <TextField
+          placeholder="Dhaka"
           label="City"
           value={form.values.city}
           error={form.errors.city}
           onChange={(value) => form.set("city", value)}
         />
         <TextField
+          placeholder="Plot 4, Tongi Industrial Area"
           label="Address"
           icon={MapPin}
           value={form.values.address}

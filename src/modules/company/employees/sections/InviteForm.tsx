@@ -119,6 +119,7 @@ export function InviteForm(props: TInviteFormProps) {
         <FormError message={form.formError} />
         <FieldRow>
           <TextField
+            placeholder="Rahim Uddin"
             label="Name"
             value={values.name}
             error={form.errors.name}
@@ -126,6 +127,7 @@ export function InviteForm(props: TInviteFormProps) {
             autoComplete="off"
           />
           <TextField
+            placeholder="name@company.com"
             label="Email"
             type="email"
             icon={Mail}
@@ -213,6 +215,7 @@ export function InviteForm(props: TInviteFormProps) {
               />
               <ShowIf condition={values.canApprovePo}>
                 <TextField
+                  placeholder="50000"
                   label="Up to"
                   unit="BDT"
                   inputMode="decimal"

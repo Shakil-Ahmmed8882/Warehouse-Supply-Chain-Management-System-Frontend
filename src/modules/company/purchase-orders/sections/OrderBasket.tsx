@@ -85,6 +85,7 @@ export function OrderBasket(props: TOrderBasketProps) {
             Note to the supplier <span className="font-normal text-muted">(optional)</span>
           </Label>
           <Textarea
+            placeholder="Deliver before noon, at gate 2"
             id="order-note"
             value={notes}
             maxLength={2000}
@@ -136,6 +137,7 @@ function BasketLine(props: {
       </div>
       <div className="grid grid-cols-2 gap-3">
         <TextField
+          placeholder="0"
           label={isCartons ? "Cartons" : "Pieces"}
           inputMode="numeric"
           value={line.quantity}
@@ -145,6 +147,7 @@ function BasketLine(props: {
           }
         />
         <TextField
+          placeholder="0"
           label="Price each"
           unit="BDT"
           inputMode="decimal"

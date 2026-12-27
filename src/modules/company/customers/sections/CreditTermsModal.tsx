@@ -145,6 +145,7 @@ function CreditTermsForm(props: { shop: TShop }) {
                 label="Common numbers of days"
               />
               <TextField
+                placeholder="15"
                 label="Days"
                 unitAfter="days"
                 inputMode="numeric"
@@ -163,6 +164,7 @@ function CreditTermsForm(props: { shop: TShop }) {
           >
             <h3 className="text-title-md">Credit limit</h3>
             <TextField
+              placeholder="50000"
               label="Credit limit"
               unit="BDT"
               inputMode="decimal"

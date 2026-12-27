@@ -217,6 +217,7 @@ function Quantity(props: TLineActions & { line: TReadLine }) {
           <Minus className="size-4" aria-hidden="true" />
         </button>
         <input
+          placeholder="0"
           inputMode="numeric"
           aria-label={`${isCartons ? "Cartons" : "Pieces"} of ${name}`}
           value={quantity}

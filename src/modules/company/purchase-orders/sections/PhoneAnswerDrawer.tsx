@@ -171,6 +171,7 @@ function CallSheet(props: { order: TPurchaseOrderDetail }) {
                 Why not?
               </Label>
               <Textarea
+                placeholder="Not enough stock this week"
                 id="phone-reason"
                 rows={4}
                 value={reason}

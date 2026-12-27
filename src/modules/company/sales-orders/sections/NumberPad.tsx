@@ -133,6 +133,7 @@ export function NumberPad(props: TNumberPadProps) {
 
       {isManager && row ? (
         <TextField
+          placeholder="0"
           label="Price of one piece"
           unit="BDT"
           inputMode="decimal"
