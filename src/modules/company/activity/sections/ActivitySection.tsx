@@ -4,6 +4,7 @@ import { Download, Filter, History } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { NoResultFoundWrapper } from "@/components/reusable-components/placeholder/NoResultFoundWrapper";
+import { env } from "@/configs/env_config";
 import { Drawer } from "@/components/reusable-components/overlays/drawer/Drawer";
 import { Link } from "@/components/navigation/Link";
 import { formatDate } from "@/lib/formatDate";
@@ -110,7 +111,11 @@ export function ActivitySection(props: TActivitySectionProps) {
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Activity"
-        description="Sample data · a read-only history of who changed what, and when."
+        description={
+          env.apiMocks
+            ? "Sample data · a read-only history of who changed what, and when."
+            : "A read-only history of who changed what, and when."
+        }
         actions={
           <BaseButton
             variant="secondary"

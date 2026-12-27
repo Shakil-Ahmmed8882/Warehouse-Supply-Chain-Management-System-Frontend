@@ -5,25 +5,12 @@ import { AccessDenied } from "@/components/AccessDenied";
 import { ErrorState } from "@/components/ErrorState";
 import { PageHeader } from "@/components/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
-import { env } from "@/configs/env_config";
-import { loadMockRecords } from "@/lib/mockAdapter";
+import { ApiError } from "@/lib/apiError";
 import { useWarehouseScope } from "@/modules/company/workspace-shell/warehouse-scope";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { ActivitySection } from "./sections/ActivitySection";
-import type { TActivityEntry } from "./activity.types";
-
-type TSampleActivity = {
-  id: string;
-  // Null on what the system did by itself.
-  actor: { name: string } | null;
-  actorRoleLabel: string;
-  warehouse: { id: string; name: string } | null;
-  entityType: string;
-  entity?: { id: string };
-  entityId?: string;
-  summary: string;
-  createdAt: string;
-};
+import { getActivities } from "./services/activity.service";
+import type { TActivityEntry, TActivityRecord } from "./activity.types";
 
 const categories: Record<string, string> = {
   purchase_order: "Buying",
@@ -48,7 +35,7 @@ const routes: Record<string, string> = {
   batch: "batches",
 };
 
-function toEntry(row: TSampleActivity): TActivityEntry {
+function toEntry(row: TActivityRecord): TActivityEntry {
   const id = row.entity?.id ?? row.entityId;
   const route = routes[row.entityType];
   return {
@@ -68,23 +55,24 @@ export function ActivityHomeLayout() {
   const { role, activeCompany, membership } = useWorkspaceSession();
   const { warehouseId } = useWarehouseScope();
   const base = `/workspace/${activeCompany.slug}`;
-  const sample = useQuery({
-    queryKey: [activeCompany.id, membership.id, "activity-sample", warehouseId],
-    enabled: env.apiMocks && role !== "staff",
-    queryFn: async () => {
+  const activity = useQuery({
+    queryKey: [activeCompany.id, membership.id, "activity", warehouseId],
+    enabled: role !== "staff",
+    queryFn: async ({ signal }) => {
       const allowed = new Set(membership.warehouses.map((warehouse) => warehouse.id));
-      const result = await loadMockRecords<TSampleActivity>("activities", {
-        limit: 1000,
-        filter: (row) =>
+      const rows = await getActivities(warehouseId, signal);
+      return rows
+        .filter((row) =>
           warehouseId
             ? row.warehouse?.id === warehouseId
             : role === "owner" || (!!row.warehouse && allowed.has(row.warehouse.id)),
-      });
-      return result.data.map(toEntry);
+        )
+        .map(toEntry);
     },
   });
   if (role === "staff") return <AccessDenied backHref={`${base}/dashboard`} />;
-  if (!env.apiMocks)
+  // A backend without the activity endpoint answers 404.
+  if (activity.error instanceof ApiError && activity.error.status === 404)
     return (
       <div className="flex flex-col gap-5">
         <PageHeader
@@ -94,12 +82,13 @@ export function ActivityHomeLayout() {
         <ErrorState message="Live activity history is not available from the connected API yet." />
       </div>
     );
-  if (sample.isError) return <ErrorState error={sample.error} onRetry={() => sample.refetch()} />;
-  if (!sample.data) return <Skeleton className="h-80 w-full" />;
+  if (activity.isError)
+    return <ErrorState error={activity.error} onRetry={() => activity.refetch()} />;
+  if (!activity.data) return <Skeleton className="h-80 w-full" />;
   const today =
-    sample.data
+    activity.data
       .map((entry) => entry.at.slice(0, 10))
       .sort()
       .at(-1) ?? "2026-12-19";
-  return <ActivitySection entries={sample.data} today={today} base={base} />;
+  return <ActivitySection entries={activity.data} today={today} base={base} />;
 }
