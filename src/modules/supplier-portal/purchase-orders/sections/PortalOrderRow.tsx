@@ -28,7 +28,7 @@ export function PortalOrderRow(props: {
     <li>
       <Panel className={cn("flex flex-col gap-5 p-5 sm:p-7", isAsking && "bg-primary-soft")}>
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex min-w-0 flex-1 flex-wrap items-start gap-5">
+          <div className="flex w-full min-w-0 flex-wrap items-start gap-5 xl:w-auto xl:flex-1">
             <div className="order-2 flex flex-wrap gap-4">
               {order.items.slice(0, 3).map((line) => (
                 <div key={line.id} className="flex items-center gap-2">
@@ -45,7 +45,7 @@ export function PortalOrderRow(props: {
               <p className="text-body-sm text-muted">{formatCount(piecesOf(order))} pieces</p>
             </div>
           </div>
-          <div className="flex items-center justify-between gap-5 xl:justify-end">
+          <div className="flex w-full flex-wrap items-center justify-between gap-3 xl:w-auto xl:justify-end xl:gap-5">
             <div className="xl:text-right">
               <p className="text-display-sm tabular-nums">{formatMoney(order.totalAmount)}</p>
               <ShowIf condition={dayText !== ""}>
@@ -56,14 +56,14 @@ export function PortalOrderRow(props: {
               </ShowIf>
             </div>
             {isAsking ? (
-              <div className="flex gap-2">
+              <div className="ml-auto flex gap-2">
                 <BaseButton variant="secondary" onClick={() => props.onAnswer("no")}>
                   Say no
                 </BaseButton>
                 <BaseButton onClick={() => props.onAnswer("yes")}>Say yes</BaseButton>
               </div>
             ) : (
-              <BaseButton asChild variant="secondary" className="w-28">
+              <BaseButton asChild variant="secondary" className="ml-auto w-28">
                 <Link href={href}>Open</Link>
               </BaseButton>
             )}

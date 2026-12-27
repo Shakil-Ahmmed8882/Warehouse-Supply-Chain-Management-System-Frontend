@@ -1,31 +1,29 @@
 "use client";
 
-import { ChevronRight } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { useState } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
-import { PackArt } from "@/components/art/PackArt";
 import { TruckMark } from "@/components/art/TruckMark";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
 import { Link } from "@/components/navigation/Link";
 import { PageBody, Panel } from "@/components/Panel";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
-import { StatusPill } from "@/components/status/StatusPill";
+import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/cn";
 import { isApiError } from "@/lib/apiError";
-import { formatCount } from "@/lib/formatNumber";
 import { formatMoney } from "@/lib/money";
-import { packKindOf, toneOf } from "@/lib/packArt";
 import { formatWeekday, todayInDhaka } from "@/lib/formatDate";
 import { usePortalCompany } from "../portal-company";
-import { formatLongDay, outstandingOf, piecesOf, portalPill } from "../portal-orders";
+import { PackBox } from "../PackBox";
 import type { TPortalOrder } from "../portal.types";
 import { usePortalDashboard, usePortalOrderGroup } from "../services/portal.service.hooks";
 import {
   PortalAnswerModal,
   type TPortalAnswerChoice,
 } from "../purchase-orders/sections/PortalAnswerModal";
+import { DayColumn } from "./sections/DayColumn";
+import { PortalSummary } from "./sections/PortalSummary";
 
 const openStatuses = ["APPROVED", "ACCEPTED", "PARTLY_RECEIVED"] as const;
 const DISPLAY_LIMIT = 12;
@@ -43,6 +41,18 @@ export function PortalDashboardHomeLayout() {
     choice: TPortalAnswerChoice;
   } | null>(null);
   const counts = dashboard.data;
+  const today = todayInDhaka();
+  const takenGoods = [
+    ...new Set(
+      orders.flatMap((order) =>
+        order.items.filter((line) => line.quantityGood > 0).map((line) => line.product.name),
+      ),
+    ),
+  ];
+  const places = new Set(
+    orders.map(({ deliverTo }) => [deliverTo.name, deliverTo.address].filter(Boolean).join(", ")),
+  );
+  const onlyPlace = places.size === 1 ? [...places][0] : "";
   const dayOf = (order: TPortalOrder) =>
     order.status === "APPROVED" ? order.requestedDeliveryDate : order.promisedDeliveryDate;
   const shown = [...orders]
@@ -63,7 +73,7 @@ export function PortalDashboardHomeLayout() {
           {greeting()}, {me.user.name.split(" ")[0]}
         </h1>
         <p className="text-body-sm text-muted">
-          {company.name}, {formatWeekday(todayInDhaka())}
+          {company.name}, {formatWeekday(today)}
         </p>
       </Panel>
       {error ? (
@@ -92,40 +102,34 @@ export function PortalDashboardHomeLayout() {
                     <span>for the good pieces they took</span>
                   </p>
                 </div>
-                <TruckMark
-                  first="fill-canvas"
-                  second="fill-ink"
-                  wheel="stroke-ink"
-                  className="hidden w-44 md:block"
-                />
+                <div className="hidden items-end gap-4 md:flex">
+                  <TruckMark
+                    first="fill-canvas"
+                    second="fill-ink"
+                    wheel="stroke-ink"
+                    className="w-44"
+                  />
+                  <PackBox names={takenGoods} className="hidden xl:grid" />
+                </div>
               </div>
               <div className="road h-4" />
             </div>
-            <div className="grid divide-y divide-hairline-soft sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-              {[
-                { label: "Waits for your answer", count: counts.newOrders, filter: "answer" },
-                { label: "You promised", count: counts.acceptedOrders, filter: "accepted" },
-              ].map((stat) => (
-                <Link
-                  key={stat.filter}
-                  href={`/portal/purchase-orders?show=${stat.filter}`}
-                  className="flex items-center justify-between p-6 hover:bg-surface-soft"
-                >
-                  <div>
-                    <p className="text-body-sm text-muted">{stat.label}</p>
-                    <p className="text-title-lg font-semibold">
-                      {formatCount(stat.count)} {stat.count === 1 ? "order" : "orders"}
-                    </p>
-                  </div>
-                  <ChevronRight className="size-4 text-muted" />
-                </Link>
-              ))}
-            </div>
+            <PortalSummary counts={counts} orders={orders} today={today} />
           </Panel>
           <Panel className="flex flex-col gap-4 p-5">
-            <div>
-              <h2 className="text-display-md">Your days with {company.name}</h2>
-              <p className="text-body-sm text-muted">{total} orders are open</p>
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h2 className="text-display-md">Your days with {company.name}</h2>
+                <p className="text-body-sm text-muted">
+                  {total} {total === 1 ? "order is" : "orders are"} open
+                </p>
+              </div>
+              <ShowIf condition={onlyPlace !== ""}>
+                <p className="flex items-center gap-2 text-body-sm text-muted">
+                  <MapPin className="size-4 shrink-0" aria-hidden="true" />
+                  All to {onlyPlace}
+                </p>
+              </ShowIf>
             </div>
             {shown.length === 0 ? (
               <EmptyState
@@ -134,103 +138,15 @@ export function PortalDashboardHomeLayout() {
               />
             ) : (
               <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                {shown.map((order) => {
-                  const asking = order.status === "APPROVED";
-                  const pill = portalPill(order);
-                  const day = dayOf(order);
-                  return (
-                    <div key={order.id} className="flex min-w-0 flex-col gap-3">
-                      <div className="relative flex items-center gap-2 pt-3">
-                        <span
-                          className={cn(
-                            "size-4 rounded-full",
-                            asking ? "bg-primary-soft" : "bg-primary",
-                          )}
-                        />
-                        <div className="h-1 flex-1 rounded-full bg-hairline-soft" />
-                      </div>
-                      <p className="text-title-sm font-semibold">
-                        {day ? formatLongDay(day) : "No date yet"}{" "}
-                        <span className="text-caption-sm font-normal text-muted">
-                          {asking ? "They want it" : "You promised"}
-                        </span>
-                      </p>
-                      <article
-                        className={cn(
-                          "flex flex-1 flex-col gap-4 rounded-md p-4 shadow-card",
-                          asking ? "bg-primary-soft" : "bg-canvas",
-                        )}
-                      >
-                        <header className="flex items-center justify-between gap-2">
-                          <h3 className="text-title-md">{order.poNumber}</h3>
-                          <StatusPill tone={pill.tone}>{pill.label}</StatusPill>
-                        </header>
-                        <p className="font-semibold">
-                          {asking
-                            ? `Can you bring ${formatCount(piecesOf(order))} pieces?`
-                            : `Bring ${formatCount(outstandingOf(order))} pieces`}
-                        </p>
-                        <div className="min-h-36 flex-1 space-y-3">
-                          {order.items.map((line) => {
-                            const quantity = asking
-                              ? line.quantityOrdered
-                              : line.quantityOutstanding;
-                            if (!quantity) return null;
-                            const tone = toneOf(line.product.name);
-                            const count = Math.min(quantity, 24);
-                            return (
-                              <div key={line.id}>
-                                <div
-                                  className="flex flex-wrap items-center gap-1"
-                                  aria-hidden="true"
-                                >
-                                  {Array.from({ length: count }, (_, i) => (
-                                    <PackArt
-                                      key={i}
-                                      kind={packKindOf(line.product.name)}
-                                      className={cn("size-5", tone.art)}
-                                    />
-                                  ))}
-                                  {quantity > count ? (
-                                    <span className="text-caption-sm text-muted">
-                                      +{formatCount(quantity - count)}
-                                    </span>
-                                  ) : null}
-                                </div>
-                                <p className="text-caption-sm text-muted">
-                                  {formatCount(quantity)} {line.product.name}
-                                </p>
-                              </div>
-                            );
-                          })}
-                        </div>
-                        <footer className="flex flex-wrap items-end justify-between gap-3">
-                          <div>
-                            <p className="text-caption-sm text-muted">Order amount</p>
-                            <p className="text-title-md">{formatMoney(order.totalAmount)}</p>
-                          </div>
-                          {asking ? (
-                            <div className="flex gap-2">
-                              <BaseButton
-                                variant="secondary"
-                                onClick={() => setSelection({ order, choice: "no" })}
-                              >
-                                Say no
-                              </BaseButton>
-                              <BaseButton onClick={() => setSelection({ order, choice: "yes" })}>
-                                Say yes
-                              </BaseButton>
-                            </div>
-                          ) : (
-                            <BaseButton variant="secondary" asChild>
-                              <Link href={`/portal/purchase-orders/${order.id}`}>Open</Link>
-                            </BaseButton>
-                          )}
-                        </footer>
-                      </article>
-                    </div>
-                  );
-                })}
+                {shown.map((order, index) => (
+                  <DayColumn
+                    key={order.id}
+                    order={order}
+                    today={today}
+                    isFirst={index === 0}
+                    onAnswer={(choice) => setSelection({ order, choice })}
+                  />
+                ))}
               </div>
             )}
             {total > shown.length ? (

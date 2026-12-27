@@ -17,11 +17,13 @@ import { Textarea } from "@/components/ui/textarea";
 import { todayInDhaka, formatWeekday } from "@/lib/formatDate";
 import { formatCount } from "@/lib/formatNumber";
 import { formatMoney } from "@/lib/money";
+import { PackBox } from "../../PackBox";
 import { ProductArt } from "../../ProductArt";
-import { piecesOf, formatLongDay } from "../../portal-orders";
+import { piecesOf, formatDayName, formatLongDay } from "../../portal-orders";
 import type { TPortalOrder } from "../../portal.types";
 import { useAnswerPortalOrder } from "../../services/portal.service.hooks";
 import { getPromiseDays } from "../promise-days";
+import { PromiseDayCard } from "./PromiseDayCard";
 
 export type TPortalAnswerChoice = "yes" | "no";
 type TProps = {
@@ -116,12 +118,18 @@ function Question(props: TProps) {
                 <span className="text-body-md">all {formatCount(piecesOf(order))} pieces</span>
               </p>
             </div>
-            <TruckMark
-              first="fill-canvas"
-              second="fill-ink"
-              wheel="stroke-ink"
-              className="hidden w-32 sm:block"
-            />
+            <div className="flex shrink-0 items-end gap-4">
+              <TruckMark
+                first="fill-canvas"
+                second="fill-ink"
+                wheel="stroke-ink"
+                className="hidden w-32 sm:block"
+              />
+              <PackBox
+                names={order.items.map((line) => line.product.name)}
+                className="hidden md:grid"
+              />
+            </div>
           </div>
           <div className="road h-4" />
         </div>
@@ -131,23 +139,21 @@ function Question(props: TProps) {
           <>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {days.map((option) => (
-                <ChoiceCard
+                <PromiseDayCard
                   key={option.date}
-                  type="radio"
-                  name="promised-day"
+                  label={formatDayName(option.date)}
+                  day={formatLongDay(option.date)}
+                  note={option.note}
                   isChosen={selectedDay === option.date}
                   onChoose={() => setSelectedDay(option.date)}
-                  title={formatWeekday(option.date)}
-                  description={option.note}
                 />
               ))}
-              <ChoiceCard
-                type="radio"
-                name="promised-day"
+              <PromiseDayCard
+                label="Another day"
+                day={otherDay ? formatLongDay(otherDay) : "Pick one"}
+                note="From today"
                 isChosen={selectedDay === "other"}
                 onChoose={() => setSelectedDay("other")}
-                title="Another day"
-                description="From today"
               />
             </div>
             {selectedDay === "other" ? (

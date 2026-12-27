@@ -13,6 +13,8 @@ import {
   damagedOf,
   goodOf,
   goodValueOf,
+  openGoods,
+  outstandingOf,
   piecesOf,
   portalDayText,
   portalPill,
@@ -104,6 +106,7 @@ function MoneyOrder({ order }: { order: TPortalOrder }) {
   const pill = portalPill(order);
   const href = `/portal/purchase-orders/${order.id}`;
   const good = goodOf(order);
+  const isPartly = order.status === "PARTLY_RECEIVED" && outstandingOf(order) > 0;
   const percent = Math.min(100, (good / Math.max(1, piecesOf(order))) * 100);
   return (
     <Panel className="flex flex-col gap-4 p-5 shadow-card">
@@ -113,9 +116,11 @@ function MoneyOrder({ order }: { order: TPortalOrder }) {
             {order.poNumber}
           </Link>
           <StatusPill tone={pill.tone}>{pill.label}</StatusPill>
-          <span className="text-caption-sm text-muted">{portalDayText(order, todayInDhaka())}</span>
+          <span className="text-caption-sm text-muted">
+            {isPartly ? `${openGoods(order)} still open` : portalDayText(order, todayInDhaka())}
+          </span>
         </div>
-        <div className="text-right">
+        <div className="ml-auto text-right">
           <p className="text-title-md">{formatMoney(goodValueOf(order))}</p>
           <p className="text-caption-sm text-muted">Value of good pieces</p>
         </div>

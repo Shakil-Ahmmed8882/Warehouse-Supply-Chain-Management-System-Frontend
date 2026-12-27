@@ -8,6 +8,7 @@ import { PackArt } from "@/components/art/PackArt";
 import { ProductArt } from "../../ProductArt";
 import { cn } from "@/lib/cn";
 import { packKindOf, toneOf } from "@/lib/packArt";
+import { PackBox } from "../../PackBox";
 import { formatLongDay, piecesOf } from "../../portal-orders";
 import type { TPortalOrder } from "../../portal.types";
 import { OrderHead } from "./OrderHead";
@@ -34,7 +35,12 @@ export function AnswerOrder(props: {
   return (
     <div className="grid items-stretch gap-4 lg:grid-cols-3">
       <div className="flex min-w-0 flex-col overflow-hidden rounded-md bg-canvas shadow-card lg:col-span-2">
-        <OrderHead order={order} companyName={companyName} title={title} />
+        <OrderHead
+          order={order}
+          companyName={companyName}
+          title={title}
+          className="rounded-none border-0"
+        />
         <div className="overflow-hidden">
           {asking || accepted ? (
             <div className="bg-primary text-on-primary">
@@ -52,12 +58,18 @@ export function AnswerOrder(props: {
                     </span>
                   </p>
                 </div>
-                <TruckMark
-                  first="fill-canvas"
-                  second="fill-ink"
-                  wheel="stroke-ink"
-                  className="w-32"
-                />
+                <div className="flex items-end gap-4">
+                  <TruckMark
+                    first="fill-canvas"
+                    second="fill-ink"
+                    wheel="stroke-ink"
+                    className="w-20 sm:w-32"
+                  />
+                  <PackBox
+                    names={order.items.map((line) => line.product.name)}
+                    className="hidden xl:grid"
+                  />
+                </div>
               </div>
               <div className="road h-4" />
             </div>
