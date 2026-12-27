@@ -69,9 +69,7 @@ function Decision(props: { company: TCompany; onCancel: () => void }) {
               placeholder="For example, payment overdue"
               onChange={(event) => setReason(event.target.value)}
             />
-            <p className="text-body-sm text-muted">
-              This reason is for your confirmation only. The current service does not save it.
-            </p>
+            <p className="text-body-sm text-muted">The reason is not saved.</p>
             <Label htmlFor="suspend-confirmation">Type {confirmation} to go on</Label>
             <Input
               id="suspend-confirmation"

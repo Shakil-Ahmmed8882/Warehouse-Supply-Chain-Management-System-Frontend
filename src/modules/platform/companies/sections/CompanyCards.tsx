@@ -87,7 +87,7 @@ function CompanyCard(props: TCompanyCardProps) {
           companyName={company.name}
         />
         <Usage
-          label="Users"
+          label="People"
           used={company.usersUsed}
           limit={company.usersLimit}
           companyName={company.name}

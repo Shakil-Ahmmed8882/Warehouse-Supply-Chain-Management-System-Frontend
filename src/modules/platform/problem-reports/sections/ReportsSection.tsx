@@ -9,6 +9,7 @@ import { InfiniteScrollFooter } from "@/components/InfiniteScrollFooter";
 import { Link } from "@/components/navigation/Link";
 import { Panel } from "@/components/Panel";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
+import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { CustomSuspense } from "@/components/reusable-components/layouts/wrapper/CustomSuspense";
 import { NoResultFoundWrapper } from "@/components/reusable-components/placeholder/NoResultFoundWrapper";
 import { Badge } from "@/components/ui/badge";
@@ -144,15 +145,17 @@ export function ReportsSection() {
           </NoResultFoundWrapper>
         </CustomSuspense>
       )}
-      <Panel className="p-3">
-        <InfiniteScrollFooter
-          shown={reports.length}
-          total={total}
-          onLoadMore={() => {
-            if (!query.isFetchingNextPage) void query.fetchNextPage();
-          }}
-        />
-      </Panel>
+      <ShowIf condition={reports.length < total}>
+        <Panel className="p-3">
+          <InfiniteScrollFooter
+            shown={reports.length}
+            total={total}
+            onLoadMore={() => {
+              if (!query.isFetchingNextPage) void query.fetchNextPage();
+            }}
+          />
+        </Panel>
+      </ShowIf>
     </div>
   );
 }

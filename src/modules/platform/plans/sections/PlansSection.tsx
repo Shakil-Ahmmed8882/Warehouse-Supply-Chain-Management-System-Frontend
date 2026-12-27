@@ -24,13 +24,13 @@ export function PlansSection(props: TPlansSectionProps) {
   const companies = useCompanies({ q: "", status: "all", plan: "all" });
   const rows = companies.data?.pages.flatMap((page) => page.data) ?? [];
   const [error, setError] = useState("");
-  const planCount = (plan: TPlatformPlan) =>
-    plan.companyCount ??
-    (plan.code === "STARTER"
-      ? dashboard.data?.plansInUse.starter
-      : plan.code === "BUSINESS"
-        ? dashboard.data?.plansInUse.business
-        : undefined);
+  // The dashboard counts are the ones the dashboard page shows, so both pages agree.
+  const planCount = (plan: TPlatformPlan) => {
+    const inUse = dashboard.data?.plansInUse;
+    if (plan.code === "STARTER") return inUse?.starter ?? plan.companyCount;
+    if (plan.code === "BUSINESS") return inUse?.business ?? plan.companyCount;
+    return plan.companyCount;
+  };
   function save() {
     if (!draft) return;
     const price = Number(draft.monthlyPrice);
@@ -142,7 +142,9 @@ export function PlansSection(props: TPlansSectionProps) {
                 <div className="flex flex-col gap-2">
                   <p className="text-body-sm text-muted">In use by</p>
                   <p className="text-title-md">
-                    {count === undefined ? "Not available" : `${count} companies`}
+                    {count === undefined
+                      ? "Not available"
+                      : `${count} ${count === 1 ? "company" : "companies"}`}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {users.slice(0, 10).map((company) => (

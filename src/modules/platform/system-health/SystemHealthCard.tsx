@@ -20,7 +20,7 @@ export function SystemHealthCard(props: TSystemHealthCardProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-display-sm">System health</CardTitle>
+        <CardTitle className="text-display-sm">Services</CardTitle>
         <CardDescription>The services StockFlow depends on.</CardDescription>
       </CardHeader>
       <CardContent className="pt-4">

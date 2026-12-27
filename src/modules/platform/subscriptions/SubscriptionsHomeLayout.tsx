@@ -54,7 +54,7 @@ export function SubscriptionsHomeLayout() {
       <Panel className="flex flex-col gap-4 p-5">
         <div className="flex flex-wrap gap-4 text-body-sm text-muted">
           <span className="flex items-center gap-2">
-            <span className="size-3 rounded-full bg-primary-soft" /> Free trial
+            <span className="size-3 rounded-full bg-primary/40" /> Free trial
           </span>
           <span>Starter / Business: current plan</span>
           <span>Cancelled or suspended: current state</span>
@@ -133,7 +133,7 @@ function TimelineRow(props: {
             <span
               className={cn(
                 "absolute inset-y-2 rounded-full",
-                company.status === "SUSPENDED" ? "bg-hairline" : "bg-primary-soft",
+                company.status === "SUSPENDED" ? "bg-hairline" : "bg-primary/40",
               )}
               style={{ left: `${left}%`, width: `${right - left}%` }}
               aria-label="Trial dates"

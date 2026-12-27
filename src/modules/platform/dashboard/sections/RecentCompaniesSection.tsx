@@ -15,6 +15,17 @@ import type { TCompany } from "../../companies/companies.types";
 import { CompanyHouse } from "../../companies/sections/CompanyHouse";
 import { useCompanies } from "../../companies/services/companies.service.hooks";
 
+const monthFormat = new Intl.DateTimeFormat("en-GB", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+// "2026-12" reads "Dec 2026".
+function formatMonth(month: string) {
+  return monthFormat.format(new Date(`${month}-01`));
+}
+
 export function RecentCompaniesSection() {
   const query = useCompanies({ q: "", status: "all", plan: "all" });
   const companies = query.data?.pages.flatMap((page) => page.data) ?? [];
@@ -65,7 +76,8 @@ export function RecentCompaniesSection() {
                         <div>
                           <h3 className="text-title-md">{company.name}</h3>
                           <p className="text-body-sm text-muted">
-                            {getPlanName(company)} · {company.warehousesUsed} warehouses
+                            {getPlanName(company)} · {company.warehousesUsed}{" "}
+                            {company.warehousesUsed === 1 ? "warehouse" : "warehouses"}
                           </p>
                         </div>
                         <CompanyStatusBadge status={company.status} />
@@ -113,48 +125,86 @@ function CompanyGrowth(props: { companies: TCompany[]; complete: boolean }) {
         {complete ? "Registered companies over time" : "Registered companies in the loaded records"}
       </p>
       {series.length ? (
-        <div className="overflow-x-auto">
-          <svg
-            viewBox="0 0 640 180"
-            className="h-40 w-full min-w-64"
-            role="img"
-            aria-label="Cumulative registrations by month"
-          >
-            {[35, 85, 135].map((y) => (
-              <line key={y} x1="30" x2="610" y1={y} y2={y} className="stroke-hairline-soft" />
+        <GrowthChart series={series} max={running} />
+      ) : (
+        <p className="text-body-sm text-muted">No company registration dates yet.</p>
+      )}
+    </div>
+  );
+}
+
+type TGrowthChartProps = { series: { month: string; count: number }[]; max: number };
+
+// The line stretches with the card; the numbers and months are page text, so they keep their size.
+function GrowthChart(props: TGrowthChartProps) {
+  const { series, max } = props;
+  const points = series.map(({ month, count }, index) => ({
+    month,
+    count,
+    // Percent of the box. One month alone stands in the middle.
+    x: series.length === 1 ? 50 : 6 + (index * 88) / (series.length - 1),
+    y: 90 - (count / Math.max(1, max)) * 65,
+  }));
+
+  return (
+    <div className="overflow-x-auto">
+      <div
+        className="flex flex-col gap-1"
+        style={{ minWidth: `${series.length * 4}rem` }}
+        role="img"
+        aria-label={`Cumulative registrations by month: ${series
+          .map(({ month, count }) => `${formatMonth(month)} ${count}`)
+          .join(", ")}`}
+      >
+        <div className="relative h-32">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute size-full">
+            {[25, 57.5, 90].map((y) => (
+              <line
+                key={y}
+                x1="0"
+                x2="100"
+                y1={y}
+                y2={y}
+                vectorEffect="non-scaling-stroke"
+                className="stroke-hairline-soft"
+              />
             ))}
             <polyline
-              points={series
-                .map(
-                  ({ count }, index) =>
-                    `${45 + (index * 550) / Math.max(1, series.length - 1)},${135 - (count / Math.max(1, running)) * 105}`,
-                )
-                .join(" ")}
+              points={points.map(({ x, y }) => `${x},${y}`).join(" ")}
               fill="none"
+              vectorEffect="non-scaling-stroke"
               className="stroke-primary"
               strokeWidth="3"
               strokeLinejoin="round"
             />
-            {series.map(({ month, count }, index) => {
-              const x = 45 + (index * 550) / Math.max(1, series.length - 1);
-              const y = 135 - (count / Math.max(1, running)) * 105;
-              return (
-                <g key={month}>
-                  <circle cx={x} cy={y} r="5" className="fill-primary" />
-                  <text x={x} y={y - 10} textAnchor="middle" className="fill-ink" fontSize="14">
-                    {count}
-                  </text>
-                  <text x={x} y="160" textAnchor="middle" className="fill-muted" fontSize="12">
-                    {month}
-                  </text>
-                </g>
-              );
-            })}
           </svg>
+          {points.map(({ month, count, x, y }) => (
+            <span key={month} aria-hidden="true">
+              <span
+                className="absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary"
+                style={{ left: `${x}%`, top: `${y}%` }}
+              />
+              <span
+                className="absolute -translate-x-1/2 -translate-y-full pb-2 text-body-sm font-semibold"
+                style={{ left: `${x}%`, top: `${y}%` }}
+              >
+                {count}
+              </span>
+            </span>
+          ))}
         </div>
-      ) : (
-        <p className="text-body-sm text-muted">No company registration dates yet.</p>
-      )}
+        <div className="relative h-5" aria-hidden="true">
+          {points.map(({ month, x }) => (
+            <span
+              key={month}
+              className="absolute -translate-x-1/2 whitespace-nowrap text-caption-sm text-muted"
+              style={{ left: `${x}%` }}
+            >
+              {formatMonth(month)}
+            </span>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

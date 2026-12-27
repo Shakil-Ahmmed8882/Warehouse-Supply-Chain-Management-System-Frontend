@@ -13,7 +13,7 @@ export function ReportPicture(props: TReportPictureProps) {
           report.screenshotUrl ? `Screenshot of ${report.pagePath}` : "Drawing of a browser page"
         }
         sizes="(min-width: 1024px) 600px, 100vw"
-        className="aspect-video rounded-md bg-surface-soft"
+        className="aspect-4/3 rounded-md bg-surface-soft sm:aspect-video"
         imageClassName="object-contain"
         fallback={<PageDrawing path={report.pagePath} />}
       />
