@@ -72,14 +72,16 @@ export function DraftView(props: TDraftViewProps) {
           </>
         }
       />
-      <div className="grid items-start gap-5 lg:grid-cols-3">
-        <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3 lg:gap-5">
+        <div className="flex min-w-0 flex-col gap-4 max-lg:contents lg:col-span-2">
           <OrderDecisionBanner order={order} label="Your draft order" />
-          <OrderLines order={order} />
-          <OrderFacts order={order} base={base} />
+          <div className="flex min-w-0 flex-col gap-4 max-lg:order-2">
+            <OrderLines order={order} />
+            <OrderFacts order={order} base={base} />
+          </div>
         </div>
-        <div className="flex flex-col gap-4 max-lg:row-start-1">
-          <Panel className="flex flex-col gap-4 p-6">
+        <div className="flex flex-col gap-4 max-lg:contents">
+          <Panel className="flex flex-col gap-4 p-6 max-lg:order-1">
             <h2 className="text-title-md">Ready to send?</h2>
             <div className="flex items-center gap-3">
               <Avatar
@@ -113,7 +115,9 @@ export function DraftView(props: TDraftViewProps) {
               Send for approval
             </BaseButton>
           </Panel>
-          <OrderHistory steps={historyOf(order)} />
+          <div className="max-lg:order-3">
+            <OrderHistory steps={historyOf(order)} />
+          </div>
         </div>
       </div>
     </>

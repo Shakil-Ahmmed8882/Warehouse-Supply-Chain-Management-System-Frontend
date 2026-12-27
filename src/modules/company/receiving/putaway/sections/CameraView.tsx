@@ -98,7 +98,7 @@ export function CameraView(props: {
             aria-label="Camera view"
             className="absolute inset-0 size-full object-cover"
           />
-        ) : fullWidth && (message || !isSupported) ? (
+        ) : fullWidth && message ? (
           <div className="flex flex-col items-center gap-3 p-6 text-center">
             <CameraOff className="size-20 text-muted" />
             <p className="text-title-md">The camera did not start</p>

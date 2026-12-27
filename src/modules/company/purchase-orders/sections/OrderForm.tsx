@@ -6,7 +6,7 @@ import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { AccessDenied } from "@/components/AccessDenied";
 import { Avatar } from "@/components/Avatar";
-import { EmptyState } from "@/components/EmptyState";
+import { StateFrame } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
 import { FormError } from "@/components/form/FormField";
 import { PageHeader } from "@/components/PageHeader";
@@ -295,10 +295,13 @@ export function OrderForm(props: TOrderFormProps) {
                 wheel="stroke-ink"
                 className="w-52"
               />
+              <EmptyRack />
             </div>
             <div className="road h-4" />
           </div>
-          <EmptyState
+          <StateFrame
+            mark={null}
+            className="min-h-0"
             title="Who do you order from?"
             description="Choose a supplier to see what they sell to you."
             action={<BaseButton onClick={() => setChoosing(true)}>Choose a supplier</BaseButton>}
@@ -314,6 +317,10 @@ export function OrderForm(props: TOrderFormProps) {
               sold={sold}
               isStockPending={lookup.isPending}
               warehouseId={warehouseId}
+              warehouseName={
+                openWarehouses.find((warehouse) => warehouse.id === warehouseId)?.name ??
+                "this warehouse"
+              }
               lines={lines}
               onAdd={(product) =>
                 change({ lines: [...basket.lines, newLine(product.id, product)] })
@@ -368,5 +375,19 @@ export function OrderForm(props: TOrderFormProps) {
         }}
       />
     </>
+  );
+}
+
+// The rack that waits for the goods, beside the truck.
+function EmptyRack() {
+  return (
+    <div
+      aria-hidden="true"
+      className="grid grid-cols-4 gap-2 rounded-t-sm bg-canvas p-3 pb-2 max-sm:hidden"
+    >
+      {Array.from({ length: 8 }, (_, slot) => (
+        <span key={slot} className="size-7 rounded-xs border border-dashed border-border-strong" />
+      ))}
+    </div>
   );
 }

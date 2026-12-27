@@ -32,6 +32,7 @@ import type { TPurchaseOrderRow } from "../purchase-orders.types";
 import { useOrdersByStatus } from "../services/purchase-orders.service.hooks";
 
 import { OrderDecisionButtons, type TDecisionSelection } from "./OrderDecisionModal";
+import { WarehouseMark } from "./WarehouseMark";
 
 const CARDS_PER_STATUS = 10;
 
@@ -117,6 +118,7 @@ export function OrderBoard(props: {
                 className="w-24"
               />
             ))}
+            <WarehouseMark name={warehouse} />
           </div>
         </div>
         <div className="road h-4" />
@@ -222,11 +224,15 @@ function OrderRow(props: { order: TPurchaseOrderRow; base: string; stage: number
   const { order, base, stage } = props;
   const tone = toneOf(order.supplier.name);
   const promised = orderDay(order);
-  const day =
-    promised?.text ??
-    (order.requestedDeliveryDate
-      ? `Wanted ${formatDayMonth(order.requestedDeliveryDate)}`
-      : "No date yet");
+  const isComing = order.status === "ACCEPTED" || order.status === "PARTLY_RECEIVED";
+  const wanted = order.requestedDeliveryDate
+    ? `Wanted ${formatDayMonth(order.requestedDeliveryDate)}`
+    : "No date yet";
+  const day = promised
+    ? isComing && !promised.isLate
+      ? `Arrives ${promised.text}`
+      : promised.text
+    : wanted;
   return (
     <Link
       href={`${base}/purchase-orders/${order.id}`}

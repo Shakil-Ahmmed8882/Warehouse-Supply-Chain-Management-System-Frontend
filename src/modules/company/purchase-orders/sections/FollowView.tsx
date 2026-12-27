@@ -1,10 +1,9 @@
 "use client";
 
-import { Phone, Printer } from "lucide-react";
+import { Printer } from "lucide-react";
 import { useState } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
-import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { StatusPill } from "@/components/status/StatusPill";
 import { useSupplier } from "@/modules/company/suppliers/services/suppliers.service.hooks";
 import { historyOf } from "../order-history";
@@ -47,18 +46,10 @@ export function FollowView(props: TFollowViewProps) {
           </StatusPill>
         }
         actions={
-          <>
-            <BaseButton variant="secondary" className="print:hidden" onClick={() => window.print()}>
-              <Printer aria-hidden="true" />
-              Print
-            </BaseButton>
-            <ShowIf condition={isAsking}>
-              <BaseButton className="print:hidden" onClick={() => setAnswering(true)}>
-                <Phone aria-hidden="true" />
-                Call the supplier
-              </BaseButton>
-            </ShowIf>
-          </>
+          <BaseButton variant="secondary" className="print:hidden" onClick={() => window.print()}>
+            <Printer aria-hidden="true" />
+            Print
+          </BaseButton>
         }
       />
       <OrderSteps order={order} />
@@ -72,7 +63,7 @@ export function FollowView(props: TFollowViewProps) {
           ) : (
             <ArrivalPanel order={order} />
           )}
-          <OrderLines order={order} />
+          <OrderLines order={order} isCompact={order.receipts.length > 0} />
           {isAsking ? <OrderFacts order={order} base={base} /> : <OrderPeople order={order} />}
         </div>
         <div className="flex flex-col gap-4">

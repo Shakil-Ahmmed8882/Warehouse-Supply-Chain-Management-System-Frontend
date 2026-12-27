@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AccessDenied } from "@/components/AccessDenied";
 import { EmptyState } from "@/components/EmptyState";
 import { ErrorState } from "@/components/ErrorState";
+import { InfiniteScrollFooter } from "@/components/InfiniteScrollFooter";
 import { ProductTile } from "@/components/art/ProductTile";
 import { TruckMark } from "@/components/art/TruckMark";
 import { PageHeader } from "@/components/PageHeader";
@@ -11,6 +12,7 @@ import { Panel } from "@/components/Panel";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { Select } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useVisibleCount } from "@/hooks/useVisibleCount";
 import { cn } from "@/lib/cn";
 import { setUrlParam } from "@/lib/urlFilters";
 import { useWarehouses } from "@/modules/company/warehouses/services/warehouses.service.hooks";
@@ -38,6 +40,7 @@ export function ReorderPlannerSection({ companySlug }: { companySlug: string }) 
   const [review, setReview] = useState<TReorderLine[]>();
   const warehouseId = params.get("warehouse") ?? "all";
   const status = params.get("status") ?? "all";
+  const { count, showMore } = useVisibleCount(`${warehouseId}:${status}`, 12);
   if (role === "staff") return <AccessDenied backHref={`${base}/dashboard`} />;
   const rows = (query.data ?? [])
     .filter(
@@ -57,7 +60,7 @@ export function ReorderPlannerSection({ companySlug }: { companySlug: string }) 
       (item) =>
         getPlannerStatus(item) === "ORDER_NOW" &&
         item.supplier &&
-        chosen[plannerRowKey(item)] === true,
+        chosen[plannerRowKey(item)] !== false,
     )
     .map((item) => ({
       item,
@@ -97,7 +100,7 @@ export function ReorderPlannerSection({ companySlug }: { companySlug: string }) 
               ))}
             </Select>
             <BaseButton disabled={!groups.length} onClick={() => setReview(picked)}>
-              Make {groups.length || ""} purchase orders
+              Make {groups.length || ""} purchase {groups.length === 1 ? "order" : "orders"}
             </BaseButton>
           </>
         }
@@ -120,11 +123,11 @@ export function ReorderPlannerSection({ companySlug }: { companySlug: string }) 
               </div>
               <span className="col-span-2 text-right">To order</span>
             </div>
-            {rows.map((item) => {
+            {rows.slice(0, count).map((item) => {
               const key = plannerRowKey(item);
               const needed = getPlannerStatus(item) === "ORDER_NOW";
               const canChoose = needed && !!item.supplier;
-              const selected = canChoose && chosen[key] === true;
+              const selected = canChoose && chosen[key] !== false;
               const qty = quantity(key, item.suggestedQuantity, item.cartonSize);
               const carton = Math.max(1, item.cartonSize);
               return (
@@ -227,6 +230,11 @@ export function ReorderPlannerSection({ companySlug }: { companySlug: string }) 
                 </div>
               );
             })}
+            <InfiniteScrollFooter
+              shown={Math.min(count, rows.length)}
+              total={rows.length}
+              onLoadMore={showMore}
+            />
             <p className="border-t border-hairline-soft pt-4 text-caption-sm text-muted">
               Bar: days stock lasts. Truck: expected delivery. Order when days left are delivery
               days plus {SAFETY_DAYS} or fewer.

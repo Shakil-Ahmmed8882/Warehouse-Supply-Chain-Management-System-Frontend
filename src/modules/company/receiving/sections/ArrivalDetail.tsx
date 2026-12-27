@@ -138,7 +138,7 @@ function CallSupplier(props: { supplierId: string }) {
     <BaseButton variant="secondary" size="sm" asChild className="w-full sm:w-auto">
       <a href={`tel:${phone}`}>
         <Phone aria-hidden="true" />
-        {supplier.data?.contactPerson ?? "Call"}
+        Call {supplier.data?.contactPerson ?? "the supplier"}
       </a>
     </BaseButton>
   );
@@ -204,7 +204,7 @@ function Fact(props: { icon: LucideIcon; title: string; text: string }) {
 // One product on the truck: the packs, then how many and where they go.
 function ProductCard(props: { line: TReceivingLine }) {
   const { line } = props;
-  const { name, barcode, sku, cartonSize } = line.product;
+  const { name, sku, cartonSize } = line.product;
   const pieces = line.quantityOutstanding;
   const { cartons, loose } = getCartons(pieces, cartonSize);
   const tone = toneOf(name);
@@ -227,7 +227,7 @@ function ProductCard(props: { line: TReceivingLine }) {
         <ProductMark name={name} className="size-11" artClassName="size-7" />
         <div className="min-w-0">
           <h3 className="text-title-sm break-words">{name}</h3>
-          <p className="text-caption-sm text-muted">{barcode ?? sku}</p>
+          <p className="text-caption-sm text-muted">{sku}</p>
         </div>
       </div>
       <div

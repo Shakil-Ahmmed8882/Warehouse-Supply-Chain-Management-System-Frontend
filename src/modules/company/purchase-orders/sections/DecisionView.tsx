@@ -46,17 +46,19 @@ export function DecisionView(props: TDecisionViewProps) {
         ]}
         badge={<StatusPill tone="waiting">Waiting for approval</StatusPill>}
       />
-      <div className="grid items-start gap-4 lg:grid-cols-3">
-        <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
+        <div className="flex min-w-0 flex-col gap-4 max-lg:contents lg:col-span-2">
           <OrderDecisionBanner
             order={order}
             label={`${order.createdBy?.name ?? "The maker"} asks you to buy`}
           />
-          <OrderLines order={order} />
-          <OrderFacts order={order} base={base} />
+          <div className="flex min-w-0 flex-col gap-4 max-lg:order-2">
+            <OrderLines order={order} />
+            <OrderFacts order={order} base={base} />
+          </div>
         </div>
-        <div className="flex flex-col gap-4 max-lg:row-start-1">
-          <Panel className="flex flex-col gap-4 p-6">
+        <div className="flex flex-col gap-4 max-lg:contents">
+          <Panel className="flex flex-col gap-4 p-6 max-lg:order-1">
             <h2 className="text-title-md">{canDecide ? "Your decision" : "The owner decides"}</h2>
             <p className="text-body-sm text-muted">
               {canDecide
@@ -67,7 +69,9 @@ export function DecisionView(props: TDecisionViewProps) {
             </p>
             <OrderDecisionButtons order={order} onDecision={onDecision} />
           </Panel>
-          <OrderHistory steps={steps} />
+          <div className="max-lg:order-3">
+            <OrderHistory steps={steps} />
+          </div>
         </div>
       </div>
     </>

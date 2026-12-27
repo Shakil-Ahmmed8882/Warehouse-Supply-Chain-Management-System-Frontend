@@ -32,12 +32,14 @@ type TProductShelfProps = TLineActions & {
   sold: TShelfProduct[];
   isStockPending: boolean;
   warehouseId: string;
+  warehouseName: string;
   lines: TReadLine[];
   onAdd: (product: TShelfProduct) => void;
 };
 
 export function ProductShelf(props: TProductShelfProps) {
-  const { supplier, sold, isStockPending, warehouseId, lines, onAdd, onLine, onRemove } = props;
+  const { supplier, sold, isStockPending, warehouseId, warehouseName, lines } = props;
+  const { onAdd, onLine, onRemove } = props;
   const [term, setTerm] = useState("");
   const sellsNothing = supplier.data !== undefined && sold.length === 0;
   // A supplier without products: any product of the company can be ordered from them.
@@ -95,6 +97,7 @@ export function ProductShelf(props: TProductShelfProps) {
               <li key={product.id}>
                 <ProductCard
                   product={product}
+                  warehouseName={warehouseName}
                   line={lines.find((line) => line.productId === product.id)}
                   onAdd={onAdd}
                   onLine={onLine}
@@ -111,17 +114,18 @@ export function ProductShelf(props: TProductShelfProps) {
 
 type TProductCardProps = TLineActions & {
   product: TShelfProduct;
+  warehouseName: string;
   line?: TReadLine;
   onAdd: (product: TShelfProduct) => void;
 };
 
 function ProductCard(props: TProductCardProps) {
-  const { product, line, onAdd, onLine, onRemove } = props;
+  const { product, warehouseName, line, onAdd, onLine, onRemove } = props;
   const { available, buyingPrice } = product;
   const tone = toneOf(product.name);
   const isOut = available !== undefined && available <= 0;
-  const stock =
-    available === undefined ? "" : isOut ? "None left" : `${formatCount(available)} free`;
+  const isCounted = available !== undefined && !isOut;
+  const stock = isCounted ? formatCount(available) : isOut ? "None left" : "Stock unknown";
   const price = buyingPrice ? formatMoney(buyingPrice) : "";
 
   return (
@@ -162,7 +166,12 @@ function ProductCard(props: TProductCardProps) {
           >
             {price ? `${price} each` : "Price not set"}
           </p>
-          <p className="py-5 text-title-lg font-semibold">{stock || "Stock unknown"}</p>
+          <p className="flex flex-wrap items-baseline gap-x-2 py-5">
+            <span className="text-display-md">{stock}</span>
+            <ShowIf condition={isCounted}>
+              <span className="text-body-sm text-muted">free in {warehouseName}</span>
+            </ShowIf>
+          </p>
         </div>
         {line ? (
           <Quantity line={line} onLine={onLine} onRemove={onRemove} />

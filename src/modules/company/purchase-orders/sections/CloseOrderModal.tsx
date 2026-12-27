@@ -1,6 +1,6 @@
 "use client";
 
-import { Info } from "lucide-react";
+import { Info, X } from "lucide-react";
 import { useState } from "react";
 import {
   MODAL_KEYS,
@@ -14,12 +14,14 @@ import { useMultipageModalSelector } from "@/components/reusable-components/moda
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { isApiError } from "@/lib/apiError";
+import { cn } from "@/lib/cn";
 import { formatCount } from "@/lib/formatNumber";
 import { formatMoney } from "@/lib/money";
 import { getOrderOwed, getOrderTotals } from "../purchase-order-status";
 import type { TPurchaseOrderDetail } from "../purchase-orders.types";
 import { useOrderCommand } from "../services/purchase-orders.service.hooks";
 import { TruckMark } from "@/components/art/TruckMark";
+import { OrderCrate } from "./OrderCrate";
 import { ProductMark } from "./OrderLines";
 
 type TCloseOrderModalProps = {
@@ -34,13 +36,20 @@ export function CloseOrderModal(props: TCloseOrderModalProps) {
 
   return (
     <MultipageModal open={isOpen} onOpenChange={(open) => !open && onClose()} initialPageId="ask">
-      <MultipageModal.Page id="ask" title={`Stop waiting for ${formatCount(outstanding)} pieces?`}>
+      <MultipageModal.Page
+        id="ask"
+        title={`Stop waiting for ${formatCount(outstanding)} pieces?`}
+        description={`${order.poNumber} from ${order.supplier.name}`}
+      >
         <AskPage order={order} />
       </MultipageModal.Page>
       {successErrorModalPages()}
     </MultipageModal>
   );
 }
+
+// Crossed out packs on one product's row; the line under its name carries the real number.
+const CROSSES = 6;
 
 function AskPage(props: { order: TPurchaseOrderDetail }) {
   const { order } = props;
@@ -82,7 +91,15 @@ function AskPage(props: { order: TPurchaseOrderDetail }) {
               <span className="text-body-md">of {formatCount(totals.ordered)} pieces</span>
             </p>
           </div>
-          <TruckMark first="fill-canvas" second="fill-ink" wheel="stroke-ink" className="w-24" />
+          <div className="flex items-end gap-4">
+            <TruckMark first="fill-canvas" second="fill-ink" wheel="stroke-ink" className="w-24" />
+            <OrderCrate
+              names={order.items
+                .filter((line) => line.quantityOutstanding > 0)
+                .map((line) => line.product.name)}
+              pieces={totals.outstanding}
+            />
+          </div>
         </div>
         <div className="road h-4" />
       </div>
@@ -90,17 +107,43 @@ function AskPage(props: { order: TPurchaseOrderDetail }) {
         {order.items
           .filter((line) => line.quantityOutstanding > 0)
           .map((line) => (
-            <div key={line.id} className="rounded-md p-4 shadow-card">
-              <ProductMark
-                name={line.product.name}
-                detail={`${formatCount(line.quantityGood)} of ${formatCount(line.quantityOrdered)} good, ${formatCount(line.quantityDamaged)} broken, ${formatCount(line.quantityOutstanding)} still to come`}
-              />
+            <div
+              key={line.id}
+              className="flex flex-wrap items-center justify-between gap-3 rounded-md p-4 shadow-card"
+            >
+              <div className="min-w-0 flex-1 basis-56">
+                <ProductMark
+                  name={line.product.name}
+                  detail={`${formatCount(line.quantityGood)} of ${formatCount(line.quantityOrdered)} good, ${formatCount(line.quantityDamaged)} broken, ${formatCount(line.quantityOutstanding)} still to come`}
+                />
+              </div>
+              <span aria-hidden="true" className="flex items-center gap-1.5">
+                {Array.from({ length: Math.min(line.quantityOutstanding, CROSSES) }, (_, place) => (
+                  <span
+                    key={place}
+                    className="flex size-6 items-center justify-center rounded-xs bg-error-strong text-on-primary"
+                  >
+                    <X className="size-4" />
+                  </span>
+                ))}
+                {line.quantityOutstanding > CROSSES ? (
+                  <span className="text-caption-sm text-muted">
+                    +{formatCount(line.quantityOutstanding - CROSSES)}
+                  </span>
+                ) : null}
+              </span>
             </div>
           ))}
         <dl className="grid gap-3 text-body-sm sm:grid-cols-3">
           {rows.map(([label, value]) => (
-            <div key={label} className="flex flex-col gap-2 rounded-md bg-surface-soft p-4">
-              <dt className="text-muted">{label}</dt>
+            <div
+              key={label}
+              className={cn(
+                "flex flex-col gap-2 rounded-md p-4",
+                label === "You pay" ? "bg-primary-soft text-primary-text" : "bg-surface-soft",
+              )}
+            >
+              <dt className={cn(label !== "You pay" && "text-muted")}>{label}</dt>
               <dd className="font-semibold text-title-md">{value}</dd>
             </div>
           ))}

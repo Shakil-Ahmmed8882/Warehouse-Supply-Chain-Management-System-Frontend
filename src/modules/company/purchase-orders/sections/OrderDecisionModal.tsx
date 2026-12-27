@@ -27,6 +27,7 @@ import { useWorkspaceSession } from "@/modules/company/workspace-shell/Workspace
 import { canApproveOrder } from "../purchase-order-status";
 import type { TPurchaseOrderDetail, TPurchaseOrderRow } from "../purchase-orders.types";
 import { useOrderCommand, usePurchaseOrder } from "../services/purchase-orders.service.hooks";
+import { OrderCrate } from "./OrderCrate";
 import { ProductMark } from "./OrderLines";
 
 export type TOrderDecision = "approve" | "send-back";
@@ -49,6 +50,7 @@ export function OrderDecisionButtons(props: {
     })
   )
     return null;
+  const maker = order.createdBy?.name.split(" ")[0];
   return (
     <div className="flex flex-wrap justify-end gap-2">
       <BaseButton
@@ -56,7 +58,7 @@ export function OrderDecisionButtons(props: {
         size="sm"
         onClick={() => onDecision({ order, choice: "send-back" })}
       >
-        Send back
+        {maker ? `Send back to ${maker}` : "Send back"}
       </BaseButton>
       <BaseButton size="sm" onClick={() => onDecision({ order, choice: "approve" })}>
         Approve {order.poNumber}
@@ -65,7 +67,7 @@ export function OrderDecisionButtons(props: {
   );
 }
 
-export function OrderDecisionBanner(props: { order: TPurchaseOrderRow; label: string }) {
+export function OrderDecisionBanner(props: { order: TPurchaseOrderDetail; label: string }) {
   const { order, label } = props;
   return (
     <div className="overflow-hidden rounded-md bg-primary text-on-primary">
@@ -79,12 +81,13 @@ export function OrderDecisionBanner(props: { order: TPurchaseOrderRow; label: st
             <span>for {formatCount(order.piecesOrdered)} pieces</span>
           </p>
         </div>
-        <TruckMark
-          first="fill-canvas"
-          second="fill-ink"
-          wheel="stroke-ink"
-          className="hidden w-32 sm:block"
-        />
+        <div className="flex items-end gap-4 max-sm:hidden">
+          <TruckMark first="fill-canvas" second="fill-ink" wheel="stroke-ink" className="w-32" />
+          <OrderCrate
+            names={order.items.map((line) => line.product.name)}
+            pieces={order.piecesOrdered}
+          />
+        </div>
       </div>
       <div className="road h-4" />
     </div>
@@ -188,7 +191,7 @@ function DecisionQuestion(props: {
                   className="flex items-center justify-between gap-3 border-b border-hairline-soft py-3"
                 >
                   <ProductMark name={line.product.name} detail={line.product.sku} />
-                  <div className="text-right">
+                  <div className="shrink-0 text-right">
                     <p className="font-semibold">{formatCount(line.quantityOrdered)} pieces</p>
                     <p className="text-caption text-muted">
                       {formatMoney(line.unitBuyingPrice)} each

@@ -118,7 +118,8 @@ function CallSheet(props: { order: TPurchaseOrderDetail }) {
           {order.items.map((line) => (
             <div key={line.id} className="flex items-center justify-between gap-3">
               <ProductMark
-                name={`${formatCount(line.quantityOrdered)} ${line.product.name}`}
+                name={line.product.name}
+                label={`${formatCount(line.quantityOrdered)} ${line.product.name}`}
                 detail={line.product.sku}
               />
               <span className="shrink-0 text-body-sm text-muted">
