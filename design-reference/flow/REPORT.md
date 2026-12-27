@@ -98,7 +98,7 @@ Group C TypeScript, changed-file ESLint and design-rule check passed. No product
 Group C production build passed with NEXT_PUBLIC_API_MOCKS=on. Push still requires credentials; committed locally.
 
 
-## D. Stock (in progress)
+## D. Stock
 
 | Screen | State | Files / checks | What remains |
 |---|---|---|---|
@@ -109,4 +109,10 @@ Group C production build passed with NEXT_PUBLIC_API_MOCKS=on. Push still requir
 | 12.5 Batch detail and recall | built | BatchDetailsSection, BatchBlockModal, RecallCard, shared result and print styles; actual location and recipient cards, blocked status, reason, recall preview/result and call links | No browser/screenshot; no messages sent, no mutation verified. Existing fixture commands may not persist. Missing movement history indicated; no invented loss quantities. |
 | 12.6 Reorder planner | built | ReorderPlannerSection, ReorderDraftModal, NewPurchaseOrderHomeLayout; days-left bars, selection/carton controls, confirmation, draft-only existing service and result links | No browser/screenshot or draft mutations verified. One draft per supplier AND warehouse because orders require a single destination. Unknown buying price opens prefilled new order. No automatic submit. |
 
-First six stock screens: type generation, TypeScript, changed-file ESLint and rule check passed. The last three stock screens remain. Backend not changed: these specifications explicitly wait for unavailable endpoints.
+| 16.1 Transfers between warehouses | built | TransfersSection, TransferSuggestion, TransferDetailsPanel, NewTransferDialog, ReceiveTransferDialog; suggestion road, three columns, see-all list, send/cancel and receive questions/results | No browser/screenshot or mutations exercised. Existing service returns no ID for new transfer; result uses submitted counts. |
+| 16.2 Stock counts and adjustments | built | StockCountsSection, CountPanel, CountReview, CountSheet, StartCountDialog; manager differences, matched lines, blind staff entry, existing saves, approve and recount questions/results | No browser/screenshot. Existing count service returns void; no invented count number. Actual permissions require server enforcement. |
+| 16.3 Returns and quarantine | built | ReturnsSection, ReturnsSummary, ReturnDecisionForm, ReturnFormDialog; quarantine shelf, waiting cards, decided list, record and decision modals | No browser/screenshot. Existing return command returns void; no invented return ID or credit on result. Transfers and receiving quarantine rows are shown but cannot be decided with the shop-return-only service. The mock commands may not persist. |
+
+Group D TypeScript, changed-file ESLint and design rules passed. Backend unchanged as directed. No browser screenshots were fabricated.
+
+Group D production build passed (73 routes, NEXT_PUBLIC_API_MOCKS=on). GitHub push still requires credentials; commits retained locally.

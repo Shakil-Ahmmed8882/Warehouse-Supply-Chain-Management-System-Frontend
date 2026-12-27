@@ -9,6 +9,6 @@
 - [x] 4. Batches and expiry (12.4) · state: built (not seen) · spec `sections/47-batches.md`
 - [x] 5. Batch detail and recall (12.5) · state: built (not seen) · spec `sections/48-batch-detail.md`
 - [x] 6. Reorder planner (12.6) · state: built (not seen) · spec `sections/49-reorder.md`
-- [x] 7. Transfers between warehouses (16.1) · state: locked · spec `sections/50-transfers.md`
-- [x] 8. Stock counts and adjustments (16.2) · state: locked · spec `sections/51-stock-counts.md`
-- [x] 9. Returns and quarantine (16.3) · state: locked · spec `sections/52-returns.md`
+- [x] 7. Transfers between warehouses (16.1) · state: built (not seen) · spec `sections/50-transfers.md`
+- [x] 8. Stock counts and adjustments (16.2) · state: built (not seen) · spec `sections/51-stock-counts.md`
+- [x] 9. Returns and quarantine (16.3) · state: built (not seen) · spec `sections/52-returns.md`

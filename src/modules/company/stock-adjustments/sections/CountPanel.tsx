@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { CountReview, CountReviewModal, type TReviewRequest } from "./CountReview";
 import { toast } from "sonner";
 import { ErrorState } from "@/components/ErrorState";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -13,19 +15,33 @@ type TCountPanelProps = {
 export function CountPanel(props: TCountPanelProps) {
   const { countId, canManage } = props;
   const countQuery = useStockCount(countId);
+  const [review, setReview] = useState<TReviewRequest>();
 
   if (countQuery.isPending) return <Skeleton className="h-96 w-full" aria-busy="true" />;
   if (countQuery.isError) {
     return <ErrorState message={countQuery.error.message} onRetry={() => countQuery.refetch()} />;
   }
 
+  const count = countQuery.data;
+  const isReview =
+    canManage &&
+    ["SUBMITTED", "PARTLY_APPROVED"].includes(count.status) &&
+    !count.items.some((line) => line.lineStatus === "RECOUNT");
   return (
-    <CountSheet
-      // A saved count comes back with new line states, so the inputs start again from them.
-      key={`${countQuery.data.id}-${countQuery.data.updatedAt}`}
-      count={countQuery.data}
-      canManage={canManage}
-      onError={(message) => toast.error(message)}
-    />
+    <>
+      {isReview ? (
+        <CountReview count={count} onRequest={setReview} />
+      ) : (
+        <CountSheet
+          // A saved count comes back with new line states, so the inputs start again from them.
+          key={`${countQuery.data.id}-${countQuery.data.updatedAt}`}
+          count={countQuery.data}
+          canManage={canManage}
+          onReview={setReview}
+          onError={(message) => toast.error(message)}
+        />
+      )}
+      {review ? <CountReviewModal request={review} onClose={() => setReview(undefined)} /> : null}
+    </>
   );
 }
