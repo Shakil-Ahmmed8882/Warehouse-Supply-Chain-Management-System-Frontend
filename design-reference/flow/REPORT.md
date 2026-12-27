@@ -200,11 +200,18 @@ States: **verified** = seen at both widths, no known difference left. **sample**
 come from the app's own sample files because the backend has no endpoint yet. **blocked** = a part cannot be built
 without the backend.
 
-Not exercised anywhere: saving. Every write was either left unclicked or answered with a stand-in reply, so result
-pages after a real save, server error messages, camera scanning, printing and CSV downloads were not seen.
+Save steps, run afterwards through the screens against the local backend, all returned success with no page or
+console error: create, approve and supplier answer on a purchase order (also a manager sending one over the
+limit to the owner); count, quality, receipt and put away; new sales order through confirm, pick by typed code,
+pack, assign, send out, part payment and further payments; new shop, credit terms, supplier, supplier invite,
+product, warehouse with zone, rack and shelves, team invitation and resend; cancelling either order, supplier
+saying no, a failed delivery and its retry; platform suspend and reactivate; log in and out for every role. It
+found no log-out button for the platform admin, now added. The demo data was then restored.
 
-Backend (sections 23 and 25, for 13.1 and 13.4): made in the backend checkout on this machine with a test, its
-150 integration tests passing, and left uncommitted as `GOAL.md` says.
+Still not seen: camera scanning, printing, CSV downloads, and saves on the sample-data screens.
+
+Backend (sections 23 and 25, for 13.1 and 13.4): made with a test, its integration tests passing, and pushed to
+`feat/vercel-deployment` in the backend repository.
 
 For the owner: Alerts (17.5), Reports (17.6) and Activity (17.7) open only by their address. The menu list in
 `GOAL.md` leaves them out, so no link was added.
@@ -315,10 +322,10 @@ For the owner: Alerts (17.5), Reports (17.6) and Activity (17.7) open only by th
 
 | Screen | State | Note |
 |---|---|---|
-| 13.1 Sales orders list | verified | Goods in the shop windows need the backend change below; without it the windows are empty. |
+| 13.1 Sales orders list | verified | Goods in the shop windows need the backend change below (pushed; needed wherever this runs); without it the windows are empty. |
 | 13.2 New sales order | verified |  |
 | 13.3 Order waiting for a yes | verified |  |
-| 13.4 Confirm and reserve stock | verified | Exact shelves and batches need the backend change below; without it the screen says it is an estimate. |
+| 13.4 Confirm and reserve stock | verified | Exact shelves and batches need the backend change below (pushed; needed wherever this runs); without it the screen says it is an estimate. |
 | 13.5 Delivered order | verified |  |
 | 15.1 Scan | verified |  |
 | 15.2 Orders to pick | verified |  |
