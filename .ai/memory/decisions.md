@@ -71,3 +71,4 @@
 - 2026-12-27 | scope:design | Keep the cleanness of the Receive PO-7 window on every screen (title, picture banner, equal cards with a faint shadow, footer buttons together on the right); rules in `design-reference/blueprint.md` | why: the owner approved it and asked for the same consistency everywhere
 - 2026-12-27 | scope:design | Cards take the faint `shadow-card`; inputs and second buttons keep their light border; dividers very light; nothing dark | why: the owner likes the light borders and does not want everything shadowed
 - 2026-12-27 | scope:design | No more UI variation rounds: undrawn screens take the default in design-reference/GOAL.md, and that file is the one long-run prompt | why: the owner will not pick any more screens
+- 2026-12-27 | scope:routing | The platform owner area uses the company dashboard's shell (sidebar, greeting, account menu, phone bottom bar), not a top bar | why: owner asked for one shell with a separate platform dashboard
