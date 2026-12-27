@@ -13,10 +13,10 @@ type TSupplierPromisesProps = {
 };
 
 const barColors: Record<TOrderPromise["kind"], string> = {
-  arrived: "bg-success-soft",
-  promised: "bg-info-soft",
-  silent: "bg-surface-strong",
-  declined: "bg-error-soft",
+  arrived: "bg-success",
+  promised: "bg-info",
+  silent: "bg-hairline",
+  declined: "bg-error",
 };
 
 // One line per order, from the day it was sent to the day it came. A phone gets the dates in words.
@@ -123,7 +123,7 @@ function Chart(props: { promises: TOrderPromise[]; today: number }) {
                 />
                 <ShowIf condition={promise.wantedDay !== null}>
                   <span
-                    className="absolute top-7 size-4 -translate-x-1/2 rounded-full border border-hairline bg-canvas"
+                    className="absolute top-7 size-4 -translate-x-1/2 rounded-full border border-muted-soft bg-canvas"
                     style={{ left: `${at(promise.wantedDay ?? 0)}%` }}
                     role="img"
                     aria-label={`Wanted on ${formatDayMonth(dateOfDay(promise.wantedDay ?? 0))}`}
@@ -165,15 +165,15 @@ function Legend() {
       aria-label="What the colors mean"
     >
       <li className="flex items-center gap-2">
-        <span className="h-3 w-5 rounded-full bg-success-soft" aria-hidden="true" />
+        <span className="h-3 w-5 rounded-full bg-success" aria-hidden="true" />
         Arrived
       </li>
       <li className="flex items-center gap-2">
-        <span className="h-3 w-5 rounded-full bg-info-soft" aria-hidden="true" />
+        <span className="h-3 w-5 rounded-full bg-info" aria-hidden="true" />
         Promised
       </li>
       <li className="flex items-center gap-2">
-        <span className="size-3 rounded-full border border-hairline" aria-hidden="true" />
+        <span className="size-3 rounded-full border border-muted-soft" aria-hidden="true" />
         We wanted it
       </li>
     </ul>

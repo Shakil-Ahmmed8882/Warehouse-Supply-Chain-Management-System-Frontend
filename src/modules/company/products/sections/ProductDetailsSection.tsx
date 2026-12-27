@@ -4,9 +4,9 @@ import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Link } from "@/components/navigation/Link";
+import { PageHeader } from "@/components/PageHeader";
 import { Panel } from "@/components/Panel";
 import { ProductTile } from "@/components/art/ProductTile";
-import { cn } from "@/lib/cn";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -27,7 +27,7 @@ import {
   movementLabels,
 } from "@/modules/company/inventory/inventory-calc";
 import type { TInventoryProduct, TMovement } from "@/modules/company/inventory/inventory.types";
-import { getStockLevel } from "../product-stock";
+import { getDailyOnHand, getStockLevel } from "../product-stock";
 import { useUpdateProduct } from "../services/products.service.hooks";
 import type { TProductDetail, TProductFormValues } from "../products.types";
 import { BatchBlockDialog } from "./BatchBlockDialog";
@@ -36,7 +36,8 @@ import { ProductFormDialog } from "./ProductFormDialog";
 type TProductDetailsSectionProps = {
   product: TProductDetail;
   stock: TInventoryProduct;
-  recentMovements: TMovement[];
+  // Newest first; the table shows the first few, the chart uses them all.
+  movements: TMovement[];
   companySlug: string;
   // The owner and managers can edit the product and block batches.
   canManage: boolean;
@@ -45,7 +46,7 @@ type TProductDetailsSectionProps = {
 const stockLabels = { ok: "In stock", low: "Low stock", out: "Out of stock" } as const;
 
 export function ProductDetailsSection(props: TProductDetailsSectionProps) {
-  const { product, stock, recentMovements, companySlug, canManage } = props;
+  const { product, stock, movements, companySlug, canManage } = props;
   const [isEditing, setIsEditing] = useState(false);
   const [serverErrors, setServerErrors] = useState<Record<string, string>>({});
   const [blockTarget, setBlockTarget] = useState<{
@@ -59,6 +60,7 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
 
   const { onHand, reserved, available, quarantined } = product.stock;
   const level = getStockLevel(product);
+  const recentMovements = movements.slice(0, 5);
   const locations = stock.warehouses.flatMap((entry) =>
     entry.locations.map((location) => ({ ...location, warehouse: entry.warehouse })),
   );
@@ -84,48 +86,55 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-4 rounded-md bg-canvas p-5 shadow-card lg:flex-row lg:items-start lg:justify-between">
-        <div className="flex flex-col gap-2">
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-display-lg">{product.name}</h1>
+      <PageHeader
+        crumbs={[{ label: "Products", href: `${base}/products` }]}
+        title={product.name}
+        badge={
+          <>
             {!product.isActive ? (
               <Badge variant="outline">Inactive</Badge>
             ) : (
               <Badge variant={level === "ok" ? "neutral" : "error"}>{stockLabels[level]}</Badge>
             )}
             {product.tracksBatch && <Badge variant="outline">Tracks expiry</Badge>}
-          </div>
-          <p className="text-body-sm text-muted">
-            {product.sku} · carton of {formatCount(product.cartonSize)} · selling price{" "}
-            {formatMoney(product.sellingPrice)}
-            {product.buyingPrice ? `, buying price ${formatMoney(product.buyingPrice)}` : ""}
-          </p>
-          {product.description && <p className="text-body-sm text-muted">{product.description}</p>}
-        </div>
-        <div className="flex flex-wrap gap-3">
-          {canManage && (
-            <Button variant="secondary" onClick={() => setIsEditing(true)}>
-              Edit
+          </>
+        }
+        description={
+          <>
+            <p>
+              {product.sku} · carton of {formatCount(product.cartonSize)} · selling price{" "}
+              {formatMoney(product.sellingPrice)}
+              {product.buyingPrice ? `, buying price ${formatMoney(product.buyingPrice)}` : ""}
+            </p>
+            {product.description && <p>{product.description}</p>}
+          </>
+        }
+        actions={
+          <div className="flex flex-wrap gap-3">
+            {canManage && (
+              <Button variant="secondary" onClick={() => setIsEditing(true)}>
+                Edit
+              </Button>
+            )}
+            <Button variant="secondary" asChild>
+              <Link href={`${base}/stock-adjustments`}>Count shelf</Link>
             </Button>
-          )}
-          <Button variant="secondary" asChild>
-            <Link href={`${base}/stock-adjustments`}>Count shelf</Link>
-          </Button>
-          <Button variant="secondary" asChild>
-            <Link href={`${base}/transfers`}>Transfer</Link>
-          </Button>
-          <Button asChild>
-            <Link href={`${base}/purchase-orders`}>Create draft PO</Link>
-          </Button>
-        </div>
-      </div>
+            <Button variant="secondary" asChild>
+              <Link href={`${base}/transfers`}>Transfer</Link>
+            </Button>
+            <Button asChild>
+              <Link href={`${base}/purchase-orders`}>Create draft PO</Link>
+            </Button>
+          </div>
+        }
+      />
 
       <Panel className="overflow-hidden">
         <div className="bg-primary text-on-primary">
           <div className="flex items-end justify-between gap-4 px-5 pt-5">
             <div className="pb-3">
               <p className="font-semibold">Available to sell</p>
-              <p className="text-display-xl">
+              <p className="flex flex-wrap items-baseline gap-x-2 text-display-xl">
                 {formatCount(available)}{" "}
                 <span className="text-title-sm">of {formatCount(onHand)} pieces on hand</span>
               </p>
@@ -159,10 +168,10 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
       <Panel className="space-y-4 p-5">
         <h2 className="text-title-md">Stock over time</h2>
         <p className="text-body-sm text-muted">
-          Net change from recent recorded movements. Full historic balances are not available.
+          Pieces on hand at the end of each day with a recorded movement.
         </p>
-        {recentMovements.length ? (
-          <MovementChart movements={recentMovements} />
+        {movements.length ? (
+          <StockChart days={getDailyOnHand(movements, onHand)} />
         ) : (
           <p className="text-body-sm text-muted">No recent movements to draw.</p>
         )}
@@ -176,25 +185,31 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
               <TableRow>
                 <TableHead>Warehouse</TableHead>
                 <TableHead className="text-right">On hand</TableHead>
-                <TableHead className="text-right">Reserved</TableHead>
+                <TableHead className="text-right max-sm:hidden">Reserved</TableHead>
                 <TableHead className="text-right">Available</TableHead>
-                <TableHead className="text-right">Quarantine</TableHead>
+                <TableHead className="text-right max-sm:hidden">Quarantine</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {stock.warehouses.map((entry) => (
                 <TableRow key={entry.warehouse.id}>
-                  <TableCell>{entry.warehouse.name}</TableCell>
+                  <TableCell>
+                    {entry.warehouse.name}
+                    <span className="block text-muted sm:hidden">
+                      {formatCount(entry.reserved)} reserved, {formatCount(entry.quarantined)}{" "}
+                      quarantine
+                    </span>
+                  </TableCell>
                   <TableCell className="text-right tabular-nums">
                     {formatCount(entry.onHand)}
                   </TableCell>
-                  <TableCell className="text-right tabular-nums">
+                  <TableCell className="text-right tabular-nums max-sm:hidden">
                     {formatCount(entry.reserved)}
                   </TableCell>
                   <TableCell className="text-right tabular-nums">
                     {formatCount(entry.available)}
                   </TableCell>
-                  <TableCell className="text-right tabular-nums">
+                  <TableCell className="text-right tabular-nums max-sm:hidden">
                     {formatCount(entry.quarantined)}
                   </TableCell>
                 </TableRow>
@@ -213,13 +228,13 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Batch</TableHead>
-                  <TableHead>Warehouse · shelf</TableHead>
-                  <TableHead>Expires</TableHead>
-                  <TableHead className="text-right">Pieces</TableHead>
-                  <TableHead>Pick order</TableHead>
+                  <TableHead className="max-sm:hidden">Batch</TableHead>
+                  <TableHead className="max-sm:px-2">Warehouse · shelf</TableHead>
+                  <TableHead className="max-sm:hidden">Expires</TableHead>
+                  <TableHead className="text-right max-sm:px-2">Pieces</TableHead>
+                  <TableHead className="max-sm:hidden">Pick order</TableHead>
                   {canManage && (
-                    <TableHead>
+                    <TableHead className="max-sm:px-2">
                       <span className="sr-only">Actions</span>
                     </TableHead>
                   )}
@@ -228,28 +243,36 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
               <TableBody>
                 {batches.map(({ row, position }) => {
                   const isBlocked = row.batch?.status === "BLOCKED";
+                  const batchNumber = row.batch?.batchNumber ?? "No batch";
+                  const expiry = row.batch?.expiryDate
+                    ? formatDate(row.batch.expiryDate)
+                    : "No expiry";
+                  const pickBadge = (
+                    <PickBadge
+                      position={position}
+                      blocked={isBlocked}
+                      shelfType={row.shelf.type}
+                      expiry={row.batch?.expiryDate ?? null}
+                      today={today}
+                    />
+                  );
                   return (
                     <TableRow key={row.stockBalanceId}>
-                      <TableCell>{row.batch?.batchNumber ?? "No batch"}</TableCell>
-                      <TableCell>
+                      <TableCell className="max-sm:hidden">{batchNumber}</TableCell>
+                      <TableCell className="max-sm:px-2">
                         {row.warehouse.name} · {row.shelf.code}
+                        <span className="block text-muted sm:hidden">
+                          {batchNumber} · {expiry}
+                        </span>
                       </TableCell>
-                      <TableCell>
-                        {row.batch?.expiryDate ? formatDate(row.batch.expiryDate) : "—"}
-                      </TableCell>
-                      <TableCell className="text-right tabular-nums">
+                      <TableCell className="max-sm:hidden">{expiry}</TableCell>
+                      <TableCell className="text-right tabular-nums max-sm:px-2">
                         {formatCount(row.onHand)}
+                        <span className="mt-1 block sm:hidden">{pickBadge}</span>
                       </TableCell>
-                      <TableCell>
-                        <PickBadge
-                          position={position}
-                          blocked={isBlocked}
-                          expiry={row.batch?.expiryDate ?? null}
-                          today={today}
-                        />
-                      </TableCell>
+                      <TableCell className="max-sm:hidden">{pickBadge}</TableCell>
                       {canManage && (
-                        <TableCell className="text-right">
+                        <TableCell className="text-right max-sm:px-2">
                           {row.batch && (
                             <Button
                               variant="secondary"
@@ -294,26 +317,37 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>When</TableHead>
+                  <TableHead className="max-sm:hidden">When</TableHead>
                   <TableHead>Type</TableHead>
-                  <TableHead>Reference</TableHead>
+                  <TableHead className="max-sm:hidden">Reference</TableHead>
                   <TableHead className="text-right">Change</TableHead>
-                  <TableHead>By</TableHead>
+                  <TableHead className="max-sm:hidden">By</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {recentMovements.map((movement) => (
-                  <TableRow key={movement.id}>
-                    <TableCell>{formatDate(movement.createdAt.slice(0, 10))}</TableCell>
-                    <TableCell>{movementLabels[movement.movementType]}</TableCell>
-                    <TableCell>{movement.referenceNumber ?? "—"}</TableCell>
-                    <TableCell className="text-right tabular-nums">
-                      {movement.quantityDelta > 0 ? "+" : "−"}
-                      {formatCount(Math.abs(movement.quantityDelta))}
-                    </TableCell>
-                    <TableCell>{movement.createdBy?.name ?? "—"}</TableCell>
-                  </TableRow>
-                ))}
+                {recentMovements.map((movement) => {
+                  const when = formatDate(movement.createdAt.slice(0, 10));
+                  const by = movement.createdBy?.name;
+                  return (
+                    <TableRow key={movement.id}>
+                      <TableCell className="max-sm:hidden">{when}</TableCell>
+                      <TableCell>
+                        {movementLabels[movement.movementType]}
+                        <span className="block text-muted sm:hidden">
+                          {[when, movement.referenceNumber, by].filter(Boolean).join(" · ")}
+                        </span>
+                      </TableCell>
+                      <TableCell className="max-sm:hidden">
+                        {movement.referenceNumber ?? "None"}
+                      </TableCell>
+                      <TableCell className="text-right tabular-nums">
+                        {movement.quantityDelta > 0 ? "+" : "−"}
+                        {formatCount(Math.abs(movement.quantityDelta))}
+                      </TableCell>
+                      <TableCell className="max-sm:hidden">{by ?? "Not recorded"}</TableCell>
+                    </TableRow>
+                  );
+                })}
               </TableBody>
             </Table>
           )}
@@ -339,52 +373,38 @@ export function ProductDetailsSection(props: TProductDetailsSectionProps) {
 type TPickBadgeProps = {
   position: number;
   blocked: boolean;
+  shelfType: string;
   expiry: string | null;
   today: string;
 };
 
 function PickBadge(props: TPickBadgeProps) {
-  const { position, blocked, expiry, today } = props;
+  const { position, blocked, shelfType, expiry, today } = props;
   if (blocked) return <Badge variant="error">Blocked</Badge>;
   if (expiry && daysUntil(expiry, today) < 0) return <Badge variant="error">Expired</Badge>;
+  if (shelfType === "QUARANTINE") return <Badge variant="error">Quarantine</Badge>;
+  if (shelfType === "RECEIVING") return <Badge variant="neutral">Not on a shelf</Badge>;
   if (position === 1) return <Badge variant="primary">Ships first</Badge>;
   return <Badge variant="neutral">{`#${position}`}</Badge>;
 }
 
-function MovementChart({ movements }: { movements: TMovement[] }) {
-  const days = new Map<string, number>();
-  for (const movement of movements) {
-    const day = movement.createdAt.slice(0, 10);
-    days.set(day, (days.get(day) ?? 0) + movement.quantityDelta);
-  }
-  const entries = [...days.entries()].sort(([a], [b]) => a.localeCompare(b));
-  const max = Math.max(1, ...entries.map(([, value]) => Math.abs(value)));
+function StockChart({ days }: { days: [string, number][] }) {
+  const max = Math.max(1, ...days.map(([, pieces]) => pieces));
   return (
     <div className="flex flex-col gap-3">
-      {entries.map(([day, value]) => (
+      {days.map(([day, pieces]) => (
         <div
           key={day}
           className="grid grid-cols-[6rem_minmax(0,1fr)_4rem] items-center gap-2 text-body-sm sm:gap-4"
         >
           <span>{formatDate(day)}</span>
           <div className="flex h-7 items-center rounded-sm bg-surface-soft">
-            <div className="flex w-1/2 justify-end border-r border-hairline">
-              <span
-                className="h-5 rounded-l-sm bg-error-soft"
-                style={{ width: value < 0 ? `${(Math.abs(value) / max) * 100}%` : 0 }}
-              />
-            </div>
-            <div className="w-1/2">
-              <div
-                className={cn("h-5 rounded-r-sm", value > 0 && "bg-success")}
-                style={{ width: value > 0 ? `${(value / max) * 100}%` : 0 }}
-              />
-            </div>
+            <span
+              className="h-5 rounded-sm bg-success"
+              style={{ width: `${(Math.max(0, pieces) / max) * 100}%` }}
+            />
           </div>
-          <strong className="text-right tabular-nums">
-            {value > 0 ? "+" : ""}
-            {value}
-          </strong>
+          <strong className="text-right tabular-nums">{formatCount(pieces)}</strong>
         </div>
       ))}
     </div>

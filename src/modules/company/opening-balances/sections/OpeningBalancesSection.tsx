@@ -1,20 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { Plus } from "lucide-react";
+import { useState, type ReactNode } from "react";
 import { PageHeader } from "@/components/PageHeader";
 import { Panel } from "@/components/Panel";
 import { BaseButton } from "@/components/reusable-components/buttons/BaseButton";
 import { formatBdt } from "@/lib/formatNumber";
+import { WarehouseArt } from "@/modules/company/dashboard/art/WarehouseArt";
 import { countDrafts, getDueTotal, getGoodsValue } from "../opening-balances-form";
 import type { TOpeningData, TOpeningDue, TOpeningGoods } from "../opening-balances.types";
 import { ConfirmOpeningDialog } from "./ConfirmOpeningDialog";
 import { DueFormDialog } from "./DueFormDialog";
-import { DueTable } from "./DueTable";
+import { DueList } from "./DueList";
 import { GoodsFormDialog } from "./GoodsFormDialog";
-import { GoodsTable } from "./GoodsTable";
+import { GoodsList } from "./GoodsList";
 
 type TList = "goods" | "shops" | "suppliers";
-export function OpeningBalancesSection({ data }: { data: TOpeningData }) {
+
+type TOpeningBalancesSectionProps = { companyName: string; data: TOpeningData };
+
+export function OpeningBalancesSection(props: TOpeningBalancesSectionProps) {
+  const { companyName, data } = props;
   const [goods, setGoods] = useState<TOpeningGoods[]>([]);
   const [shopDues, setShopDues] = useState<TOpeningDue[]>([]);
   const [supplierDues, setSupplierDues] = useState<TOpeningDue[]>([]);
@@ -53,15 +59,20 @@ export function OpeningBalancesSection({ data }: { data: TOpeningData }) {
         }
       />
       <Panel className="overflow-hidden bg-primary text-on-primary">
-        <dl className="grid gap-4 p-5 sm:grid-cols-3">
-          {lists.map((list) => (
-            <div key={list.key}>
-              <dt className="text-title-sm">{list.title}</dt>
-              <dd className="text-display-lg">{formatBdt(list.total)}</dd>
-              <p className="text-body-sm">{list.count} entries</p>
-            </div>
-          ))}
-        </dl>
+        <div className="flex items-end justify-between gap-4 px-5 pt-5">
+          <dl className="grid flex-1 gap-4 pb-4 sm:grid-cols-3">
+            {lists.map((list) => (
+              <div key={list.key}>
+                <dt className="text-title-sm">{list.title}</dt>
+                <dd className="text-display-lg">{formatBdt(list.total)}</dd>
+                <dd className="text-body-sm">
+                  {list.count} {list.count === 1 ? "entry" : "entries"}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <WarehouseArt name={companyName} goods={[]} className="w-24 sm:w-36" />
+        </div>
         <div className="road h-4" />
       </Panel>
       <Panel className="p-4">
@@ -69,55 +80,41 @@ export function OpeningBalancesSection({ data }: { data: TOpeningData }) {
           Demo only: entries stay in this page and do not change warehouse stock or balances.
         </p>
       </Panel>
-      <Panel className="overflow-hidden">
-        <div className="flex justify-between gap-3 p-4">
-          <h2 className="text-title-md">Goods</h2>
-          <BaseButton variant="secondary" size="sm" onClick={() => setAdding("goods")}>
-            Add goods
-          </BaseButton>
-        </div>
-        <GoodsTable
-          goods={goods}
-          today={data.today}
-          onRemove={(id) => setGoods((current) => current.filter((item) => item.id !== id))}
-        />
-      </Panel>
-      <Panel className="overflow-hidden">
-        <div className="flex justify-between gap-3 p-4">
-          <h2 className="text-title-md">Shops owe us</h2>
-          <BaseButton
-            variant="secondary"
-            size="sm"
-            disabled={!shops.length}
-            onClick={() => setAdding("shops")}
-          >
-            Add shop
-          </BaseButton>
-        </div>
-        <DueTable
-          dues={shopDues}
-          partyLabel="shop"
-          onRemove={(id) => setShopDues((current) => current.filter((item) => item.id !== id))}
-        />
-      </Panel>
-      <Panel className="overflow-hidden">
-        <div className="flex justify-between gap-3 p-4">
-          <h2 className="text-title-md">We owe suppliers</h2>
-          <BaseButton
-            variant="secondary"
-            size="sm"
-            disabled={!suppliers.length}
-            onClick={() => setAdding("suppliers")}
-          >
-            Add supplier
-          </BaseButton>
-        </div>
-        <DueTable
-          dues={supplierDues}
-          partyLabel="supplier"
-          onRemove={(id) => setSupplierDues((current) => current.filter((item) => item.id !== id))}
-        />
-      </Panel>
+      <div className="grid gap-4 lg:grid-cols-3">
+        <ListCard title="Goods" addLabel="Add goods" onAdd={() => setAdding("goods")}>
+          <GoodsList
+            goods={goods}
+            today={data.today}
+            onRemove={(id) => setGoods((current) => current.filter((item) => item.id !== id))}
+          />
+        </ListCard>
+        <ListCard
+          title="Shops owe us"
+          addLabel="Add shop"
+          isAddDisabled={!shops.length}
+          onAdd={() => setAdding("shops")}
+        >
+          <DueList
+            dues={shopDues}
+            partyLabel="shop"
+            onRemove={(id) => setShopDues((current) => current.filter((item) => item.id !== id))}
+          />
+        </ListCard>
+        <ListCard
+          title="We owe suppliers"
+          addLabel="Add supplier"
+          isAddDisabled={!suppliers.length}
+          onAdd={() => setAdding("suppliers")}
+        >
+          <DueList
+            dues={supplierDues}
+            partyLabel="supplier"
+            onRemove={(id) =>
+              setSupplierDues((current) => current.filter((item) => item.id !== id))
+            }
+          />
+        </ListCard>
+      </div>
       <GoodsFormDialog
         open={adding === "goods"}
         data={data}
@@ -146,5 +143,30 @@ export function OpeningBalancesSection({ data }: { data: TOpeningData }) {
         onClose={() => setConfirming(false)}
       />
     </div>
+  );
+}
+
+type TListCardProps = {
+  title: string;
+  addLabel: string;
+  isAddDisabled?: boolean;
+  onAdd: () => void;
+  children: ReactNode;
+};
+
+// One list in one card: the name on top, the rows, and the add button at the foot.
+function ListCard(props: TListCardProps) {
+  const { title, addLabel, isAddDisabled = false, onAdd, children } = props;
+  return (
+    <Panel className="flex flex-col">
+      <h2 className="p-4 pb-2 text-title-md">{title}</h2>
+      <div className="flex-1 px-4">{children}</div>
+      <div className="border-t border-hairline-soft p-3">
+        <BaseButton variant="secondary" size="sm" disabled={isAddDisabled} onClick={onAdd}>
+          <Plus aria-hidden="true" />
+          {addLabel}
+        </BaseButton>
+      </div>
+    </Panel>
   );
 }

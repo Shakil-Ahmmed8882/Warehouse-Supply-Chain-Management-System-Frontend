@@ -2,6 +2,8 @@
 
 import { PageBody, Panel } from "@/components/Panel";
 import { PageHeader } from "@/components/PageHeader";
+import { formatDate } from "@/lib/formatDate";
+import { useSubscription } from "@/modules/company/settings/subscription/services/subscription.service.hooks";
 import { WarehouseArt } from "@/modules/company/dashboard/art/WarehouseArt";
 import { useWorkspaceSession } from "@/modules/company/workspace-shell/WorkspaceSessionProvider";
 import { SetupChecklist } from "./sections/SetupChecklist";
@@ -9,7 +11,9 @@ import { useSetupProgress } from "./services/setup-progress.service.hooks";
 
 // Screen 3.3, at /dashboard while the owner's setup is not finished.
 export function SetupChecklistHomeLayout() {
-  const { activeCompany, userName } = useWorkspaceSession();
+  const { activeCompany, userName, role } = useWorkspaceSession();
+  const subscription = useSubscription(role === "owner").data;
+  const trialEnd = subscription?.status === "TRIAL" ? subscription.trialEndsAt : null;
   const progress = useSetupProgress();
   const base = `/workspace/${activeCompany.slug}`;
 
@@ -17,7 +21,9 @@ export function SetupChecklistHomeLayout() {
     <PageBody>
       <PageHeader
         title={`Welcome to StockFlow, ${userName.split(" ")[0]}`}
-        description={`${activeCompany.name} is ready.`}
+        description={`${activeCompany.name} is ready.${
+          trialEnd ? ` Your free trial runs until ${formatDate(trialEnd)}.` : ""
+        }`}
       />
       <div className="grid gap-5 lg:grid-cols-3">
         <div className="lg:col-span-2">

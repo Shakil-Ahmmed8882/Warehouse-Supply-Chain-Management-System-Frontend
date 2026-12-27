@@ -129,7 +129,10 @@ function SupplierContent(props: TSupplierDetailsHomeLayoutProps) {
             <div className="pb-3">
               <p className="font-semibold">We owe</p>
               <p className="text-display-xl">{formatMoney(data.due)}</p>
-              <p className="text-body-sm">{data.openPurchaseOrders} open purchase orders</p>
+              <p className="text-body-sm">
+                {data.openPurchaseOrders} open purchase{" "}
+                {data.openPurchaseOrders === 1 ? "order" : "orders"}
+              </p>
             </div>
             <WarehouseArt
               name={data.name}

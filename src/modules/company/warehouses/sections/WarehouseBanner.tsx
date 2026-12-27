@@ -1,4 +1,4 @@
-import { Grid3x3 } from "lucide-react";
+import { Grid3x3, Map as MapIcon } from "lucide-react";
 import { Link } from "@/components/navigation/Link";
 import { WarehouseArt } from "@/modules/company/dashboard/art/WarehouseArt";
 import { Button } from "@/components/ui/button";
@@ -33,12 +33,20 @@ export function WarehouseBanner(props: TWarehouseBannerProps) {
               {managers ? `. Managed by ${managers}.` : ". No manager yet."}
             </p>
           </div>
-          <Button asChild variant="secondary" className="w-full sm:w-auto">
-            <Link href={`${base}/warehouses/${warehouse.id}/map?mode=edit`}>
-              <Grid3x3 aria-hidden="true" />
-              Add shelves
-            </Link>
-          </Button>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <Button asChild variant="secondary">
+              <Link href={`${base}/warehouses/${warehouse.id}/map`}>
+                <MapIcon aria-hidden="true" />
+                Open the map
+              </Link>
+            </Button>
+            <Button asChild variant="secondary">
+              <Link href={`${base}/warehouses/${warehouse.id}/map?mode=edit`}>
+                <Grid3x3 aria-hidden="true" />
+                Add shelves
+              </Link>
+            </Button>
+          </div>
         </div>
 
         <dl className="flex flex-wrap gap-x-9 gap-y-4">

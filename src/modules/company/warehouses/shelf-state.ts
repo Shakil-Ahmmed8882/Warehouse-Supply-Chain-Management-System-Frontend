@@ -16,6 +16,20 @@ export const shelfStateStyles: Record<TShelfState, string> = {
   BLOCKED: "border-transparent bg-error-soft text-error-strong",
 };
 
+// "How full": four steps of pink by the share of the fullest shelf. Capacity is not in the API, so
+// only the pieces count.
+export const heatStyles = [
+  "border-hairline bg-primary-soft text-primary-text",
+  "border-transparent bg-primary-disabled text-ink",
+  "border-transparent bg-primary text-on-primary",
+  "border-transparent bg-primary-text text-on-primary",
+];
+
+export function getHeatStyle(pieces: number, most: number) {
+  if (pieces <= 0) return "border-dashed border-hairline bg-canvas text-muted";
+  return heatStyles[Math.ceil((pieces / most) * heatStyles.length) - 1];
+}
+
 // The short words and the solid cells of the warehouse page (drawing 6.3).
 export const shelfStateShortLabels: Record<TShelfState, string> = {
   EMPTY: "Empty",

@@ -27,7 +27,7 @@ export function SizeCards(props: TSizeCardsProps) {
           >
             <span
               className={cn(
-                "flex h-28 items-end justify-center gap-2 rounded-sm pb-4",
+                "flex h-28 items-end justify-center gap-1 rounded-sm pb-4 sm:gap-2",
                 isChosen ? "bg-picture-pink" : "bg-surface-soft",
               )}
               aria-hidden="true"
@@ -38,8 +38,8 @@ export function SizeCards(props: TSizeCardsProps) {
                     <span
                       key={shelf}
                       className={cn(
-                        "h-3.5 w-5 rounded-xs sm:w-7",
-                        isChosen ? "bg-primary" : "bg-surface-strong",
+                        "h-3.5 w-4 rounded-xs sm:w-7",
+                        isChosen ? "bg-primary" : "bg-hairline",
                       )}
                     />
                   ))}

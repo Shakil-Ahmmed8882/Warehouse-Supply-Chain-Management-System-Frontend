@@ -1,8 +1,10 @@
 "use client";
 
+import { FilterChips } from "@/components/data-table/FilterChips";
 import { Panel } from "@/components/Panel";
+import { ShowIf } from "@/components/reusable-components/guard/ShowIf";
 import { Search } from "lucide-react";
-import { useDeferredValue, useState } from "react";
+import { useDeferredValue, useState, type CSSProperties } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/cn";
@@ -10,7 +12,7 @@ import { formatCount } from "@/lib/formatNumber";
 import { useInventoryProduct } from "@/modules/company/inventory/services/inventory.service.hooks";
 import { useProducts } from "@/modules/company/products/services/products.service.hooks";
 import { getShelves } from "../warehouse-structure";
-import { shelfStateLabels, shelfStateStyles } from "../shelf-state";
+import { getHeatStyle, heatStyles, shelfStateLabels, shelfStateStyles } from "../shelf-state";
 import { shelfStates, type TShelf, type TWarehouseMap } from "../warehouses.types";
 import { ShelfPanel } from "./ShelfPanel";
 
@@ -19,9 +21,22 @@ type TWarehouseMapSectionProps = {
   base: string;
 };
 
+const viewChips = [
+  { value: "map", label: "Map" },
+  { value: "list", label: "List" },
+];
+const shadeChips = [
+  { value: "state", label: "State" },
+  { value: "full", label: "How full" },
+];
+const fullestShown = 5;
+
 export function WarehouseMapSection(props: TWarehouseMapSectionProps) {
   const { map, base } = props;
-  const [listView, setListView] = useState(false);
+  const [view, setView] = useState("map");
+  const [shade, setShade] = useState("full");
+  const listView = view === "list";
+  const isHeat = shade === "full";
   const [shelfId, setShelfId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [productId, setProductId] = useState<string | null>(null);
@@ -36,10 +51,17 @@ export function WarehouseMapSection(props: TWarehouseMapSectionProps) {
       .flatMap((item) => item.locations.map((location) => location.shelf.id)),
   );
   const marking = productId !== null && stockQuery.isSuccess;
-  const allShelves = [...getShelves(map.zones), ...map.specialLocations];
+  const rackShelves = getShelves(map.zones);
+  const allShelves = [...rackShelves, ...map.specialLocations];
   const holders = allShelves.filter((shelf) => productShelves.has(shelf.id));
+  const fullest = rackShelves
+    .filter((shelf) => shelf.pieces > 0)
+    .toSorted((a, b) => b.pieces - a.pieces)
+    .slice(0, fullestShown);
+  const most = fullest[0]?.pieces ?? 0;
 
-  const renderShelf = (shelf: TShelf) => {
+  // RCV and Q-01 are not racks, so they keep their state in both views.
+  const renderShelf = (shelf: TShelf, isShaded: boolean) => {
     const dimmed = marking && !productShelves.has(shelf.id);
     return (
       <li key={shelf.id}>
@@ -50,14 +72,16 @@ export function WarehouseMapSection(props: TWarehouseMapSectionProps) {
           onClick={() => setShelfId(shelf.id)}
           className={cn(
             "flex min-h-14 w-full flex-col items-start rounded-sm border p-2 text-left text-body-sm",
-            shelfStateStyles[shelf.state],
+            isShaded ? getHeatStyle(shelf.pieces, most) : shelfStateStyles[shelf.state],
             dimmed && "opacity-30",
-            marking && productShelves.has(shelf.id) && "ring-1 ring-primary",
+            marking && productShelves.has(shelf.id) && "ring-1 ring-primary ring-offset-2",
             shelf.id === shelfId && "outline-1 outline-offset-2 outline-primary",
           )}
         >
           <span className="text-title-sm">{shelf.code}</span>
-          <span className="text-caption">{shelfStateLabels[shelf.state]}</span>
+          <ShowIf condition={!isShaded}>
+            <span className="text-caption">{shelfStateLabels[shelf.state]}</span>
+          </ShowIf>
           <span className="text-title-sm">{formatCount(shelf.pieces)} pieces</span>
         </button>
       </li>
@@ -104,38 +128,42 @@ export function WarehouseMapSection(props: TWarehouseMapSectionProps) {
                   .join(", ")}.`}
           </p>
         )}
-        <div className="flex gap-2">
-          <Button
-            size="sm"
-            variant={!listView ? "primary" : "secondary"}
-            aria-pressed={!listView}
-            onClick={() => setListView(false)}
-          >
-            Map
-          </Button>
-          <Button
-            size="sm"
-            variant={listView ? "primary" : "secondary"}
-            aria-pressed={listView}
-            onClick={() => setListView(true)}
-          >
-            List
-          </Button>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <FilterChips chips={viewChips} value={view} onChange={setView} label="Map or list" />
+          <FilterChips chips={shadeChips} value={shade} onChange={setShade} label="Shelf colours" />
         </div>
         <p className="text-body-sm text-muted">
-          Shelf state and pieces held. Capacity is not available.
+          {isHeat
+            ? "The darker the shelf, the more pieces on it."
+            : "Each shelf shows its state and the pieces on it."}
         </p>
-        <ul className="flex flex-wrap gap-3 text-body-sm" aria-label="Map legend">
-          {shelfStates.map((state) => (
-            <li key={state} className="flex items-center gap-2">
-              <span
-                className={cn("inline-block size-4 rounded-sm border", shelfStateStyles[state])}
-                aria-hidden="true"
-              />
-              {shelfStateLabels[state]}
-            </li>
-          ))}
-        </ul>
+        {isHeat ? (
+          <p className="flex flex-wrap items-center gap-2 text-body-sm" aria-label="Map legend">
+            <span
+              className={cn("inline-block size-4 rounded-sm border", getHeatStyle(0, most))}
+              aria-hidden="true"
+            />
+            Empty
+            <span className="ml-3 flex gap-1" aria-hidden="true">
+              {heatStyles.map((style) => (
+                <span key={style} className={cn("inline-block size-4 rounded-sm border", style)} />
+              ))}
+            </span>
+            Up to {formatCount(most)} pieces
+          </p>
+        ) : (
+          <ul className="flex flex-wrap gap-3 text-body-sm" aria-label="Map legend">
+            {shelfStates.map((state) => (
+              <li key={state} className="flex items-center gap-2">
+                <span
+                  className={cn("inline-block size-4 rounded-sm border", shelfStateStyles[state])}
+                  aria-hidden="true"
+                />
+                {shelfStateLabels[state]}
+              </li>
+            ))}
+          </ul>
+        )}
       </Panel>
 
       <div className="grid gap-6 xl:grid-cols-[2fr_1fr]">
@@ -155,14 +183,16 @@ export function WarehouseMapSection(props: TWarehouseMapSectionProps) {
                 {zone.name}
               </h2>
               <div className="overflow-x-auto">
+                {/* A phone stacks the racks; from `sm` they stand where they are on the floor. */}
                 <div
-                  className={listView ? "grid gap-4 sm:grid-cols-2" : "grid w-max gap-4"}
+                  className={cn(
+                    "grid gap-4",
+                    listView ? "sm:grid-cols-2" : "sm:w-max sm:grid-cols-(--columns)",
+                  )}
                   style={
-                    listView
-                      ? undefined
-                      : {
-                          gridTemplateColumns: `repeat(${Math.max(1, ...zone.racks.map((rack) => rack.gridX + 1))}, 11rem)`,
-                        }
+                    {
+                      "--columns": `repeat(${Math.max(1, ...zone.racks.map((rack) => rack.gridX + 1))}, 11rem)`,
+                    } as CSSProperties
                   }
                 >
                   {[...zone.racks]
@@ -172,19 +202,21 @@ export function WarehouseMapSection(props: TWarehouseMapSectionProps) {
                         key={rack.id}
                         className={cn(
                           "flex flex-col gap-2 rounded-md p-2 shadow-card",
-                          !listView && "w-44",
+                          !listView && "sm:col-start-(--column) sm:row-start-(--row) sm:w-44",
                         )}
                         style={
-                          listView
-                            ? undefined
-                            : { gridColumn: rack.gridX + 1, gridRow: rack.gridY + 1 }
+                          {
+                            "--column": rack.gridX + 1,
+                            // Rows count from the zone's own first rack, not from the whole floor.
+                            "--row": rack.gridY - Math.min(...zone.racks.map((r) => r.gridY)) + 1,
+                          } as CSSProperties
                         }
                       >
                         <h3 className="text-title-sm">Rack {rack.code}</h3>
                         <ul className="grid gap-2">
                           {rack.shelves
                             .toSorted((a, b) => b.code.localeCompare(a.code))
-                            .map(renderShelf)}
+                            .map((shelf) => renderShelf(shelf, isHeat))}
                         </ul>
                       </div>
                     ))}
@@ -201,18 +233,49 @@ export function WarehouseMapSection(props: TWarehouseMapSectionProps) {
                 Receiving and quarantine
               </h2>
               <ul className="grid max-w-md grid-cols-2 gap-2">
-                {map.specialLocations.map(renderShelf)}
+                {map.specialLocations.map((shelf) => renderShelf(shelf, false))}
               </ul>
             </section>
           )}
         </div>
-        {shelfId ? (
-          <ShelfPanel key={shelfId} shelfId={shelfId} base={base} />
-        ) : (
-          <p className="h-fit rounded-md border border-hairline bg-canvas p-6 text-body-sm text-muted">
-            Choose a shelf to see its products, batches and quantities.
-          </p>
-        )}
+        <div className="flex min-w-0 flex-col gap-6">
+          <ShowIf condition={isHeat && fullest.length > 0}>
+            <Panel className="flex flex-col gap-3 p-5">
+              <h2 className="text-title-md">Fullest shelves</h2>
+              <ul className="flex flex-col gap-1">
+                {fullest.map((shelf) => (
+                  <li key={shelf.id}>
+                    <button
+                      type="button"
+                      aria-pressed={shelf.id === shelfId}
+                      onClick={() => setShelfId(shelf.id)}
+                      className="flex w-full cursor-pointer flex-col gap-1.5 rounded-sm p-2 text-left text-body-sm hover:bg-surface-soft aria-pressed:bg-primary-soft"
+                    >
+                      <span className="flex justify-between gap-3">
+                        <span className="text-title-sm">{shelf.code}</span>
+                        <span className="text-muted tabular-nums">
+                          {formatCount(shelf.pieces)} pieces
+                        </span>
+                      </span>
+                      <span
+                        className="h-2 rounded-full bg-primary"
+                        style={{ width: `${(shelf.pieces / most) * 100}%` }}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </Panel>
+          </ShowIf>
+          {shelfId ? (
+            <ShelfPanel key={shelfId} shelfId={shelfId} base={base} />
+          ) : (
+            <p className="h-fit rounded-md border border-hairline bg-canvas p-6 text-body-sm text-muted">
+              Choose a shelf to see its products, batches and quantities.
+            </p>
+          )}
+        </div>
       </div>
     </div>
   );

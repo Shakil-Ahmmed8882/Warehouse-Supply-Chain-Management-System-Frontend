@@ -10,5 +10,7 @@ export function OpeningBalancesHomeLayout() {
   if (role === "staff") {
     return <AccessDenied backHref={`/workspace/${activeCompany.slug}/dashboard`} />;
   }
-  return <OpeningBalancesSection data={getDemoOpeningData(role)} />;
+  return (
+    <OpeningBalancesSection companyName={activeCompany.name} data={getDemoOpeningData(role)} />
+  );
 }

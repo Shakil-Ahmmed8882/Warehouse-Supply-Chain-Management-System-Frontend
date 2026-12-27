@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { Map as MapIcon, Plus } from "lucide-react";
 import { Avatar } from "@/components/Avatar";
 import { Link } from "@/components/navigation/Link";
 import { Panel } from "@/components/Panel";
@@ -109,9 +109,17 @@ function WarehouseCard(props: { warehouse: TWarehouse; base: string }) {
         </div>
       </div>
 
-      <Button asChild className="w-full sm:w-fit">
-        <Link href={`${base}/warehouses/${warehouse.id}`}>Open</Link>
-      </Button>
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <Button asChild>
+          <Link href={`${base}/warehouses/${warehouse.id}`}>Open</Link>
+        </Button>
+        <Button asChild variant="secondary">
+          <Link href={`${base}/warehouses/${warehouse.id}/map`}>
+            <MapIcon aria-hidden="true" />
+            See the map
+          </Link>
+        </Button>
+      </div>
     </Panel>
   );
 }

@@ -1,5 +1,4 @@
 import { Phone } from "lucide-react";
-import { PackArt } from "@/components/art/PackArt";
 import { WarehouseArt } from "@/modules/company/dashboard/art/WarehouseArt";
 import { Link } from "@/components/navigation/Link";
 import { Panel } from "@/components/Panel";
@@ -13,16 +12,15 @@ import { callHref, portalPills } from "../supplier-labels";
 import type { TSupplier } from "../suppliers.types";
 
 const PACKS_SHOWN = 4;
-const grid = "grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
+// Three across at most: four leave no room for the portal label beside the drawing.
+const grid = "grid gap-4 sm:grid-cols-2 xl:grid-cols-3";
 
 export function SupplierCards(props: { suppliers: TSupplier[]; base: string }) {
   const { suppliers, base } = props;
-  const used = suppliers;
-
   return (
     <div className="flex flex-col gap-4">
       <ul className={grid}>
-        {used.map((supplier) => (
+        {suppliers.map((supplier) => (
           <li key={supplier.id}>
             <SupplierCard supplier={supplier} base={base} />
           </li>
@@ -42,9 +40,9 @@ function SupplierCard(props: { supplier: TSupplier; base: string }) {
 
   return (
     <Panel className="relative flex h-full flex-col gap-4 p-5 transition-shadow hover:shadow-float motion-reduce:transition-none">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div className={cn("rounded-md px-2 pt-2", tone.ground)}>
-          <WarehouseArt name={name} goods={[]} className="w-24" />
+          <WarehouseArt name={name} goods={[]} className="w-32" />
         </div>
         <div className="flex flex-col items-end gap-1">
           <StatusPill tone={pill.tone}>{pill.label}</StatusPill>
@@ -71,9 +69,9 @@ function SupplierCard(props: { supplier: TSupplier; base: string }) {
         {Array.from({ length: packs }, (_, index) => (
           <span
             key={index}
-            className="flex size-9 items-center justify-center rounded-sm bg-surface-strong text-muted-soft"
+            className="flex size-9 items-center justify-center rounded-sm bg-surface-soft"
           >
-            <PackArt kind="box" className="size-7" />
+            <PlainCarton />
           </span>
         ))}
         <ShowIf condition={productCount > PACKS_SHOWN}>
@@ -101,6 +99,17 @@ function SupplierCard(props: { supplier: TSupplier; base: string }) {
         ) : null}
       </div>
     </Panel>
+  );
+}
+
+// The list says only how many products there are, so each one is a plain closed carton.
+function PlainCarton() {
+  return (
+    <svg viewBox="0 0 48 48" aria-hidden="true" className="size-7">
+      <rect x="8" y="14" width="32" height="28" rx="3" className="fill-pack-brown" opacity=".35" />
+      <rect x="6" y="9" width="36" height="8" rx="2" className="fill-pack-brown" opacity=".55" />
+      <rect x="21" y="9" width="6" height="17" className="fill-canvas" opacity=".85" />
+    </svg>
   );
 }
 

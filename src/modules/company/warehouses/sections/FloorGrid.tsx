@@ -46,8 +46,10 @@ export function FloorGrid(props: TFloorGridProps) {
               return (
                 <div key={key} className="flex w-24 shrink-0 flex-col gap-1.5">
                   <ShowIf condition={titledRows.has(gridY)}>
-                    <span className="h-5 truncate text-caption font-semibold">
-                      {rack && titled.has(rack.ref) ? zoneNames.get(rack.zoneRef) : ""}
+                    <span className="flex h-10 items-end">
+                      <span className="line-clamp-2 text-caption font-semibold">
+                        {rack && titled.has(rack.ref) ? zoneNames.get(rack.zoneRef) : ""}
+                      </span>
                     </span>
                   </ShowIf>
                   {rack ? (
