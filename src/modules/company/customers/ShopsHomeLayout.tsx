@@ -60,6 +60,8 @@ function ShopsContent(props: TShopsHomeLayoutProps) {
   const total = query.data?.pages[0]?.meta?.total ?? rows.length;
   const canAdd = role !== "staff" || membership.permissions.canAddShops;
   const startAdding = () => setAdding(true);
+  // Nobody being late is good news, not a search that failed.
+  const isNoneLate = show === "overdue" && !list.search;
 
   return (
     <>
@@ -106,21 +108,40 @@ function ShopsContent(props: TShopsHomeLayoutProps) {
             query={query}
             rows={rows}
             isFramed
-            isFiltered={list.isFiltered}
+            isFiltered={list.isFiltered && !isNoneLate}
             onClearFilters={list.clear}
             deniedHref={`${base}/dashboard`}
             skeleton={<ShopCardsSkeleton />}
             empty={
-              <StateFrame
-                mark={<ShopFront name="Your first shop" className="max-w-48" />}
-                title="No shops yet"
-                description="Add the first shop to take an order."
-                action={
-                  <ShowIf condition={canAdd}>
-                    <BaseButton onClick={startAdding}>New shop</BaseButton>
-                  </ShowIf>
-                }
-              />
+              isNoneLate ? (
+                <StateFrame
+                  mark={
+                    <ShopFront
+                      name="No shop is late"
+                      awning="fill-pack-green"
+                      className="max-w-64"
+                    />
+                  }
+                  title="No late bills today"
+                  description="Every shop is inside its days to pay."
+                  action={
+                    <BaseButton variant="secondary" onClick={list.clear}>
+                      Show all shops
+                    </BaseButton>
+                  }
+                />
+              ) : (
+                <StateFrame
+                  mark={<ShopFront name="Your first shop" className="max-w-48" />}
+                  title="No shops yet"
+                  description="Add the first shop to take an order."
+                  action={
+                    <ShowIf condition={canAdd}>
+                      <BaseButton onClick={startAdding}>New shop</BaseButton>
+                    </ShowIf>
+                  }
+                />
+              )
             }
           >
             <div className="flex flex-col gap-5">

@@ -44,7 +44,16 @@ function ShopCard(props: { shop: TShop; href: string }) {
         <p className={cn("text-display-sm", shop.isOverdue && "text-error-strong")}>
           {owes ? formatMoney(shop.due) : "Nothing"}
         </p>
-        <p className={cn("text-caption-sm", shop.isOverdue ? "text-error-strong" : "text-muted")}>
+        <p
+          className={cn(
+            "text-caption-sm",
+            shop.isOverdue
+              ? "text-error-strong"
+              : owes && shop.oldestUnpaidDays !== null
+                ? "font-semibold text-warning"
+                : "text-muted",
+          )}
+        >
           {owes
             ? shop.oldestUnpaidDays !== null
               ? `Oldest bill ${shop.oldestUnpaidDays} ${shop.oldestUnpaidDays === 1 ? "day" : "days"} old, ${shop.isOverdue ? "late" : "not late"}`

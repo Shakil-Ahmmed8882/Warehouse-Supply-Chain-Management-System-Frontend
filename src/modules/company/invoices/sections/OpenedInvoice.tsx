@@ -187,6 +187,7 @@ function InvoiceView(props: { base: string; invoice: TInvoiceDetail; startPaying
         <RecordPaymentModal
           shopId={order.shop.id}
           salesOrderId={order.id}
+          description={`${invoice.salesOrder.soNumber}, invoice ${invoice.invoiceNumber}`}
           isOpen={isPaying && invoice.isCurrent}
           onClose={() => setPaying(false)}
         />

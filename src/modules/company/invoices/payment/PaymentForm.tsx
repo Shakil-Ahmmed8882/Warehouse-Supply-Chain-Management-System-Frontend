@@ -165,7 +165,9 @@ export function PaymentForm(props: TPaymentFormProps) {
                     {isPositive(counted) ? formatMoney(counted) : "The money"} fills{" "}
                     {chosen ? chosen.soNumber : "the oldest order"} first
                   </p>
-                  <p className="text-body-sm text-muted">Tap another order to start there</p>
+                  <ShowIf condition={bills.length > 1}>
+                    <p className="text-body-sm text-muted">Tap another order to start there</p>
+                  </ShowIf>
                 </div>
                 <Glasses
                   bills={bills}

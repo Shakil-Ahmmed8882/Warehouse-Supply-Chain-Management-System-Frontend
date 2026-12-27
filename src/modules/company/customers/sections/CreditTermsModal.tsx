@@ -43,6 +43,7 @@ export function CreditTermsModal(props: TCreditTermsModalProps) {
 }
 
 const MONEY = /^\d{1,10}(\.\d{1,2})?$/;
+const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const dayChips = [7, 15, 30].map((days) => ({ value: String(days), label: `${days} days` }));
 const limitChips = ["0", "5000", "15000", "30000"].map((value) => ({
   value,
@@ -60,7 +61,7 @@ function CreditTermsForm(props: { shop: TShop }) {
   const modal = useMultipageModalSelector();
   const update = useUpdateCreditTerms(shop.id);
   const form = useDraft({
-    creditLimit: shop.creditLimit.replace(/\.00$/, ""),
+    creditLimit: formatAmount(shop.creditLimit),
     paymentTermsDays: String(shop.paymentTermsDays),
   });
   useDirtyGuard(form.isDirty, modal.setDirty);
@@ -113,8 +114,8 @@ function CreditTermsForm(props: { shop: TShop }) {
   return (
     <form noValidate onSubmit={submit}>
       <div className="bg-primary text-on-primary">
-        <div className="flex items-end justify-between gap-4 px-8 pt-4">
-          <div className="pb-6">
+        <div className="flex items-end justify-between gap-4 px-8 pt-3">
+          <div className="pb-3">
             <p className="font-semibold">{shop.name} can owe up to</p>
             <p className="text-display-xl">
               {limit === null ? "Enter a limit" : formatMoney(limit)}
@@ -123,17 +124,16 @@ function CreditTermsForm(props: { shop: TShop }) {
               {days === null ? "Enter days to pay" : `and has ${days} days to pay`}
             </p>
           </div>
-          <div className="hidden w-48 rounded-t-md bg-canvas p-2 sm:block">
+          <div className="hidden w-40 rounded-t-md bg-canvas p-2 sm:block">
             <ShopFront name={shop.name} awning={shopAwning(shop.name)} />
           </div>
         </div>
         <div className="road h-4" />
       </div>
-      <MultipageModal.Body>
+      <MultipageModal.Body className="gap-3 py-4">
         <div className="grid gap-4 md:grid-cols-2">
-          {/* On a phone the limit comes first (9.4). */}
           <section
-            className="flex flex-col gap-4 rounded-md p-4 shadow-card"
+            className="flex flex-col gap-3 rounded-md p-4 shadow-card"
             aria-label="Days to pay"
           >
             <h3 className="text-title-md">Days to pay</h3>
@@ -156,30 +156,32 @@ function CreditTermsForm(props: { shop: TShop }) {
                 onChange={(value) => form.set("paymentTermsDays", value.replace(/\D/g, ""))}
               />
             </div>
-            {days === null ? null : <PayCalendar days={days} shopName={shop.name} />}
+            {days === null ? null : <PayCalendar days={days} />}
           </section>
+          {/* On a phone the limit comes first (9.4). */}
           <section
-            className="flex flex-col gap-4 rounded-md p-4 shadow-card"
+            className="flex flex-col gap-4 rounded-md p-4 shadow-card max-md:order-first"
             aria-label="Credit limit"
           >
             <h3 className="text-title-md">Credit limit</h3>
             <TextField
               placeholder="50000"
-              label="Credit limit"
+              label="Limit"
               unit="BDT"
               inputMode="decimal"
               value={form.values.creditLimit}
               error={form.errors.creditLimit}
               onChange={(value) => form.set("creditLimit", value)}
+              onBlur={() => limit !== null && form.set("creditLimit", formatAmount(limit))}
             />
             <FilterChips
               chips={limitChips}
               value={limit ?? ""}
-              onChange={(value) => form.set("creditLimit", value)}
+              onChange={(value) => form.set("creditLimit", formatAmount(value))}
               label="Common limits"
             />
             {limit === null ? null : <LimitBar due={shop.due} limit={limit} />}
-            <p className="text-body-sm text-muted">
+            <p className="rounded-sm bg-surface-soft px-4 py-3 text-body-sm text-muted">
               An order above the limit is still possible, but you have to write a reason.
             </p>
           </section>
@@ -202,27 +204,37 @@ function CreditTermsForm(props: { shop: TShop }) {
 }
 
 // From the day the goods arrive to the last day to pay. Today stands for the day of delivery.
-function PayCalendar(props: { days: number; shopName: string }) {
-  const { days, shopName } = props;
+function PayCalendar(props: { days: number }) {
+  const { days } = props;
   const today = todayInDhaka();
   const last = addDays(today, days);
+  // Empty places before today, so each day stands under its weekday.
+  const lead = new Date(`${today}T00:00:00Z`).getUTCDay();
   // Whole weeks, with a few late days after the last one.
-  const cells = Math.ceil((days + 6) / 14) * 14;
+  const cells = Math.ceil((lead + days + 6) / 14) * 14 - lead;
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-2">
       <p className="text-body-sm text-muted">
         Example: goods delivered today, {formatDayMonth(today)}.
       </p>
       {days > longestDrawn ? null : (
         <ol aria-hidden="true" className="grid grid-cols-7 gap-1">
+          {weekdays.map((weekday) => (
+            <li key={weekday} className="text-center text-caption-sm text-muted">
+              {weekday}
+            </li>
+          ))}
+          {Array.from({ length: lead }, (_, index) => (
+            <li key={index} />
+          ))}
           {Array.from({ length: cells }, (_, index) => {
             const day = addDays(today, index);
             return (
               <li
                 key={day}
                 className={cn(
-                  "flex h-11 flex-col items-center justify-center rounded-xs text-caption-sm tabular-nums",
+                  "flex h-9 flex-col items-center justify-center rounded-xs text-caption-sm tabular-nums",
                   index === days
                     ? "bg-primary font-semibold text-on-primary"
                     : index === 0
@@ -252,7 +264,7 @@ function PayCalendar(props: { days: number; shopName: string }) {
         </div>
         <div className="text-right">
           <dt className="font-semibold">Late</dt>
-          <dd className="text-muted">{shopName} shows in red</dd>
+          <dd className="text-muted">Shows in red</dd>
         </div>
       </dl>
     </div>

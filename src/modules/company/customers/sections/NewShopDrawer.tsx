@@ -98,9 +98,9 @@ function NewShopForm(props: { base: string }) {
 
   return (
     <form noValidate onSubmit={submit} className="flex flex-1 flex-col">
-      <Drawer.Body className="gap-3">
-        <div className="flex justify-center rounded-lg bg-info-soft px-4 py-2">
-          <div className="w-52 sm:w-64">
+      <Drawer.Body className="gap-2 py-3">
+        <div className="flex justify-center rounded-lg bg-info-soft px-4 py-1">
+          <div className="w-52 sm:w-36">
             <ShopFront
               name={values.name.trim() || "Shop name"}
               sub={values.address.trim() || values.area.trim() || undefined}

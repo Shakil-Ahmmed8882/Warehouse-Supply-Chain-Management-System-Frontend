@@ -138,13 +138,13 @@ function PaymentsBar(props: {
   const open = billOpen(bill);
 
   return (
-    <div className="mt-3 flex gap-0.5 overflow-x-auto rounded-md text-caption-sm font-semibold whitespace-nowrap tabular-nums">
+    <div className="mt-3 flex gap-0.5 overflow-x-auto rounded-md text-caption-sm font-semibold tabular-nums sm:whitespace-nowrap">
       {paymentsOf(bill, payments).map(({ payment, amount }) => (
         <button
           key={payment.id}
           type="button"
           onClick={() => onOpenPayment(payment)}
-          className="h-11 min-w-32 basis-0 cursor-pointer bg-success-soft px-3 text-success hover:underline"
+          className="min-h-11 min-w-32 basis-0 cursor-pointer bg-success-soft px-3 py-2 text-success hover:underline"
           style={{ flexGrow: Number(amount) }}
         >
           {formatDayMonth(payment.paidOn)}, {formatMoney(amount)}, {methodLabels[payment.method]}
@@ -152,7 +152,7 @@ function PaymentsBar(props: {
       ))}
       <ShowIf condition={isPositive(open)}>
         <span
-          className="flex h-11 min-w-32 basis-0 items-center justify-center bg-warning-soft px-3 text-warning"
+          className="flex min-h-11 min-w-32 basis-0 items-center justify-center bg-warning-soft px-3 py-2 text-warning"
           style={{ flexGrow: Number(open) }}
         >
           {formatMoney(open)} open

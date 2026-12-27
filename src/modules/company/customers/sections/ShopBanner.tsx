@@ -3,7 +3,7 @@ import { TruckMark } from "@/components/art/TruckMark";
 import { Link } from "@/components/navigation/Link";
 import { Panel } from "@/components/Panel";
 import { cn } from "@/lib/cn";
-import { addDays, formatDate, todayInDhaka } from "@/lib/formatDate";
+import { addDays, formatDate, formatDayMonth, todayInDhaka } from "@/lib/formatDate";
 import { addMoney, compareMoney, formatMoney, subtractMoney } from "@/lib/money";
 import type { TShop, TShopBill } from "../customers.types";
 import { dayInDhaka, isOpenBill } from "../shop-history";
@@ -40,19 +40,12 @@ export function ShopBanner(props: TShopBannerProps) {
           <div className="flex items-center justify-between gap-4 px-6 pt-5">
             <div>
               <p className="font-semibold">
-                {hasDue && days !== null
-                  ? days < 0
-                    ? "Days late to pay"
-                    : "Days left to pay"
-                  : ` ${shop.name}`.trim()}{" "}
-                {hasDue ? formatMoney(shop.due) : ""}
+                {!hasDue
+                  ? "To pay"
+                  : `${days === null ? shop.name : days < 0 ? "Days late to pay" : "Days left to pay"} ${formatMoney(shop.due)}`}
               </p>
               <p className="text-display-xl">
-                {hasDue && days !== null
-                  ? Math.abs(days)
-                  : hasDue
-                    ? formatMoney(shop.due)
-                    : "Owes nothing"}{" "}
+                {!hasDue ? "Nothing" : days === null ? formatMoney(shop.due) : Math.abs(days)}{" "}
                 {hasDue && days !== null && term !== null ? (
                   <span className="text-title-sm">of {term} days</span>
                 ) : null}
@@ -61,6 +54,9 @@ export function ShopBanner(props: TShopBannerProps) {
                 <p className="text-body-sm">
                   {shop.isOverdue ? "A bill is late" : "No due date available"}
                 </p>
+              ) : null}
+              {!hasDue ? (
+                <p className="text-body-sm">The days to pay start when goods arrive.</p>
               ) : null}
             </div>
             <TruckMark
@@ -71,7 +67,7 @@ export function ShopBanner(props: TShopBannerProps) {
             />
           </div>
           {calendar.length ? (
-            <div className="flex flex-wrap gap-1 px-6 py-4">
+            <div className="grid grid-cols-6 gap-1 px-6 py-4 sm:flex sm:flex-wrap">
               {calendar.map((day, index) => (
                 <span key={day} className="flex min-w-8 flex-1 flex-col gap-1 text-center">
                   <span
@@ -86,14 +82,16 @@ export function ShopBanner(props: TShopBannerProps) {
                   >
                     {Number(day.slice(8))}
                   </span>
-                  <span className="text-micro">
+                  <span className="text-micro whitespace-nowrap">
                     {day === today
                       ? "Today"
                       : index === 0
                         ? "Delivered"
                         : day === dueDay
                           ? "Pay by"
-                          : ""}
+                          : day.endsWith("-01")
+                            ? formatDayMonth(day).slice(2)
+                            : ""}
                   </span>
                 </span>
               ))}

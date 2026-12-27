@@ -1,4 +1,3 @@
-import { FileText } from "lucide-react";
 import { Link } from "@/components/navigation/Link";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatWeekday } from "@/lib/formatDate";
@@ -32,9 +31,7 @@ export function InvoiceList(props: TInvoiceListProps) {
                   className="grid grid-cols-2 items-center gap-3 px-5 py-5 hover:bg-surface-soft sm:grid-cols-5"
                 >
                   <span className="flex items-center gap-3">
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-sm shadow-card">
-                      <FileText className="size-6 text-primary-text" />
-                    </span>
+                    <Paper />
                     <span>
                       <span className="block font-semibold">{row.invoiceNumber}</span>
                       <span className="text-caption-sm text-muted">{row.salesOrder.soNumber}</span>
@@ -54,6 +51,19 @@ export function InvoiceList(props: TInvoiceListProps) {
         </section>
       ))}
     </div>
+  );
+}
+// A small drawn invoice.
+function Paper() {
+  return (
+    <span
+      aria-hidden="true"
+      className="flex h-11 w-9 shrink-0 flex-col gap-1.5 rounded-sm px-1.5 py-2 shadow-card"
+    >
+      <span className="h-1 w-3/5 rounded-full bg-primary/30" />
+      <span className="h-1 rounded-full bg-surface-strong" />
+      <span className="h-1 rounded-full bg-surface-strong" />
+    </span>
   );
 }
 export function InvoiceListSkeleton(props: { count?: number }) {

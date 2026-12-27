@@ -18,7 +18,7 @@ import { NoResultFoundWrapper } from "@/components/reusable-components/placehold
 import { Skeleton } from "@/components/ui/skeleton";
 import { isApiError } from "@/lib/apiError";
 import type { TShopPayment } from "../invoices.types";
-import { billOpen, isPositive } from "../money";
+import { billOpen, isPositive, plural } from "../money";
 import { RecordPaymentModal } from "../payment/RecordPaymentModal";
 import { PrintSheetStyle } from "../sections/PrintSheetStyle";
 import {
@@ -69,8 +69,9 @@ export function ShopLedgerView(props: TShopLedgerViewProps) {
     );
   }
 
-  const recordButton = (
-    <BaseButton onClick={() => setPaying(true)}>
+  // Below `lg` the button stays at the foot of the page, so the header does not repeat it.
+  const recordButton = (className?: string) => (
+    <BaseButton className={className} onClick={() => setPaying(true)}>
       <Banknote aria-hidden="true" />
       Record payment
     </BaseButton>
@@ -96,7 +97,9 @@ export function ShopLedgerView(props: TShopLedgerViewProps) {
               <Printer aria-hidden="true" />
               Print statement
             </BaseButton>
-            <ShowIf condition={canRecord && isPositive(account.due)}>{recordButton}</ShowIf>
+            <ShowIf condition={canRecord && isPositive(account.due)}>
+              {recordButton("max-lg:hidden")}
+            </ShowIf>
           </>
         }
       />
@@ -109,7 +112,11 @@ export function ShopLedgerView(props: TShopLedgerViewProps) {
               <p className="text-display-xl">
                 {formatMoney(account.due)}{" "}
                 <span className="text-body-sm">
-                  on {account.bills.filter((bill) => isPositive(billOpen(bill))).length} orders
+                  on{" "}
+                  {plural(
+                    account.bills.filter((bill) => isPositive(billOpen(bill))).length,
+                    "order",
+                  )}
                 </span>
               </p>
             </div>
@@ -171,7 +178,7 @@ export function ShopLedgerView(props: TShopLedgerViewProps) {
           data-print="skip"
           className="sticky bottom-16 z-10 flex p-3 shadow-float *:flex-1 lg:hidden"
         >
-          {recordButton}
+          {recordButton()}
         </Panel>
       </ShowIf>
 

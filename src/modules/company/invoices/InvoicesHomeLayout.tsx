@@ -36,7 +36,6 @@ function InvoicesContent(props: TInvoicesHomeLayoutProps) {
         <div className="bg-primary text-on-primary">
           <div className="flex items-end justify-between gap-4 px-8 pt-8">
             <div className="pb-8">
-              <p className="font-semibold">Still to collect from delivered orders</p>
               <p className="text-title-md">Open an invoice to see its payment balance</p>
             </div>
             <div className="hidden items-end gap-4 sm:flex">

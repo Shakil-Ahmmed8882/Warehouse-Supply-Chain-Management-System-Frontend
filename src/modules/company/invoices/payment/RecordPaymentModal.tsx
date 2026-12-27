@@ -12,12 +12,14 @@ type TRecordPaymentModalProps = {
   shopId: string;
   // The order whose money is taken first, such as the invoice the button was pressed on.
   salesOrderId?: string;
+  // Names that order and its invoice under the title.
+  description?: string;
   isOpen: boolean;
   onClose: () => void;
 };
 
 export function RecordPaymentModal(props: TRecordPaymentModalProps) {
-  const { shopId, salesOrderId, isOpen, onClose } = props;
+  const { shopId, salesOrderId, description, isOpen, onClose } = props;
   const { data } = useShopAccount(shopId, isOpen);
 
   return (
@@ -32,6 +34,7 @@ export function RecordPaymentModal(props: TRecordPaymentModalProps) {
         id="payment"
         size="lg"
         title={data ? `Payment from ${data.shop.name}` : "Record payment"}
+        description={description}
       >
         <PaymentPage shopId={shopId} salesOrderId={salesOrderId} />
       </MultipageModal.Page>
