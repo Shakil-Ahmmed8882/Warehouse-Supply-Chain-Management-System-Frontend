@@ -2,6 +2,7 @@
 
 import { useParams, usePathname } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
+import { WorkspaceAssistant } from "@/modules/company/ai-assistant/AssistantDrawer";
 import { HelpDrawer } from "@/modules/company/help/sections/HelpDrawer";
 import { useSetupProgress } from "@/modules/company/onboarding/services/setup-progress.service.hooks";
 import { BottomNav } from "./BottomNav";
@@ -41,6 +42,7 @@ export function WorkspaceShell(props: TWorkspaceShellProps) {
             <div className="ml-auto flex items-center gap-3">
               <WarehouseSelect />
               <Suspense fallback={null}>
+                <WorkspaceAssistant />
                 <HelpDrawer />
               </Suspense>
               <Suspense fallback={null}>

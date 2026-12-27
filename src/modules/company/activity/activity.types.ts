@@ -9,6 +9,8 @@ export type TActivityEntry = {
   detail: string;
   // Empty means the change belongs to the whole company, such as a permission.
   warehouseName: string;
+  category?: string;
+  href?: string;
 };
 
 export type TActivityDay = "today" | "yesterday" | "week";
@@ -17,5 +19,6 @@ export type TActivityFilters = {
   search: string;
   warehouse: string;
   person: string;
+  category?: string;
   day: TActivityDay;
 };

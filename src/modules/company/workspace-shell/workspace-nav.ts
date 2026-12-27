@@ -13,6 +13,7 @@ import {
   PackageCheck,
   Rows3,
   RotateCcw,
+  ScanLine,
   ShoppingCart,
   Store,
   Truck,
@@ -48,7 +49,10 @@ const workspaceAreas: TNavArea[] = [
     key: "home",
     label: "Home",
     icon: House,
-    pages: [{ label: "Dashboard", segment: "dashboard", icon: LayoutDashboard, roles: MANAGEMENT }],
+    pages: [
+      { label: "Dashboard", segment: "dashboard", icon: LayoutDashboard, roles: ALL },
+      { label: "My tasks", segment: "my-tasks", icon: ClipboardList, roles: ALL },
+    ],
   },
   {
     key: "buying",
@@ -163,9 +167,9 @@ export function getPhoneItems(role: TWorkspaceRole, areas: TNavArea[]): TPhoneIt
       segments: [segment],
     });
     return [
-      staffItem("Receive", "receiving", PackageCheck),
-      staffItem("Shelves", "receiving/putaway", Rows3),
-      staffItem("Pick", "picking", ClipboardList),
+      staffItem("Home", "dashboard", LayoutDashboard),
+      staffItem("Tasks", "my-tasks", ClipboardList),
+      staffItem("Scan", "scan", ScanLine),
       staffItem("Deliver", "dispatch", Truck),
     ];
   }
@@ -180,7 +184,12 @@ export function getPhoneItems(role: TWorkspaceRole, areas: TNavArea[]): TPhoneIt
     }));
 }
 
-// Where each role lands. Staff start with their work, because their dashboard is not built yet.
+// Each role lands on its own dashboard at the shared address.
 export function getStartSegment(role: TWorkspaceRole) {
-  return role === "staff" ? "receiving" : "dashboard";
+  const starts: Record<TWorkspaceRole, string> = {
+    owner: "dashboard",
+    manager: "dashboard",
+    staff: "dashboard",
+  };
+  return starts[role];
 }
